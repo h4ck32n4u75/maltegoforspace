@@ -1,0 +1,70 @@
+# METEORSTORM: Admin / Build
+
+For maintainers regenerating the ontology bundle. End users don't run this , 
+they use `./setup.sh` and the pre-built `meteorstorm.mtz` shipped in the repo.
+
+## When to run the admin build
+
+- You edited `tools/build_meteorstorm_mtz.py` (added/changed entities, fields,
+  vocabularies, or category structure).
+- You changed icon themes / monograms.
+- You bumped the `version.properties` target Maltego version.
+- You added a transform under `meteorstorm-transforms/transforms/` (you can
+  also rebuild just the transforms bundle by running `./setup.sh`).
+
+Pure transform-code edits don't require an admin build: Maltego invokes the
+Python source live; only the .mtz needs rebuilding if you change the transform
+**registration** (display name, input entity, set membership).
+
+## Run it
+
+```bash
+./tools/admin-build.sh
+```
+
+This creates `.venv-build/` (Pillow) for icon rendering, rebuilds
+`meteorstorm.mtz`, and then runs the same end-user steps to refresh
+`meteorstorm-transforms.mtz`. Idempotent.
+
+## Commit policy
+
+- **Commit `meteorstorm.mtz`** after any admin build: that's what end users
+  consume.
+- **Do NOT commit `meteorstorm-transforms.mtz`**: its XML contains absolute
+  filesystem paths specific to the building machine. End users regenerate it
+  via `./setup.sh`.
+- **Do NOT commit `.venv-build/` or `meteorstorm-transforms/.venv/`** , 
+  machine-specific Python environments.
+
+A `.gitignore` for the two venvs and the machine-specific bundle would be
+appropriate; not currently in place.
+
+## Adding a new transform
+
+1. Drop a new `<ClassName>.py` under `meteorstorm-transforms/transforms/`.
+   Subclass `DiscoverableTransform`, implement `create_entities`.
+2. Add a `Transform(...)` entry to `TRANSFORMS` in
+   `tools/build_meteorstorm_transforms_mtz.py`, including `set_name` if it
+   should live in its own TransformSet.
+3. Run `./setup.sh` (end-user path is enough: no Pillow needed for this
+   change) and re-import `meteorstorm-transforms.mtz` in Maltego.
+
+## Adding a new entity
+
+1. Edit `tools/build_meteorstorm_mtz.py`. Add an `Entity(...)` to `ENTITIES`.
+   New entities default to the METEORSTORM category + icon-rendering; set
+   `category=`, `namespace=`, and `builtin_icon=True` to deviate (see the
+   `SATELLITE` entity for a reference).
+2. If a new icon theme is needed, add it to `ICON_THEME`.
+3. Run `./tools/admin-build.sh`.
+4. Commit the updated `meteorstorm.mtz`.
+
+## File map (admin perspective)
+
+| Path | Purpose |
+|---|---|
+| `tools/admin-build.sh` | Full rebuild entry: creates both venvs, runs both builders |
+| `tools/build_meteorstorm_mtz.py` | Source of truth for the entity ontology |
+| `tools/build_meteorstorm_transforms_mtz.py` | Builder for the local-transforms bundle |
+| `tools/requirements.txt` | `Pillow`: admin-only |
+| `meteorstorm-transforms/requirements.txt` | `maltego-trx` + `requests`: runtime |
