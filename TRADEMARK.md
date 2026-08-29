@@ -13,8 +13,8 @@ read as granting, any right in the names, logos or other marks below.
   Professional Center of Excellence**
 - **303 Overwatch**
 
-These are marks of 303 Overwatch A.S.B.L., a Luxembourg non-profit
-association (R.C.S. Luxembourg F13274). Rights in them are reserved in full.
+These are marks of William O. Ferguson. Rights in them are reserved in
+full.
 
 ## What you may do without asking
 
@@ -44,10 +44,10 @@ association (R.C.S. Luxembourg F13274). Rights in them are reserved in full.
 If you distribute a modified version, you must remove the marks from the
 product name and from anything a user would read as branding. You may, and
 should, state factually what it is derived from, for example: "a fork of
-MalTegoForSpace, not affiliated with or endorsed by 303 Overwatch A.S.B.L."
+MalTegoForSpace, not affiliated with or endorsed by William O. Ferguson."
 
 ## Asking
 
 Requests for permission, and questions about whether a use is covered, go to
-workforce.development@303overwatch.org. We would rather be asked than
+william.o.ferguson@hkn.space. We would rather be asked than
 guessed at.

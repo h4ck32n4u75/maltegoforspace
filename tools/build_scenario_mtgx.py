@@ -31,7 +31,8 @@ SCENARIOS_DIR = ROOT / "scenarios"
 ENTITIES_MTZ = ROOT / "meteorstorm.mtz"
 
 # --- layout knobs ----------------------------------------------------------
-LAYER_Y: dict[str, float] = {"PCE": 100.0, "SEG": 280.0, "SVC": 460.0, "AST": 640.0}
+LAYER_Y: dict[str, float] = {"PCE": 100.0, "SEG": 280.0, "SVC": 460.0,
+                             "AST": 640.0, "AN": 860.0}
 NODE_SPACING = 200.0  # px between sibling-row nodes
 MARGIN = 60.0         # left padding before first node in a row
 SCENARIO_GAP = 120.0  # px gap between scenarios in the combined graph
@@ -93,6 +94,13 @@ class Node:
     ordinal: str
     description: str
     parent_eten: str = ""
+    # L5 analytic elements only. An AN element has no structural parent: it
+    # anchors to the elements it concerns through its target field, TOE for a
+    # threat, TDM for a detection, TRE for a resilience measure.
+    target_type: str = ""
+    target_refs: str = ""
+    source: str = ""
+    phase: str = ""
     nid: str = ""        # n0, n1, ... assigned later
     x: float = 0.0
     y: float = 0.0
@@ -142,8 +150,23 @@ def node_from_yaml(d: dict, parent_eten: str) -> Node:
     )
 
 
+def analytic_from_yaml(d: dict) -> Node:
+    layer, tag, label, ordinal = parse_eten(d["eten"])
+    refs = d.get("target_refs") or []
+    return Node(
+        inst_id=new_id(d["eten"]),
+        layer=layer, tag=tag, label=label, ordinal=ordinal,
+        description=d.get("description", "") or "",
+        target_type=d.get("target_type", "TOE"),
+        target_refs=",".join(str(x) for x in refs),
+        source=d.get("source", "Modeled"),
+        phase=d.get("phase", "Exercise"),
+    )
+
+
 def walk_scenario(scenario: dict) -> list[Node]:
-    """Flatten one scenario's PCE -> SEG -> SVC -> AST tree."""
+    """Flatten one scenario's PCE -> SEG -> SVC -> AST tree, then its
+    analytic elements, which sit outside that tree."""
     nodes: list[Node] = []
     pces = scenario.get("pces") or ([scenario["pce"]] if scenario.get("pce") else [])
     for pce_data in pces:
@@ -158,6 +181,8 @@ def walk_scenario(scenario: dict) -> list[Node]:
                 for ast_data in svc_data.get("assets", []):
                     ast = node_from_yaml(ast_data, parent_eten=svc.eten)
                     nodes.append(ast)
+    for an_data in scenario.get("analytics", []) or []:
+        nodes.append(analytic_from_yaml(an_data))
     return nodes
 
 
@@ -166,14 +191,15 @@ def walk_scenario(scenario: dict) -> list[Node]:
 def layout_one_scenario(nodes: list[Node], x_offset: float = 0.0) -> float:
     """Place nodes in a 4-row grid. Returns total width used so the combined
     builder can offset the next scenario."""
-    by_layer: dict[str, list[Node]] = {"PCE": [], "SEG": [], "SVC": [], "AST": []}
+    by_layer: dict[str, list[Node]] = {"PCE": [], "SEG": [], "SVC": [],
+                                       "AST": [], "AN": []}
     for n in nodes:
         if n.layer in by_layer:
             by_layer[n.layer].append(n)
     max_count = max(len(v) for v in by_layer.values()) or 1
     row_width = max_count * NODE_SPACING
 
-    for layer in ("PCE", "SEG", "SVC", "AST"):
+    for layer in ("PCE", "SEG", "SVC", "AST", "AN"):
         row = by_layer[layer]
         if not row:
             continue
@@ -229,6 +255,17 @@ def node_xml(n: Node) -> str:
         props.append(("distributed", "Distributed (Y / N)", "string", ""))
     if n.layer == "AST":
         props.append(("subsystem", "Subsystem (optional)", "string", ""))
+    if n.layer == "AN":
+        props += [
+            ("target_type", "Target Type (Ontology: TOE | TDM | TRE)",
+             "string", n.target_type),
+            ("target_refs",
+             "Target References (Enumerated Ontology -> structural ETENs)",
+             "string", n.target_refs),
+            ("source", "Source (Real | Modeled | Synthetic)", "string", n.source),
+            ("phase", "Phase (Operational | System Development | Exercise)",
+             "string", n.phase),
+        ]
 
     props_xml = "\n".join(_prop_xml(name, disp, t, v) for name, disp, t, v in props)
     return (
@@ -263,7 +300,8 @@ def _put(z: "zipfile.ZipFile", name: str, data) -> None:
     z.writestr(info, data)
 
 
-def edge_xml(eid: str, source_nid: str, target_nid: str) -> str:
+def edge_xml(eid: str, source_nid: str, target_nid: str,
+             label: str = "PARENT") -> str:
     """Child -> parent edge as maltego.link.manual-link (no transform metadata
     so the graph reads as a deliberate authoring artifact rather than a
     transform run's output)."""
@@ -273,7 +311,7 @@ def edge_xml(eid: str, source_nid: str, target_nid: str) -> str:
         f'        <mtg:MaltegoLink id="{new_id(eid + source_nid + target_nid)}" type="maltego.link.manual-link">\n'
         f"          <mtg:Properties>\n"
         f'            <mtg:Property displayName="Label" hidden="false" name="maltego.link.label" nullable="true" readonly="false" type="string">\n'
-        f"              <mtg:Value>PARENT</mtg:Value>\n"
+        f"              <mtg:Value>{escape(label)}</mtg:Value>\n"
         f"            </mtg:Property>\n"
         f'            <mtg:Property displayName="Show Label" hidden="false" name="maltego.link.show-label" nullable="true" readonly="false" type="int">\n'
         f"              <mtg:Value>0</mtg:Value>\n"
@@ -305,6 +343,19 @@ def build_graphml(nodes: list[Node]) -> str:
                 # the edge. The `parent` property still records the ref.
                 continue
             edges.append(edge_xml(f"e{edge_counter}", n.nid, target))
+            edge_counter += 1
+    # An analytic element has no structural parent. It anchors to every
+    # element named in its target field, and the link is labelled with the
+    # target type so a reader can tell an anchor from the parent chain.
+    for n in nodes:
+        if n.layer != "AN" or not n.target_refs:
+            continue
+        for ref in (x.strip() for x in n.target_refs.split(",") if x.strip()):
+            target = by_eten.get(ref)
+            if target is None:
+                continue
+            edges.append(edge_xml(f"e{edge_counter}", n.nid, target,
+                                  label=n.target_type or "TOE"))
             edge_counter += 1
     edges_xml = "\n".join(edges)
 

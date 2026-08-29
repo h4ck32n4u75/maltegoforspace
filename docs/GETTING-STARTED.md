@@ -1,5 +1,7 @@
 # Getting started with #maltegoforspace
 
+## About this guide
+
 A first run, step by step, with what each screen should look like. Allow
 about twenty minutes, most of it waiting for downloads.
 
@@ -222,9 +224,9 @@ python3 tools/build_scenario_mtgx.py h3-aa22-076-satcom
 Then in Maltego choose **File, Open** and open
 `scenarios/h3-aa22-076-satcom/graphs/all_scenarios.mtgx`.
 
-![The AA22-076 SATCOM platform open in Maltego, 15 entities and 14 links](images/06-graph-open.png)
+![The AA22-076 SATCOM platform open in Maltego, 22 entities and 21 links](images/06-graph-open.png)
 
-The status bar reads **15 entities, 14 links**.
+The status bar reads **22 entities, 21 links**.
 
 ## Step 6. Read the graph
 
@@ -242,6 +244,16 @@ SATCOM link, belongs to **both** environments, because the link exists on the
 ground and in orbit at once. An element with more than one parent is not a
 mistake in the drawing. It is the thing an exercise most wants to see,
 because whatever happens to that link happens in two places.
+
+Below the assets sits a fifth row that is not part of that chain:
+
+- **AN**, the analytic layer. Seven threats, each drawn from the advisory.
+
+An analytic element names no parent. It anchors to the elements it concerns
+through its **target field**, and the links from that row are labelled `TOE`,
+Target of Exploitation, rather than `PARENT`. That is the difference between
+what the platform *is* and what is known *about* it, and it is why the two
+kinds of link are drawn differently.
 
 ## Step 7. Look at what an entity carries
 
@@ -273,6 +285,15 @@ is which.
 **Parent** is a reference to another element, which is what the transforms
 follow in the next step.
 
+Here is the whole thing on a real entity, `AST:HW:Hardware:00`, as Maltego
+shows it. The Detail View names the type and the identifier; the Property View
+below breaks the identifier into the fields you can search and filter on:
+
+![The Detail View and Property View of AST:HW:Hardware:00, showing Type, ETEN, Layer, Tag, Label, Ordinal, Description, Parent and Subsystem](images/13-eten-entity-fields.png)
+
+Seven of those nine fields come straight from the enumeration. **Subsystem** is
+the only optional one, and **Description** is the only one you author.
+
 ## Step 8. Run a transform
 
 Right-click any element and choose **Run Transforms**. Type part of the
@@ -291,6 +312,27 @@ Four transforms follow the structure:
 Try **Show Parent PCE(s)** on `SEG:LI:Link:00`. Both environments come back,
 which is how you confirm the transforms read the whole parent chain rather
 than the first entry.
+
+### The other kind of link: an analytic element and its target
+
+The transforms above walk the structural chain. The analytic layer is walked
+differently, because it is joined to the platform differently.
+
+Right-click any of the seven threats along the bottom. Exactly one transform is
+offered, because a threat is not part of the parent chain and the Show Parent
+transforms do not apply to it:
+
+![The context menu on a threat entity, offering only Show Targets](images/16-threat-transform-menu.png)
+
+**Show Targets** returns the elements the threat concerns, read from its
+`target_refs` property rather than from `parent`:
+
+![Running Show Targets on AN:THR:Threat:00, returning the element it targets](images/17-threat-transform-run.png)
+
+That is the whole difference in one screen. `parent` answers *what is this part
+of*. `target_refs` answers *what does this finding concern*. A threat can point
+at an asset, a service, a segment or an environment, and the seven here point
+at five different levels of the platform.
 
 ## Step 9. Add your own evidence to the graph
 
@@ -325,7 +367,31 @@ uses the International Space Station, NORAD 25544.
 
 ![A Satellite entity on a graph](images/08-satellite-entity.png)
 
-Right-click it, and find **Lookup Satellite Passes (n2yo)** through the
+The entity arrives pre-filled with a worked example, so you can see the shape
+of every field before you change anything:
+
+![The Satellite entity Property View: Satellite, NORAD Catalog ID, Observer Longitude, Observer Latitude, Observer Altitude, Days, Minimum Elevation, and an empty n2yo.com API Key](images/14-satellite-fields.png)
+
+| Field | What to enter |
+| --- | --- |
+| Satellite | Free text. A display name; it does not have to match the catalogue. |
+| NORAD Catalog ID | The catalogue number. ISS is `25544`. This is the authoritative identifier. |
+| Observer Longitude | Your position, decimal degrees. East positive. |
+| Observer Latitude | Your position, decimal degrees. North positive. |
+| Observer Altitude | Metres above sea level. `0` is fine. |
+| Days (1-10) | How far ahead to look. |
+| Minimum Elevation (degrees) | Ignore passes lower than this above the horizon. |
+| n2yo.com API Key | Your free key from n2yo.com. Blank by default. |
+
+**The key goes in the last field.** Click its value cell and paste the key in:
+
+![The n2yo.com API Key row of the Property View being edited, with a placeholder value typed in](images/15-satellite-apikey.png)
+
+The key lives on the entity, in your graph, on your machine. Nothing in this
+repository stores it and nothing sends it anywhere except n2yo.com. If you
+share a graph, remember the key travels with it: clear the field first.
+
+Right-click the entity, and find **Lookup Satellite Passes (n2yo)** through the
 search box.
 
 ![Finding the satellite pass transform through the search box](images/09-run-transform.png)
@@ -518,8 +584,8 @@ SEG:LI:Link:00:Managed SATCOM Link: the communications link leased from or
                                     the teleport.
 ```
 
-Written out as a field block, which is how the reference workbook sets an
-element and how you should record one, it carries **six** fields. The
+Written out as a field block, which is how you should record an element, it
+carries **six** fields. The
 identifier is the first five; PARENT is the sixth, and it is what joins the
 element to the rest of the platform:
 
@@ -528,7 +594,7 @@ LAYER         SEG  Segment (L2)
 TAG           LI
 LABEL         Link
 ORDINAL       00
-PARENT        PCE:TE:Terrestrial:00 + PCE:OR:Orbital:00
+PARENT        PCE:TE:Terrestrial:00,PCE:OR:Orbital:00
 DESCRIPTION   Managed SATCOM Link: the communications link leased from or
               provided by the SATCOM provider, carrying customer traffic
               between the terminal and the teleport.
@@ -540,13 +606,14 @@ DESCRIPTION   Managed SATCOM Link: the communications link leased from or
 | **TAG** | The two-letter code for the element. | The taxonomy, Appendix A. Never invented. |
 | **LABEL** | The published Label for that tag, written exactly as published. | The taxonomy. Not free text. |
 | **ORDINAL** | Two digits from `00`, counted per layer and tag pair across the whole platform. | The enumeration. Never re-used, never renumbered. |
-| **PARENT** | Every element one layer up that this element belongs to, joined with `+`. Empty only for `PCE`. | The enumeration. At least one, and more than one is normal. |
+| **PARENT** | Every element one layer up that this element belongs to, comma separated. Empty only for `PCE`. | The enumeration. At least one, and more than one is normal. |
 | **DESCRIPTION** | One plain sentence saying what this instance is on this platform. | You. It is the only field you author. |
 
-The PARENT field is written with `+` between parents, not a comma, because a
-comma reads as a list of alternatives and this is a list of things that are all
-true at once. `SEG:LI:Link:00` above belongs to the terrestrial environment and
-the orbital environment together; the link is not in one or the other.
+Several parents are separated by commas, and that is exactly what you will see
+in Maltego: click `SEG:LI:Link:00` and its **Parent** property reads
+`PCE:TE:Terrestrial:00,PCE:OR:Orbital:00`. It is not one or the other. The
+Show Parent transforms split on that comma, which is how they return both
+environments rather than the first.
 
 ### Which layer does the element belong to
 
@@ -567,20 +634,7 @@ zone, or a group of services and assets?* A zone is `PCE`. A group is `SEG`.
 ### The ontology: every child names its parent
 
 The parent link is what makes an enumeration a graph rather than a list, and
-it is what the Show Parent transforms traverse. A CONOPS plate draws that link
-as containment rather than as an arrow: a segment is drawn *inside* the
-environment it belongs to, a service inside its segment, an asset inside its
-service. Four rules, quoted from the plate itself, are all you need to read
-one:
-
-| On the plate | Means |
-| --- | --- |
-| A band | One environment type |
-| Its tabs | The instances of that type that were enumerated |
-| An `IN` chip | Which of those instances this element is in |
-| Dashed and tied | The element spans environment types, so no band contains it; it is tied by name to each parent instead |
-
-![One enumerated platform, drawn the way the ETEN Reference Workbook draws a CONOPS: each environment is a band carrying its enumerated instances as tabs, each segment sits inside the environment that contains it with an IN chip naming which, services sit inside their segment and assets inside their service. The segment that spans both environments is drawn dashed, outside both, and tied by name to each of them.](images/eten-conops.png)
+it is what the Show Parent transforms traverse.
 
 - `PCE` is the root and names no parent.
 - A segment names one or more environments.
@@ -588,18 +642,43 @@ one:
 - An asset names one or more services.
 - **Never zero.** No element is an orphan.
 
+That is the whole ontology. Four layers and a parent field; there is nothing
+else to learn, and nothing in this appendix depends on anything else.
+
 Read "one or more" literally. An element may name several parents, and that is
-not an error to be tidied away: it is a shared element. Above,
-`SEG:LI:Link:00` names both the terrestrial and the orbital environment,
-because the managed link exists on the ground and in orbit at once. In the
-figure it is the one segment drawn with a dashed border, sitting outside both
-bands and tied by name to each, because no single environment contains it. Its
-PARENT field reads `PCE:TE:Terrestrial:00 + PCE:OR:Orbital:00`, so it is not an
-orphan: it reaches an environment twice over. It is usually the most
-consequential thing in the picture.
+not an error to be tidied away: it is a shared element. `SEG:LI:Link:00` names
+both the terrestrial and the orbital environment, because the managed link
+exists on the ground and in orbit at once. Its PARENT field reads
+`PCE:TE:Terrestrial:00,PCE:OR:Orbital:00`, so it is not an orphan: it reaches
+an environment twice over. It is usually the most consequential thing in the
+picture.
 
 Analytic elements are the exception. They name no parent, and anchor to the
 structural elements they concern through their target field.
+
+### Reading the CONOPS figure
+
+The figure lists the enumeration one layer at a time, in decomposition order,
+`PCE` then `SEG` then `SVC` then `AST`. Each layer carries its published
+predicate. Each element carries its ETEN, the instance name from its
+DESCRIPTION, and its PARENT field.
+
+![The AA22-076 enumeration, one layer at a time in decomposition order. Each layer shows its published predicate; each element shows its ETEN, its instance name and its PARENT field.](images/eten-conops.png)
+
+Everything printed on that figure comes from one of four places, and the
+generator refuses to draw anything that does not:
+
+| On the figure | Where it comes from |
+| --- | --- |
+| The layer name and the sentence under it | `meteorstorm_data_model_v2`, verbatim |
+| `LAYER:TAG:LABEL:ORDINAL` and the name beneath it | The element's own ETEN fields |
+| `PARENT ...` | The element's PARENT field, comma separated |
+| The counts on the title line | Derived from the enumeration, never typed |
+
+Read it downward and you have the decomposition. Read any `PARENT` value and
+you have the edge: it is the same string as the ETEN of the element one layer
+up, which is what lets a machine follow the chain and what the Show Parent
+transforms traverse.
 
 ### Three rules worth stating on their own
 
@@ -619,26 +698,61 @@ worth sharing outside the team that wrote it.
 ### The worked example
 
 The exercise in this guide is a SATCOM provider and its customers, enumerated
-from the CISA and FBI joint advisory AA22-076A. Fifteen elements, drawn in the
-figure above, and the graph you opened at step 5.
+from the CISA and FBI joint advisory AA22-076A. Twenty-two elements: the figure
+above, the graph you opened at step 5, and the tables below are the same
+enumeration told three times.
+
+The tables are clustered the way the figure is, one per environment with its
+segments, services and assets beneath it, highest environment first. The
+managed link sits between the two, because neither contains it. Reading the
+tables in order and reading the figure top to bottom give you the same
+platform in the same sequence.
+
+<!-- eten-table:start -->
+
+**`PCE:OR:Orbital:00` · Satellite Constellation Regime**
 
 | ETEN | Description | Parent |
 | --- | --- | --- |
-| `PCE:TE:Terrestrial:00` | Provider Ground Estate: the terrestrial estate where the SATCOM provider runs its teleport and network management. | none, PCE is the root |
-| `PCE:OR:Orbital:00` | Satellite Constellation Regime: the orbital regime the provider's space segment occupies. | none, PCE is the root |
-| `SEG:GR:Ground:00` | Provider Teleport: the provider hub earth station carrying network management and gateway traffic for the SATCOM service. | `PCE:TE:Terrestrial:00` |
-| `SEG:LI:Link:00` | Managed SATCOM Link: the communications link leased from or provided by the SATCOM provider, between the teleport, the space segment and customer terminals. | `PCE:TE:Terrestrial:00 + PCE:OR:Orbital:00` |
-| `SEG:US:User:00` | Customer Site: a customer environment behind a SATCOM terminal, reached over the managed link. | `PCE:TE:Terrestrial:00` |
+| `PCE:OR:Orbital:00` | Satellite Constellation Regime: the orbital regime the provider's space segment occupies. | none, `PCE` is the root |
 | `SEG:SP:Space:00` | Space Segment: the satellites providing the SATCOM service. | `PCE:OR:Orbital:00` |
-| `SVC:CP:Control Plane:00` | Network Management Plane: the services managing and orchestrating SATCOM network control functions, including account and access management. | `SEG:GR:Ground:00` |
-| `SVC:DP:Data Plane:00` | Customer Data Plane: the services carrying customer mission and product traffic across the SATCOM service. | `SEG:US:User:00` |
-| `SVC:HY:Hybrid:00` | Terminal Management Service: terminal administration bridging control and data planes, configuration and update of equipment at the SATCOM edge. | `SEG:LI:Link:00` |
+
+**`SEG:LI:Link:00` · Managed SATCOM Link**, which no environment contains: it spans 2 of them, and is listed between them here as it is drawn between them in the figure
+
+| ETEN | Description | Parent |
+| --- | --- | --- |
+| `SEG:LI:Link:00` | Managed SATCOM Link: the communications link leased from or provided by the SATCOM provider, between the teleport, the space segment and customer terminals. | `PCE:TE:Terrestrial:00,PCE:OR:Orbital:00` |
+| `SVC:HY:Hybrid:00` | Terminal Management Service: terminal administration bridging control and data planes: configuration and update of equipment at the SATCOM edge. | `SEG:LI:Link:00` |
 | `AST:HW:Hardware:00` | SATCOM Terminal: the VSAT terminal at a customer site, the physical edge of the SATCOM network. | `SVC:HY:Hybrid:00` |
-| `AST:SW:Software:00` | Remote Access Tooling: administrative tooling used to reach terminals and network equipment, the advisory names Telnet, FTP, SSH, SCP and VNC. | `SVC:CP:Control Plane:00` |
 | `AST:FW:Firmware:00` | Terminal Firmware: embedded control code on the SATCOM terminal, subject to vulnerability management and patching. | `SVC:HY:Hybrid:00` |
-| `AST:DA:Data:00` | Administrative Accounts: local, backup and administrative accounts used to access, manage and administer the SATCOM network. | `SVC:CP:Control Plane:00` |
 | `AST:SI:Signal:00` | SATCOM Uplink Channel: the communication channels and transmission frequencies of the managed SATCOM link. | `SVC:HY:Hybrid:00` |
+
+**`PCE:TE:Terrestrial:00` · Provider Ground Estate**
+
+| ETEN | Description | Parent |
+| --- | --- | --- |
+| `PCE:TE:Terrestrial:00` | Provider Ground Estate: the terrestrial estate where the SATCOM provider runs its teleport and network management. | none, `PCE` is the root |
+| `SEG:GR:Ground:00` | Provider Teleport: the provider hub earth station carrying network management and gateway traffic for the SATCOM service. | `PCE:TE:Terrestrial:00` |
+| `SVC:CP:Control Plane:00` | Network Management Plane: the services managing and orchestrating SATCOM network control functions, including account and access management. | `SEG:GR:Ground:00` |
+| `AST:SW:Software:00` | Remote Access Tooling: administrative tooling used to reach terminals and network equipment: the advisory names Telnet, FTP, SSH, SCP and VNC. | `SVC:CP:Control Plane:00` |
+| `AST:DA:Data:00` | Administrative Accounts: local, backup and administrative accounts used to access, manage and administer the SATCOM network. | `SVC:CP:Control Plane:00` |
+| `SEG:US:User:00` | Customer Site: a customer environment behind a SATCOM terminal, reached over the managed link. | `PCE:TE:Terrestrial:00` |
+| `SVC:DP:Data Plane:00` | Customer Data Plane: the services carrying customer mission and product traffic across the SATCOM service. | `SEG:US:User:00` |
 | `AST:HW:Hardware:01` | Provider-Managed Customer System: a system on the customer network that the provider manages, the object of the provider-to-customer trust relationship. | `SVC:DP:Data Plane:00` |
+
+**The analytic layer**, which names no structural parent: each element anchors to what it concerns through its target field
+
+| ETEN | Description | Target |
+| --- | --- | --- |
+| `AN:THR:Threat:00` | State-sponsored actors use insecure remote access tools to reach SATCOM terminals and network equipment. | TOE `AST:SW:Software:00` |
+| `AN:THR:Threat:01` | Unauthorized use of local or backup accounts within the SATCOM network. | TOE `AST:DA:Data:00` |
+| `AN:THR:Threat:02` | Adversary exploits the provider-to-customer trust relationship to reach customer networks and data. | TOE `AST:HW:Hardware:01` |
+| `AN:THR:Threat:03` | Traffic from the SATCOM network to other unexpected network segments. | TOE `SEG:LI:Link:00` |
+| `AN:THR:Threat:04` | Brute force login attempts over SATCOM network segments against management accounts. | TOE `SVC:CP:Control Plane:00` |
+| `AN:THR:Threat:05` | Adversary generates unexpected SATCOM terminal to SATCOM terminal traffic between compromised customer edges. | TOE `AST:HW:Hardware:00` |
+| `AN:THR:Threat:06` | Exploitation of known vulnerabilities in terminal firmware, operating systems and software. | TOE `AST:FW:Firmware:00` |
+
+<!-- eten-table:end -->
 
 Read back against the rules: every label is a published label, every ordinal
 counts per tag, every non-root element names at least one parent, one element

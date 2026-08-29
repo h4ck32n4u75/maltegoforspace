@@ -76,3 +76,65 @@ scenarios:
             tag: SP
             label: "Space"
             description: "Space Segment: the satellites providing the SATCOM service."
+
+    # L5 analytic elements. A threat has no structural parent: it anchors
+    # to the elements it concerns through its TOE target field. Every one
+    # below is drawn from AA22-076A and is synthetic in the sense that no
+    # value here resolves to a real system.
+    analytics:
+      - eten: "AN:THR:Threat:00"
+        tag: THR
+        label: "Threat"
+        description: "State-sponsored actors use insecure remote access tools to reach SATCOM terminals and network equipment."
+        target_type: TOE
+        target_refs: ["AST:SW:Software:00"]
+        source: Modeled
+        phase: Exercise
+      - eten: "AN:THR:Threat:01"
+        tag: THR
+        label: "Threat"
+        description: "Unauthorized use of local or backup accounts within the SATCOM network."
+        target_type: TOE
+        target_refs: ["AST:DA:Data:00"]
+        source: Modeled
+        phase: Exercise
+      - eten: "AN:THR:Threat:02"
+        tag: THR
+        label: "Threat"
+        description: "Adversary exploits the provider-to-customer trust relationship to reach customer networks and data."
+        target_type: TOE
+        target_refs: ["AST:HW:Hardware:01"]
+        source: Modeled
+        phase: Exercise
+      - eten: "AN:THR:Threat:03"
+        tag: THR
+        label: "Threat"
+        description: "Traffic from the SATCOM network to other unexpected network segments."
+        target_type: TOE
+        target_refs: ["SEG:LI:Link:00"]
+        source: Modeled
+        phase: Exercise
+      - eten: "AN:THR:Threat:04"
+        tag: THR
+        label: "Threat"
+        description: "Brute force login attempts over SATCOM network segments against management accounts."
+        target_type: TOE
+        target_refs: ["SVC:CP:Control Plane:00"]
+        source: Modeled
+        phase: Exercise
+      - eten: "AN:THR:Threat:05"
+        tag: THR
+        label: "Threat"
+        description: "Adversary generates unexpected SATCOM terminal to SATCOM terminal traffic between compromised customer edges."
+        target_type: TOE
+        target_refs: ["AST:HW:Hardware:00"]
+        source: Modeled
+        phase: Exercise
+      - eten: "AN:THR:Threat:06"
+        tag: THR
+        label: "Threat"
+        description: "Exploitation of known vulnerabilities in terminal firmware, operating systems and software."
+        target_type: TOE
+        target_refs: ["AST:FW:Firmware:00"]
+        source: Modeled
+        phase: Exercise
