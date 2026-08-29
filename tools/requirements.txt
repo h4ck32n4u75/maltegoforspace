@@ -1,1 +1,5 @@
-Pillow
+# Build-time only: the .mtz packer draws entity icons with Pillow. Pinned to
+# the version proven on the Kali VM, read back from that machine on
+# 2026-08-29:
+#   hackernaut@hKn-kali-00:~/Documents/GitHub/prometheus/.venv-build
+Pillow==12.2.0

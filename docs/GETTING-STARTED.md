@@ -506,15 +506,32 @@ outside the scope of this guide, which covers the decomposition itself.
 ## Appendix B. The nomenclature: ETEN
 
 A TEN names a category. An **ETEN names one real element on one real
-platform**. It carries five fields, and the first four are not yours to
-choose:
+platform**. The identifier is five colon-delimited fields, and the first four
+are not yours to choose:
 
 ```
 LAYER : TAG : LABEL : ORDINAL : Description
 
-SEG : GR : Ground : 00 : Provider Teleport, the hub earth station carrying
-                         network management and gateway traffic for the
-                         SATCOM service.
+SEG:LI:Link:00:Managed SATCOM Link: the communications link leased from or
+                                    provided by the SATCOM provider, carrying
+                                    customer traffic between the terminal and
+                                    the teleport.
+```
+
+Written out as a field block, which is how the reference workbook sets an
+element and how you should record one, it carries **six** fields. The
+identifier is the first five; PARENT is the sixth, and it is what joins the
+element to the rest of the platform:
+
+```
+LAYER         SEG  Segment (L2)
+TAG           LI
+LABEL         Link
+ORDINAL       00
+PARENT        PCE:TE:Terrestrial:00 + PCE:OR:Orbital:00
+DESCRIPTION   Managed SATCOM Link: the communications link leased from or
+              provided by the SATCOM provider, carrying customer traffic
+              between the terminal and the teleport.
 ```
 
 | Field | What it holds | Where it comes from |
@@ -523,7 +540,13 @@ SEG : GR : Ground : 00 : Provider Teleport, the hub earth station carrying
 | **TAG** | The two-letter code for the element. | The taxonomy, Appendix A. Never invented. |
 | **LABEL** | The published Label for that tag, written exactly as published. | The taxonomy. Not free text. |
 | **ORDINAL** | Two digits from `00`, counted per layer and tag pair across the whole platform. | The enumeration. Never re-used, never renumbered. |
+| **PARENT** | Every element one layer up that this element belongs to, joined with `+`. Empty only for `PCE`. | The enumeration. At least one, and more than one is normal. |
 | **DESCRIPTION** | One plain sentence saying what this instance is on this platform. | You. It is the only field you author. |
+
+The PARENT field is written with `+` between parents, not a comma, because a
+comma reads as a list of alternatives and this is a list of things that are all
+true at once. `SEG:LI:Link:00` above belongs to the terrestrial environment and
+the orbital environment together; the link is not in one or the other.
 
 ### Which layer does the element belong to
 
@@ -544,9 +567,20 @@ zone, or a group of services and assets?* A zone is `PCE`. A group is `SEG`.
 ### The ontology: every child names its parent
 
 The parent link is what makes an enumeration a graph rather than a list, and
-it is what the Show Parent transforms traverse.
+it is what the Show Parent transforms traverse. A CONOPS plate draws that link
+as containment rather than as an arrow: a segment is drawn *inside* the
+environment it belongs to, a service inside its segment, an asset inside its
+service. Four rules, quoted from the plate itself, are all you need to read
+one:
 
-![One enumerated platform: fifteen elements in ontology order, each arrow pointing from an element to a parent it names.](images/eten-conops.png)
+| On the plate | Means |
+| --- | --- |
+| A band | One environment type |
+| Its tabs | The instances of that type that were enumerated |
+| An `IN` chip | Which of those instances this element is in |
+| Dashed and tied | The element spans environment types, so no band contains it; it is tied by name to each parent instead |
+
+![One enumerated platform, drawn the way the ETEN Reference Workbook draws a CONOPS: each environment is a band carrying its enumerated instances as tabs, each segment sits inside the environment that contains it with an IN chip naming which, services sit inside their segment and assets inside their service. The segment that spans both environments is drawn dashed, outside both, and tied by name to each of them.](images/eten-conops.png)
 
 - `PCE` is the root and names no parent.
 - A segment names one or more environments.
@@ -557,9 +591,12 @@ it is what the Show Parent transforms traverse.
 Read "one or more" literally. An element may name several parents, and that is
 not an error to be tidied away: it is a shared element. Above,
 `SEG:LI:Link:00` names both the terrestrial and the orbital environment,
-because the managed link exists on the ground and in orbit at once. It is the
-node with two edges going up, and it is usually the most consequential thing
-in the picture.
+because the managed link exists on the ground and in orbit at once. In the
+figure it is the one segment drawn with a dashed border, sitting outside both
+bands and tied by name to each, because no single environment contains it. Its
+PARENT field reads `PCE:TE:Terrestrial:00 + PCE:OR:Orbital:00`, so it is not an
+orphan: it reaches an environment twice over. It is usually the most
+consequential thing in the picture.
 
 Analytic elements are the exception. They name no parent, and anchor to the
 structural elements they concern through their target field.
@@ -590,7 +627,7 @@ figure above, and the graph you opened at step 5.
 | `PCE:TE:Terrestrial:00` | Provider Ground Estate: the terrestrial estate where the SATCOM provider runs its teleport and network management. | none, PCE is the root |
 | `PCE:OR:Orbital:00` | Satellite Constellation Regime: the orbital regime the provider's space segment occupies. | none, PCE is the root |
 | `SEG:GR:Ground:00` | Provider Teleport: the provider hub earth station carrying network management and gateway traffic for the SATCOM service. | `PCE:TE:Terrestrial:00` |
-| `SEG:LI:Link:00` | Managed SATCOM Link: the communications link leased from or provided by the SATCOM provider, between the teleport, the space segment and customer terminals. | `PCE:TE:Terrestrial:00` and `PCE:OR:Orbital:00` |
+| `SEG:LI:Link:00` | Managed SATCOM Link: the communications link leased from or provided by the SATCOM provider, between the teleport, the space segment and customer terminals. | `PCE:TE:Terrestrial:00 + PCE:OR:Orbital:00` |
 | `SEG:US:User:00` | Customer Site: a customer environment behind a SATCOM terminal, reached over the managed link. | `PCE:TE:Terrestrial:00` |
 | `SEG:SP:Space:00` | Space Segment: the satellites providing the SATCOM service. | `PCE:OR:Orbital:00` |
 | `SVC:CP:Control Plane:00` | Network Management Plane: the services managing and orchestrating SATCOM network control functions, including account and access management. | `SEG:GR:Ground:00` |
@@ -607,18 +644,3 @@ Read back against the rules: every label is a published label, every ordinal
 counts per tag, every non-root element names at least one parent, one element
 names two, and every description is one sentence about that instance and
 traceable to the advisory it came from.
-
-### Sources
-
-The taxonomy in Appendix A is reproduced from `meteorstorm_data_model_v2`, the
-published METEORSTORM data model, version 2, namespace `meteorstorm`. Every
-tag, Label and Definition is carried without editing. That data model is also
-published as an official MISP taxonomy, which is what lets an enumeration
-written in it be read by a peer organization without translation.
-
-The field model, the layer gates and the ontology rules follow the METEORSTORM
-Data Model TEN reference workbook and its companion ETEN reference, first
-edition, version 1.0, revised 2026-08-14, published by D2 Team CORP for the
-Full Spectrum Space Cybersecurity Professional programme. Those workbooks are
-the normative source. Where they and this appendix ever differ, **the workbooks
-are right and this document is stale.**

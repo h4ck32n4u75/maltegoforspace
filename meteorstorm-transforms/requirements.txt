@@ -1,2 +1,7 @@
-maltego-trx
-requests
+# Pinned to the versions proven on the Kali VM during the end-to-end
+# walkthrough, read back from that machine on 2026-08-29:
+#   hackernaut@hKn-kali-00:~/Documents/GitHub/prometheus/meteorstorm-transforms/.venv
+# Not "latest at the time of writing": latest was requests 2.34.2, which is not
+# what was run.
+maltego-trx==1.7.0
+requests==2.34.0
