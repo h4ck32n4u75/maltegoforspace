@@ -13,6 +13,8 @@ Run: python3 tools/build_meteorstorm_mtz.py  -> writes meteorstorm.mtz in repo r
 from __future__ import annotations
 
 import io
+import json
+import os
 import zipfile
 from dataclasses import dataclass, field
 from html import escape
@@ -33,6 +35,55 @@ OUT = Path(__file__).resolve().parent.parent / "meteorstorm.mtz"
 # enumerated rows from Appendix A. Every concrete entity in `meteorstorm.mtz`
 # is derived from one row here: there is no separate hand-maintained list of
 # entities to drift out of sync.
+#: The published exports. Labels, Definitions and layer names are read from
+#: these at build time rather than transcribed here: a hand-copied definition
+#: drifts, and this bundle is what every user imports and reads in Maltego.
+#: Override the directory with METEORSTORM_TAXONOMY_DIR.
+TAXONOMY_DIR = Path(os.environ.get(
+    "METEORSTORM_TAXONOMY_DIR", str(Path.home() / "Downloads")))
+TAXONOMY_FILES = ("meteorstorm_data_model_v2.json",
+                  "meteorstorm_analytic_layer_v2.json")
+
+
+def _published() -> tuple[dict, dict]:
+    """(layer -> published layer name, (layer, tag) -> (Label, Definition))."""
+    layers, rows = {}, {}
+    for name in TAXONOMY_FILES:
+        f = TAXONOMY_DIR / name
+        if not f.exists():
+            raise SystemExit(
+                f"taxonomy export not found: {f}\n"
+                "The entity bundle is built from the published exports. Put "
+                "them in ~/Downloads or set METEORSTORM_TAXONOMY_DIR.")
+        d = json.loads(f.read_text())
+        for pr in d["predicates"]:
+            layers[pr["value"]] = pr["expanded"]
+        for v in d["values"]:
+            for e in v["entry"]:
+                layer, tag = e["value"].split("-", 1)
+                rows[(layer, tag)] = (e["expanded"],
+                                      e["description"].rstrip(".") + ".")
+    return layers, rows
+
+
+PUBLISHED_LAYERS, PUBLISHED_ROWS = _published()
+
+#: The published TEN Label names the TYPE, and carries a category suffix:
+#: "Terrestrial Environment", "Hardware Asset", "Hybrid Service". The ETEN
+#: LABEL field drops that suffix, so an instance reads PCE:TE:Terrestrial:00
+#: rather than PCE:TE:Terrestrial Environment:00. The entity's display name
+#: and its definition use the published Label; its ETEN fields use the short
+#: form. Getting these the same way round is the whole point of the split.
+_ETEN_SUFFIXES = (" Environment", " Asset", " Service")
+
+
+def eten_label(published: str) -> str:
+    for suffix in _ETEN_SUFFIXES:
+        if published.endswith(suffix):
+            return published[: -len(suffix)]
+    return published
+
+
 APPENDIX_A: dict[str, dict] = {
     "PCE": {
         "name": "Primary Capability Environment",
@@ -166,6 +217,17 @@ APPENDIX_A: dict[str, dict] = {
 }
 
 
+# Every hand-transcribed Label and Definition above is replaced by the
+# published text. The dict keeps only what the taxonomy does not carry: the
+# icon, the section number, the layer index and the ontology sentence.
+for _layer, _meta in APPENDIX_A.items():
+    _meta["name"] = PUBLISHED_LAYERS[_layer]
+    _meta["rows"] = [
+        (_tag, PUBLISHED_ROWS[(_layer, _tag)][0], PUBLISHED_ROWS[(_layer, _tag)][1])
+        for _tag, _, _ in _meta["rows"]
+    ]
+
+
 def vocabulary_table_text(layer: str) -> str:
     """Format Appendix A's vocabulary table for the given layer as inline text
     suitable for a Maltego field `description` attribute (which surfaces as
@@ -175,7 +237,29 @@ def vocabulary_table_text(layer: str) -> str:
         f"{code} = {label}: {desc}" for code, label, desc in rows
     )
 
-FONT_PATH = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+#: A bold sans for the icon monograms. The first that exists wins, so the
+#: admin build runs on a maintainer's Linux box or laptop rather than only on
+#: the machine it was first written on. Override with METEORSTORM_ICON_FONT.
+FONT_CANDIDATES = (
+    os.environ.get("METEORSTORM_ICON_FONT", ""),
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+    "/Library/Fonts/Arial Bold.ttf",
+    "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+    "/System/Library/Fonts/Helvetica.ttc",
+)
+
+
+def _font_path() -> str:
+    for c in FONT_CANDIDATES:
+        if c and Path(c).exists():
+            return c
+    raise SystemExit(
+        "no bold sans font found for the icon monograms. Set "
+        "METEORSTORM_ICON_FONT to one, or install fonts-dejavu.")
+
+
+FONT_PATH = _font_path()
 ICON_SIZES = (16, 24, 32, 48, 96)
 
 # (monogram, fill hex, ring hex)
@@ -578,12 +662,14 @@ def _generate_meteorstorm_entities() -> list[Entity]:
                 suffix=suffix,
                 display=f"{label} ({layer_code}-{element_code})",
                 plural=f"{label} entries ({layer_code}-{element_code})",
-                description=_entity_description(layer_code, element_code, label, row_desc),
-                main_field=_main_field(layer_code, element_code, label),
+                description=_entity_description(layer_code, element_code,
+                                                label, row_desc),
+                main_field=_main_field(layer_code, element_code,
+                                       eten_label(label)),
                 extra_fields=[
                     _layer_field(layer_code),
                     _element_field(layer_code, element_code),
-                    _label_field(layer_code, label),
+                    _label_field(layer_code, eten_label(label)),
                     _ordinal_field(),
                     _description_field(),
                     *_layer_extra_fields(layer_code, element_code),

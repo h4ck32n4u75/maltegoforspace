@@ -68,10 +68,10 @@ produced it, which is the opposite of collective defense.
 `#maltegoforspace` brings the METEORSTORM taxonomy into Maltego as real
 entity types, and puts live space data sources beside them on the same canvas.
 
-**A common language, enforced by the tool.** METEORSTORM names every element
-of a space platform across five environments: terrestrial, aquatic, aerial,
-orbital and deep space. It is a published taxonomy and an official MISP
-taxonomy, so it is not our private vocabulary. Here it becomes typed Maltego
+**A common language, enforced by the tool.** METEORSTORM, *Multiple Environment Threat Evaluation of Resources Space Threats and Operational Risk to Missions*, names
+every element of a space platform across five environments: terrestrial, aquatic, aerial,
+orbital and deep space. It is a published taxonomy and an
+**[official MISP taxonomy](https://github.com/MISP/misp-taxonomies/blob/main/meteorstorm/machinetag.json)**, so it is not our private vocabulary. Here it becomes typed Maltego
 entities, which means the vocabulary stops being a document people are
 supposed to have read and becomes the thing the tool will actually let you
 draw. An element has a layer, a published tag, a published label, an ordinal
@@ -183,7 +183,8 @@ Name box rather than clicking through folders.
 
 Press Next. The **Selection** step shows you what is inside the file before
 anything is committed: one category of entities containing 31 entity types,
-and one category of icons. **Tick both rows**, then press Next.
+and one category of icons. **Ensure both rows are ticked**, then press Next.
+On a first import they arrive ticked already; check rather than assume.
 
 ![The Selection step, listing 31 entities and one icon category](images/03-selection.png)
 
@@ -196,6 +197,14 @@ Those numbers are your check that the import worked. The wizard reports
 totals only, with no breakdown of what was new or replaced, so if you see
 fewer than 31 entities something did not import and it is worth doing again
 before you continue. Press Finish.
+
+**If you ever import this file a second time**, to pick up a newer version,
+the Selection step arrives with both rows **unticked** and Maltego will report
+*"Nothing was imported"* if you simply press Next. Tick them yourself. Maltego
+also will not replace an entity that already exists, so to take a genuinely
+updated ontology you have to remove the old entities first: quit Maltego,
+delete `~/.maltego/<version>/config/Maltego/Entities/METEORSTORM/`, start it
+again and import.
 
 ## Step 4. Import the transforms
 
@@ -212,17 +221,18 @@ Press Finish. Installation is done. Everything from here is using it.
 ## Step 5. Build and open the example graph
 
 The repository ships a worked example: a SATCOM provider and its customers,
-enumerated from the CISA and FBI joint advisory AA22-076A. Everything in it
-is synthetic and resolves to nothing in the world.
+enumerated from the CISA and FBI joint advisory AA22-076A. The threats are the
+advisory's; the platform they sit on is representative rather than any real
+operator's, and resolves to nothing in the world.
 
 Build its graph:
 
 ```bash
-python3 tools/build_scenario_mtgx.py h3-aa22-076-satcom
+python3 tools/build_scenario_mtgx.py aa22-076-satcom
 ```
 
 Then in Maltego choose **File, Open** and open
-`scenarios/h3-aa22-076-satcom/graphs/all_scenarios.mtgx`.
+`scenarios/aa22-076-satcom/graphs/all_scenarios.mtgx`.
 
 ![The AA22-076 SATCOM platform open in Maltego, 22 entities and 21 links](images/06-graph-open.png)
 
@@ -262,14 +272,14 @@ Click any node. Two panels on the right fill in.
 ![The property view of an asset, showing every field of the nomenclature](images/07-entity-properties.png)
 
 The **Detail View** names the concrete entity type, for example
-`Hardware (AST-HW)`, and the value `AST:HW:Hardware:00`.
+`Hardware Asset (AST-HW)`, and the value `AST:HW:Hardware:00`.
 
 The **Property View** breaks that identifier into its parts, each a real
 field you can search and filter on:
 
 | Field | Example | What it is |
 | --- | --- | --- |
-| Layer | AST | which of the four layers |
+| Layer | AST | which of the four structural layers |
 | Tag | HW | the published two letter code |
 | Label | Hardware | the published name for that code |
 | Ordinal | 00 | which instance, when there are several |
@@ -307,7 +317,7 @@ Four transforms follow the structure:
 | Show Parent PCE(s) | a Segment | the environments containing it |
 | Show Parent Segment(s) | a Service | the segments containing it |
 | Show Parent Service(s) | an Asset | the services containing it |
-| Show Analytic Targets | an Analytic element | the elements it concerns |
+| Show Targets | an Analytic element | the elements it concerns |
 
 Try **Show Parent PCE(s)** on `SEG:LI:Link:00`. Both environments come back,
 which is how you confirm the transforms read the whole parent chain rather
@@ -423,7 +433,7 @@ Without a key the transform stops and tells you so; nothing breaks.
 Copy the example folder, replace its `scenarios.yaml`, and build:
 
 ```bash
-cp -r scenarios/h3-aa22-076-satcom scenarios/my-platform
+cp -r scenarios/aa22-076-satcom scenarios/my-platform
 # edit scenarios/my-platform/scenarios.yaml
 python3 tools/build_scenario_mtgx.py my-platform
 ```
@@ -460,10 +470,17 @@ the category rows.
 
 ## A note on the data
 
-The example scenario describes a platform in its own words and resolves to
-nothing in the world: no real infrastructure, no real victim, no real
-campaign attribution. Keep it that way in anything you author from it. The
-one component that reaches a live service is the n2yo lookup, which asks a
+The threats in the example are real. They come from the CISA and FBI joint
+advisory AA22-076A, which describes actual activity against SATCOM networks
+and which the US government attributed to Russian state-sponsored actors. Each
+one quotes the advisory language it came from.
+
+The platform is not. It is a representative SATCOM architecture, not any real
+operator's: no company is named, and there are no addresses, hostnames,
+accounts or indicators. Nothing resolves to anything in the world and nothing
+names a victim. Keep it that way in anything you author from it.
+
+The one component that reaches a live service is the n2yo lookup, which asks a
 public API about publicly catalogued objects.
 
 ## Appendix A. The taxonomy: TEN
@@ -555,7 +572,7 @@ names a parent in the layer above it.
 A fifth layer, `AN`, carries the findings: analytic constructs for threat,
 detection and resilience. Its six elements have no parent. They **anchor** to
 the structural elements they concern through a target field, which is why the
-Show Analytic Targets transform exists.
+Show Targets transform exists.
 
 ![The analytic layer: six findings elements, each anchoring to platform elements through one of three target fields.](images/an-analytic-layer.png)
 

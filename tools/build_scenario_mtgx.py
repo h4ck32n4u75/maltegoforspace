@@ -132,7 +132,7 @@ def parse_eten(eten: str) -> tuple[str, str, str, str]:
 def node_from_yaml(d: dict, parent_eten: str) -> Node:
     layer, tag, label, ordinal = parse_eten(d["eten"])
     # The tree nests one parent, but an enumeration may be a DAG: a source
-    # file (H3 emits this) lists the rest under `additional_parents`. All
+    # file lists the rest under `additional_parents`. All
     # parents are comma-joined into the `parent` property, which is exactly
     # what transforms/_refs.py::parse_refs reads, and build_graphml draws an
     # edge per resolvable parent, so the DAG survives both on the graph and

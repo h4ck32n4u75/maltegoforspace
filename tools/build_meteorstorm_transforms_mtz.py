@@ -182,7 +182,7 @@ def main() -> None:
     if not PROJECT.exists():
         raise SystemExit(f"project.py not found at {PROJECT}")
 
-    # Group transforms by set so multi-set bundles (METEORSTORM + MalTegoForSpace)
+    # Group transforms by set so multi-set bundles (METEORSTORM + #maltegoforspace)
     # produce one TransformSets/<name>.set file per set.
     sets: dict[str, list[Transform]] = {}
     for t in TRANSFORMS:

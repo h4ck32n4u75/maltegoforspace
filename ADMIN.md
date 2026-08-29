@@ -16,6 +16,15 @@ Pure transform-code edits don't require an admin build: Maltego invokes the
 Python source live; only the .mtz needs rebuilding if you change the transform
 **registration** (display name, input entity, set membership).
 
+## Before you run it
+
+The entity builder reads the published METEORSTORM taxonomy exports and copies
+every Label and Definition from them verbatim. Put
+`meteorstorm_data_model_v2.json` and `meteorstorm_analytic_layer_v2.json` in
+`~/Downloads`, or point `METEORSTORM_TAXONOMY_DIR` at wherever they live. The
+build stops with a clear message if they are missing, rather than shipping a
+bundle with hand-copied text that has drifted from the taxonomy.
+
 ## Run it
 
 ```bash
@@ -33,11 +42,11 @@ This creates `.venv-build/` (Pillow) for icon rendering, rebuilds
 - **Do NOT commit `meteorstorm-transforms.mtz`**: its XML contains absolute
   filesystem paths specific to the building machine. End users regenerate it
   via `./setup.sh`.
-- **Do NOT commit `.venv-build/` or `meteorstorm-transforms/.venv/`** , 
-  machine-specific Python environments.
+- **Do NOT commit `.venv-build/` or `meteorstorm-transforms/.venv/`**: both
+  are machine-specific Python environments.
 
-A `.gitignore` for the two venvs and the machine-specific bundle would be
-appropriate; not currently in place.
+`.gitignore` already covers the two venvs, the machine-specific bundle, and
+the transform registry CSVs that `project.py` regenerates on every run.
 
 ## Adding a new transform
 
@@ -64,7 +73,8 @@ appropriate; not currently in place.
 | Path | Purpose |
 |---|---|
 | `tools/admin-build.sh` | Full rebuild entry: creates both venvs, runs both builders |
-| `tools/build_meteorstorm_mtz.py` | Source of truth for the entity ontology |
+| `tools/build_meteorstorm_mtz.py` | Builds the entity ontology. Reads the published taxonomy exports at build time; it is not itself the source of truth |
+| published taxonomy exports | `meteorstorm_data_model_v2.json` and `meteorstorm_analytic_layer_v2.json`, read from `~/Downloads` or `METEORSTORM_TAXONOMY_DIR`. Every Label and Definition in the bundle comes from these, verbatim |
 | `tools/build_meteorstorm_transforms_mtz.py` | Builder for the local-transforms bundle |
 | `tools/requirements.txt` | `Pillow`: admin-only |
 | `meteorstorm-transforms/requirements.txt` | `maltego-trx` + `requests`: runtime |

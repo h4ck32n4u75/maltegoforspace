@@ -2,15 +2,18 @@
 
 **No trademark rights are granted by the software licence.** The licence in
 `LICENSE` covers copyright in the code. It does not grant, and must not be
-read as granting, any right in the names, logos or other marks below.
+read as granting, any right in the names, logos or other marks below. That
+includes the **h4ck32n4u75** wordmark and logo.
 
 ## The marks
 
 - **METEORSTORM**
-- **MalTegoForSpace**
-- **H3**, and **Hackathon as a Service (HAAS)**
-- **SCOR**, and **Space Cybersecurity Operations and Resilience Platform
-  Professional Center of Excellence**
+- **#maltegoforspace**
+- **SCOR**
+- **SCORP²**, and **Space Cybersecurity Operations and Resilience Platform
+  Professional™**
+- **Space Cybersecurity Operations and Resilience Platform Professional
+  Center of Excellence**
 - **303 Overwatch**
 
 These are marks of William O. Ferguson. Rights in them are reserved in
@@ -19,7 +22,7 @@ full.
 ## What you may do without asking
 
 - **Say what your work uses.** Nominative reference is fine: "built on
-  METEORSTORM", "compatible with MalTegoForSpace", "uses the METEORSTORM
+  METEORSTORM", "compatible with #maltegoforspace", "uses the METEORSTORM
   taxonomy". Describe the relationship accurately and do not imply that we
   produced, endorsed or approved your work.
 - **Use the taxonomy vocabulary.** The METEORSTORM element names, tags and
@@ -43,8 +46,9 @@ full.
 
 If you distribute a modified version, you must remove the marks from the
 product name and from anything a user would read as branding. You may, and
-should, state factually what it is derived from, for example: "a fork of
-MalTegoForSpace, not affiliated with or endorsed by William O. Ferguson."
+should, state factually what it is derived from, for example: "a fork
+of #maltegoforspace, not affiliated with or endorsed by William O.
+Ferguson."
 
 ## Asking
 

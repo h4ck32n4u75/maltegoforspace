@@ -6,10 +6,6 @@
 >
 > First Edition · June 2026 · Quick Reference Companion to Volume 0: Foundations
 
-> **Note:** Converted from `scenarios/METEORSTORM_Quick_Guide.docx` (now removed) on 2026-05-15. Two minor discrepancies remain between this document and the current Prometheus Maltego plugin:
-> - §10.1 lists `maltegoforspace.Satellite`: the plugin now uses `meteorstorm.Satellite` (suite consolidated into a single category).
-> - §10.2 says the n2yo transform requires the `N2YO_API_KEY` env var: the plugin now reads an `api_key` property on the Satellite entity first and falls back to the env var only when that field is blank.
-
 ---
 
 ## 1. Background
@@ -66,7 +62,7 @@ Where `LAYER` is the three-letter decomposition layer (PCE, SEG, SVC, AST, AN), 
 | SEG | `SEG-GR-Ground` | The Ground value in the Segment layer. |
 | SVC | `SVC-CP-Control Plane` | The Control Plane value in the Service layer. |
 | AST | `AST-HW-Hardware` | The Hardware value in the Asset layer. |
-| AN | `AN-IOC-Indicator of Compromise` | The Indicator-of-Compromise value in the Analytic layer. |
+| AN | `AN-IOC-Indicator of Compromise (IoC)` | The Indicator-of-Compromise value in the Analytic layer. |
 
 ## 5. Enumerated Taxonomic Element Nomenclature (ETEN)
 
@@ -76,7 +72,7 @@ The Enumerated Taxonomic Element Nomenclature (ETEN) is the colon-delimited iden
 
 The `ORDINAL` is a two-digit number starting at 00 that distinguishes multiple instances of the same TAG within one platform enumeration. The TEN defines the schema; the ETEN is the outcome of using the schema.
 
-In the Prometheus Maltego plugin, the **ETEN is the value displayed on the entity node**: drag a `Hardware (AST-HW)` template onto a graph and you'll see `AST:HW:Hardware:00` as the node label, not the TEN form. Editing the ETEN's ordinal portion (and keeping the separate ORDINAL field in sync) is how the analyst captures a specific instance on the canvas.
+In the #maltegoforspace Maltego plugin, the **ETEN is the value displayed on the entity node**: drag a `Hardware Asset (AST-HW)` template onto a graph and you'll see `AST:HW:Hardware:00` as the node label, not the TEN form. Editing the ETEN's ordinal portion (and keeping the separate ORDINAL field in sync) is how the analyst captures a specific instance on the canvas.
 
 **Table 5.1. Enumerated Taxonomic Element Nomenclature, with worked examples.**
 
@@ -86,7 +82,7 @@ In the Prometheus Maltego plugin, the **ETEN is the value displayed on the entit
 | SEG | `SEG:GR:Ground:00` | Instance 00 of the Ground segment, a child of `PCE:TE:Terrestrial:00`. |
 | SVC | `SVC:CP:Control Plane:00` | Instance 00 of the Control Plane service hosted on the Ground segment. |
 | AST | `AST:HW:Hardware:00` | Instance 00 of a Hardware asset implementing `SVC:CP:Control Plane:00`. |
-| AN | `AN:IOC:Indicator of Compromise:00` | Instance 00 of a confirmed Indicator of Compromise observed on the platform. |
+| AN | `AN:IOC:Indicator of Compromise (IoC):00` | Instance 00 of a confirmed Indicator of Compromise observed on the platform. |
 
 ## 6. Ontology Element Nomenclature
 
@@ -138,11 +134,11 @@ Operational zone in which a capability primarily exists or is exercised. PCE is 
 
 | Layer | Tag | Label | Description |
 |---|---|---|---|
-| PCE | TE | Terrestrial | Surface-based operational zones on planetary bodies. |
-| PCE | AQ | Aquatic | Water-based operational zones, including maritime domains. |
-| PCE | AE | Aerial | Atmospheric operational zones spanning low, high, and near-space regions. |
-| PCE | OR | Orbital | Operational zones within planetary or satellite orbits. |
-| PCE | DS | Deep Space | Operational zones beyond planetary orbital regimes. |
+| PCE | TE | Terrestrial Environment | Surface-based operational zones on planetary bodies. |
+| PCE | AQ | Aquatic Environment | Water-based operational zones, including but not limited to Earth's maritime domains. |
+| PCE | AE | Aerial Environment | Atmospheric operational zones spanning lower, upper, and near-space regions. |
+| PCE | OR | Orbital Environment | Operational zones within planetary or satellite orbits. |
+| PCE | DS | Deep Space Environment | Operational zones beyond planetary orbital regimes. |
 
 ### 8.2 Segment (SEG)
 
@@ -154,9 +150,9 @@ Service and asset enclaves that compose the system across environments. Every Se
 |---|---|---|---|
 | SEG | LA | Launch | Surface-based services and assets for primary launch operations. |
 | SEG | LI | Link | Services and assets enabling platform communications across signal paths. |
-| SEG | GR | Ground | Surface-based services and assets for primary platform operations; primary locus of control-plane activity. |
+| SEG | GR | Ground | Surface-based services and assets for primary platform operations, serving as the primary locus of control plane activity. |
 | SEG | US | User | Services and assets for primary end-user operations. |
-| SEG | AQ | Aquatic | Water-based services and assets for primary platform operations. |
+| SEG | AQ | Aquatic | Water-based services and assets for primary platform operations, not limited to Earth's maritime domains. |
 | SEG | LO | Low Altitude | Aerial services and assets in the lower atmosphere. |
 | SEG | HI | High Altitude | Aerial services and assets above the lower atmosphere but below near space. |
 | SEG | NE | Near Space | Aerial services and assets above high altitude and below orbital regions. |
@@ -173,7 +169,7 @@ Functional planes that organize control and data responsibilities. Every Service
 |---|---|---|---|
 | SVC | CP | Control Plane | Services for managing and orchestrating platform control functions. |
 | SVC | DP | Data Plane | Services for managing and orchestrating mission product functions. |
-| SVC | HY | Hybrid | Services integrating both control and data plane functionalities. |
+| SVC | HY | Hybrid Service | Services integrating both control and data plane functionalities. |
 
 ### 8.4 Asset (AST)
 
@@ -183,12 +179,12 @@ Asset classes composing the system and its interfaces. Every Asset enumerates a 
 
 | Layer | Tag | Label | Description |
 |---|---|---|---|
-| AST | HW | Hardware | Physical components supporting platform operations. |
-| AST | FW | Firmware | Embedded control code governing hardware functions. |
-| AST | SW | Software | Applications and logic executing operational tasks. |
-| AST | DA | Data | Information generated, processed, or consumed by the platform. |
-| AST | SI | Signal | Communication channels and transmission frequencies. |
-| AST | HY | Hybrid | Composite elements combining multiple asset types. |
+| AST | HW | Hardware Asset | Physical components supporting platform operations. |
+| AST | FW | Firmware Asset | Embedded control code governing hardware functions. |
+| AST | SW | Software Asset | Applications and logic executing operational tasks. |
+| AST | DA | Data Asset | Information generated, processed, or consumed by the platform. |
+| AST | SI | Signal Asset | Communication channels and transmission frequencies. |
+| AST | HY | Hybrid Asset | Composite elements combining multiple asset types. |
 
 ### 8.5 Analytic Layer (AN)
 
@@ -198,12 +194,12 @@ Classifies what an analyst knows about the platform. Analytic entries do not enu
 
 | Layer | Tag | Label | Description |
 |---|---|---|---|
-| AN | IOC | Indicator of Compromise | Verifiable indication that the platform has been compromised. |
-| AN | IOA | Indicator of Attack | Verifiable indication that the platform has been targeted. |
-| AN | ATT | Attack Path | Known or modeled attack path for a converged space system. |
-| AN | THR | Threat | Known adversarial threat to the platform. |
-| AN | DET | Detection Signature | Pattern, signal, or logic that triggers on contextualized threat behavior. |
-| AN | RES | Resilience Measure | Protective capability ensuring resistance or recovery from threats, for either immediate implementation or as feedback for future platform engineering efforts. |
+| AN | ATT | Attack Path | Confirmed attack path for a converged space system. |
+| AN | IOC | Indicator of Compromise (IoC) | Confirmed indication that a converged space system has been compromised. |
+| AN | IOA | Indicator of Attack (IoA) | Confirmed indication that a converged space system has been attacked. |
+| AN | THR | Threat | Confirmed and active threat against a converged space system. |
+| AN | DET | Detection Signature | Validated and operational pattern, signal, or logic that triggers on contextualized threat behavior for a converged space system. |
+| AN | RES | Resilience Measure | Validated and operational protective capability ensuring converged space system resistance or recovery from confirmed threats. |
 
 ## 9. MISP Integration
 
@@ -227,39 +223,39 @@ Each tag maps directly to a TAG value from the corresponding data-model layer (S
 
 ## 10. Maltego Integration (Prometheus Plugin)
 
-Maltego is the recommended graph-based investigation workbench for METEORSTORM. The Prometheus plugin extends Maltego with entities and transforms that map directly onto the METEORSTORM data model, so an analyst can drop a Taxonomic Element Nomenclature onto the graph and resolve its PARENT or TARGET ontology with a right-click. The plugin is distributed as two `.mtz` archives that import into Maltego Community Edition 4.11+ through the standard Import Config wizard. Installation and validation are walked end-to-end in Volume 0 Chapter 10.
+Maltego is the recommended graph-based investigation workbench for METEORSTORM. The #maltegoforspace plugin extends Maltego with entities and transforms that map directly onto the METEORSTORM data model, so an analyst can drop a Taxonomic Element Nomenclature onto the graph and resolve its PARENT or TARGET ontology with a right-click. The plugin is distributed as two `.mtz` archives that import into Maltego Community Edition 4.11+ through the standard Import Config wizard. Installation and validation are walked end-to-end in Volume 0 Chapter 10.
 
 ### 10.1 Entities
 
-The Prometheus entity bundle adds 31 entities to Maltego: one entity per LAYER and TAG combination across the five METEORSTORM layers, plus one bonus Satellite entity used as an OSINT seed. Every METEORSTORM entity is pre-set with its layer, TAG, label, and Appendix-A description; the analyst supplies the ORDINAL and DESCRIPTION fields to complete the ETEN.
+The #maltegoforspace entity bundle adds 31 entities to Maltego: one entity per LAYER and TAG combination across the five METEORSTORM layers, plus one bonus Satellite entity used as an OSINT seed. Every METEORSTORM entity is pre-set with its layer, TAG, label, and Appendix-A description; the analyst supplies the ORDINAL and DESCRIPTION fields to complete the ETEN.
 
-**Table 10.1. Prometheus plugin entity catalog.**
+**Table 10.1. #maltegoforspace plugin entity catalog.**
 
 | Entity Group | Count | Examples |
 |---|---|---|
-| `meteorstorm.PCE.*` | 5 | PCE.TE (Terrestrial), PCE.AQ (Aquatic), PCE.AE (Aerial), PCE.OR (Orbital), PCE.DS (Deep Space) |
+| `meteorstorm.PCE.*` | 5 | PCE.TE (Terrestrial Environment), PCE.AQ (Aquatic Environment), PCE.AE (Aerial Environment), PCE.OR (Orbital Environment), PCE.DS (Deep Space Environment) |
 | `meteorstorm.SEG.*` | 10 | SEG.LA, SEG.LI, SEG.GR, SEG.US, SEG.AQ, SEG.LO, SEG.HI, SEG.NE, SEG.SP, SEG.DE |
-| `meteorstorm.SVC.*` | 3 | SVC.CP (Control Plane), SVC.DP (Data Plane), SVC.HY (Hybrid) |
+| `meteorstorm.SVC.*` | 3 | SVC.CP (Control Plane), SVC.DP (Data Plane), SVC.HY (Hybrid Service) |
 | `meteorstorm.AST.*` | 6 | AST.HW, AST.FW, AST.SW, AST.DA, AST.SI, AST.HY |
 | `meteorstorm.AN.*` | 6 | AN.IOC, AN.IOA, AN.ATT, AN.THR, AN.DET, AN.RES |
-| `meteorstorm.Satellite` *(was `maltegoforspace.Satellite`)* | 1 | n2yo-integrated OSINT seed; carries NORAD ID and observer geographic position. |
+| `meteorstorm.Satellite`  | 1 | n2yo-integrated OSINT seed; carries NORAD ID and observer geographic position. |
 
 ### 10.2 Transforms
 
 The plugin ships five right-click transforms. Four are auto-link transforms that resolve the METEORSTORM ontology by walking the PARENT or TARGET reference field on an entity. The fifth is an OSINT pivot against the public n2yo satellite-tracking API. Each transform appears in the Maltego context menu only on entities of the appropriate input type.
 
-**Table 10.2. Prometheus plugin transform catalog.**
+**Table 10.2. #maltegoforspace plugin transform catalog.**
 
 | Transform | Input Entity | What it does |
 |---|---|---|
 | Show Parent PCE(s) | `meteorstorm.SEG.*` | Reads the segment's parent field, materializes each referenced PCE entity on the graph, and draws the structural-ontology edge. |
 | Show Parent Segment(s) | `meteorstorm.SVC.*` | Reads the service's parent field, materializes each referenced Segment entity, and draws the structural-ontology edge. |
 | Show Parent Service(s) | `meteorstorm.AST.*` | Reads the asset's parent field, materializes the referenced Service entity, and draws the structural-ontology edge. |
-| Show Analytic Targets | `meteorstorm.AN.*` | Reads target_refs and target_type, materializes every structural entity the analytic claim attaches to (TOE / TDM / TRE), and draws the analytic-ontology edges. |
+| Show Targets | `meteorstorm.AN.*` | Reads target_refs and target_type, materializes every structural entity the analytic claim attaches to (TOE / TDM / TRE), and draws the analytic-ontology edges. |
 | Lookup Satellite Passes (n2yo) | `meteorstorm.Satellite` | Queries the public n2yo API for the next radio passes of the named satellite over the configured observer location. Reads the API key from the entity's `api_key` property; falls back to the `N2YO_API_KEY` environment variable if blank. |
 
 Together, the 31 entities and 5 transforms make every Taxonomic Element Nomenclature in the METEORSTORM data model directly representable on a Maltego graph, and every PARENT or TARGET ontology relationship resolvable as a one-click transform. The recommended operator platform is Kali Linux, where Maltego CE installs via apt and the plugin's Python transform service runs in a virtualenv created by the repository `setup.sh` script.
 
 ## Where to Go Next
 
-This Quick Guide is the desk-side reference. Operational depth lives in the SCORP² Cookbook Series: Volume 0 (Foundations) develops the data model and the analytic method end to end; subsequent volumes develop each of the five functions; the Exercises volume develops the Systems Experimentation Integration phase. The METEORSTORM plugin for MISP and the Prometheus plugin for Maltego turn this Quick Guide into a working investigation surface on a Kali Linux workstation.
+This Quick Guide is the desk-side reference. Operational depth lives in the SCORP² Cookbook Series: Volume 0 (Foundations) develops the data model and the analytic method end to end; subsequent volumes develop each of the five functions; the Exercises volume develops the Systems Experimentation Integration phase. The METEORSTORM plugin for MISP and the #maltegoforspace plugin for Maltego turn this Quick Guide into a working investigation surface on a Kali Linux workstation.
