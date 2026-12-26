@@ -497,8 +497,8 @@ and all four are published:
 ```
 LAYER - TAG - LABEL - DEFINITION
 
-PCE - TE - Terrestrial Environment - Surface-based operational zones
-                                     on planetary bodies.
+PCE - TE - Terrestrial Environment - Operational zones on or under land,
+                                     on Earth or beyond.
 ```
 
 | Field | What it holds |
@@ -521,11 +521,11 @@ names a parent in the layer above it.
 
 | TEN | Label | Definition |
 | --- | --- | --- |
-| `PCE-TE` | Terrestrial Environment | Surface-based operational zones on planetary bodies. |
-| `PCE-AQ` | Aquatic Environment | Water-based operational zones, including but not limited to Earth's maritime domains. |
-| `PCE-AE` | Aerial Environment | Atmospheric operational zones spanning lower, upper, and near-space regions. |
-| `PCE-OR` | Orbital Environment | Operational zones within planetary or satellite orbits. |
-| `PCE-DS` | Deep Space Environment | Operational zones beyond planetary orbital regimes. |
+| `PCE-TE` | Terrestrial Environment | Operational zones on or under land, on Earth or beyond. |
+| `PCE-AQ` | Aquatic Environment | Operational zones on, in, or under water, including the seabed and water beneath land or ice, on Earth or any other planet or moon. |
+| `PCE-AE` | Aerial Environment | Atmospheric operational zones spanning low-altitude, high-altitude, and near-space regions. |
+| `PCE-OR` | Orbital Environment | Operational zones in orbit around a planet or moon, or in Earth-Moon space. |
+| `PCE-DS` | Deep Space Environment | Operational zones beyond Earth-Moon space, outside any planet or moon orbit. |
 
 ### Layer 2, SEG, Segment
 
@@ -533,16 +533,16 @@ names a parent in the layer above it.
 
 | TEN | Label | Definition |
 | --- | --- | --- |
-| `SEG-LA` | Launch | Surface-based services and assets for primary launch operations. |
+| `SEG-LA` | Launch | Services and assets for primary launch operations, from land, water, or air. |
 | `SEG-LI` | Link | Services and assets enabling platform communications across signal paths. |
-| `SEG-GR` | Ground | Surface-based services and assets for primary platform operations, serving as the primary locus of control plane activity. |
+| `SEG-GR` | Ground | Services and assets on or under land for primary platform operations, where most control plane activity takes place. |
 | `SEG-US` | User | Services and assets for primary end-user operations. |
-| `SEG-AQ` | Aquatic | Water-based services and assets for primary platform operations, not limited to Earth's maritime domains. |
+| `SEG-AQ` | Aquatic | Services and assets on, in, or under water, including the seabed and water beneath land or ice, on Earth or any other planet or moon, for primary platform operations. |
 | `SEG-LO` | Low Altitude | Aerial services and assets in the lower atmosphere. |
 | `SEG-HI` | High Altitude | Aerial services and assets above the lower atmosphere but below near space. |
 | `SEG-NE` | Near Space | Aerial services and assets above high altitude and below orbital regions. |
-| `SEG-SP` | Space | Services and assets operating in planetary or satellite orbits. |
-| `SEG-DE` | Deep Space | Services and assets operating beyond planetary orbital regimes. |
+| `SEG-SP` | Space | Services and assets in orbit around a planet or moon, or in Earth-Moon space. |
+| `SEG-DE` | Deep Space | Services and assets beyond Earth-Moon space, outside any planet or moon orbit. |
 
 ### Layer 3, SVC, Service
 
@@ -687,7 +687,7 @@ generator refuses to draw anything that does not:
 
 | On the figure | Where it comes from |
 | --- | --- |
-| The layer name and the sentence under it | `meteorstorm_data_model_v2`, verbatim |
+| The layer name and the sentence under it | `taxonomy/machinetag.json`, verbatim |
 | `LAYER:TAG:LABEL:ORDINAL` and the name beneath it | The element's own ETEN fields |
 | `PARENT ...` | The element's PARENT field, comma separated |
 | The counts on the title line | Derived from the enumeration, never typed |

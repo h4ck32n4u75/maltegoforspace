@@ -134,11 +134,11 @@ Operational zone in which a capability primarily exists or is exercised. PCE is 
 
 | Layer | Tag | Label | Description |
 |---|---|---|---|
-| PCE | TE | Terrestrial Environment | Surface-based operational zones on planetary bodies. |
-| PCE | AQ | Aquatic Environment | Water-based operational zones, including but not limited to Earth's maritime domains. |
-| PCE | AE | Aerial Environment | Atmospheric operational zones spanning lower, upper, and near-space regions. |
-| PCE | OR | Orbital Environment | Operational zones within planetary or satellite orbits. |
-| PCE | DS | Deep Space Environment | Operational zones beyond planetary orbital regimes. |
+| PCE | TE | Terrestrial Environment | Operational zones on or under land, on Earth or beyond. |
+| PCE | AQ | Aquatic Environment | Operational zones on, in, or under water, including the seabed and water beneath land or ice, on Earth or any other planet or moon. |
+| PCE | AE | Aerial Environment | Atmospheric operational zones spanning low-altitude, high-altitude, and near-space regions. |
+| PCE | OR | Orbital Environment | Operational zones in orbit around a planet or moon, or in Earth-Moon space. |
+| PCE | DS | Deep Space Environment | Operational zones beyond Earth-Moon space, outside any planet or moon orbit. |
 
 ### 8.2 Segment (SEG)
 
@@ -148,16 +148,16 @@ Service and asset enclaves that compose the system across environments. Every Se
 
 | Layer | Tag | Label | Description |
 |---|---|---|---|
-| SEG | LA | Launch | Surface-based services and assets for primary launch operations. |
+| SEG | LA | Launch | Services and assets for primary launch operations, from land, water, or air. |
 | SEG | LI | Link | Services and assets enabling platform communications across signal paths. |
-| SEG | GR | Ground | Surface-based services and assets for primary platform operations, serving as the primary locus of control plane activity. |
+| SEG | GR | Ground | Services and assets on or under land for primary platform operations, where most control plane activity takes place. |
 | SEG | US | User | Services and assets for primary end-user operations. |
-| SEG | AQ | Aquatic | Water-based services and assets for primary platform operations, not limited to Earth's maritime domains. |
+| SEG | AQ | Aquatic | Services and assets on, in, or under water, including the seabed and water beneath land or ice, on Earth or any other planet or moon, for primary platform operations. |
 | SEG | LO | Low Altitude | Aerial services and assets in the lower atmosphere. |
 | SEG | HI | High Altitude | Aerial services and assets above the lower atmosphere but below near space. |
 | SEG | NE | Near Space | Aerial services and assets above high altitude and below orbital regions. |
-| SEG | SP | Space | Services and assets operating in planetary or satellite orbits. |
-| SEG | DE | Deep Space | Services and assets operating beyond planetary orbital regimes. |
+| SEG | SP | Space | Services and assets in orbit around a planet or moon, or in Earth-Moon space. |
+| SEG | DE | Deep Space | Services and assets beyond Earth-Moon space, outside any planet or moon orbit. |
 
 ### 8.3 Service (SVC)
 
@@ -196,10 +196,10 @@ Classifies what an analyst knows about the platform. Analytic entries do not enu
 |---|---|---|---|
 | AN | ATT | Attack Path | Confirmed attack path for a converged space system. |
 | AN | IOC | Indicator of Compromise (IoC) | Confirmed indication that a converged space system has been compromised. |
-| AN | IOA | Indicator of Attack (IoA) | Confirmed indication that a converged space system has been attacked. |
+| AN | IOA | Indicator of Attack (IoA) | Confirmed indication that a converged space system is under attack. |
 | AN | THR | Threat | Confirmed and active threat against a converged space system. |
 | AN | DET | Detection Signature | Validated and operational pattern, signal, or logic that triggers on contextualized threat behavior for a converged space system. |
-| AN | RES | Resilience Measure | Validated and operational protective capability ensuring converged space system resistance or recovery from confirmed threats. |
+| AN | RES | Resilience Measure | Protective capability, operational or planned for a future design, ensuring converged space system resistance or recovery from confirmed threats. |
 
 ## 9. MISP Integration
 

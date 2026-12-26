@@ -18,12 +18,16 @@ Python source live; only the .mtz needs rebuilding if you change the transform
 
 ## Before you run it
 
-The entity builder reads the published METEORSTORM taxonomy exports and copies
-every Label and Definition from them verbatim. Put
-`meteorstorm_data_model_v2.json` and `meteorstorm_analytic_layer_v2.json` in
-`~/Downloads`, or point `METEORSTORM_TAXONOMY_DIR` at wherever they live. The
-build stops with a clear message if they are missing, rather than shipping a
-bundle with hand-copied text that has drifted from the taxonomy.
+The entity builder reads `taxonomy/machinetag.json` and copies every Label and
+Definition from it verbatim. That file is an unchanged copy of
+[`meteorstorm/machinetag.json`](https://github.com/MISP/misp-taxonomies/blob/main/meteorstorm/machinetag.json)
+in MISP/misp-taxonomies, version 3. When MISP publishes a new version:
+
+1. Replace `taxonomy/machinetag.json` with the new file.
+2. Run `./tools/admin-build.sh`.
+3. Run `.venv-build/bin/python tools/build_scenario_mtgx.py aa22-076-satcom`. It needs `PyYAML`.
+4. Copy changed definitions into `docs/GETTING-STARTED.md` and
+   `scenarios/METEORSTORM_Quick_Guide.md`.
 
 ## Run it
 
@@ -73,8 +77,8 @@ the transform registry CSVs that `project.py` regenerates on every run.
 | Path | Purpose |
 |---|---|
 | `tools/admin-build.sh` | Full rebuild entry: creates both venvs, runs both builders |
-| `tools/build_meteorstorm_mtz.py` | Builds the entity ontology. Reads the published taxonomy exports at build time; it is not itself the source of truth |
-| published taxonomy exports | `meteorstorm_data_model_v2.json` and `meteorstorm_analytic_layer_v2.json`, read from `~/Downloads` or `METEORSTORM_TAXONOMY_DIR`. Every Label and Definition in the bundle comes from these, verbatim |
+| `tools/build_meteorstorm_mtz.py` | Builds the entity ontology. Reads `taxonomy/machinetag.json` at build time; it is not itself the source of truth |
+| `taxonomy/machinetag.json` | The official MISP taxonomy file, version 3. Every Label and Definition in the bundle comes from these, verbatim |
 | `tools/build_meteorstorm_transforms_mtz.py` | Builder for the local-transforms bundle |
 | `tools/requirements.txt` | `Pillow`: admin-only |
 | `meteorstorm-transforms/requirements.txt` | `maltego-trx` + `requests`: runtime |

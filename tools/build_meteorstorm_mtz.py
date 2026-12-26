@@ -35,34 +35,27 @@ OUT = Path(__file__).resolve().parent.parent / "meteorstorm.mtz"
 # enumerated rows from Appendix A. Every concrete entity in `meteorstorm.mtz`
 # is derived from one row here: there is no separate hand-maintained list of
 # entities to drift out of sync.
-#: The published exports. Labels, Definitions and layer names are read from
-#: these at build time rather than transcribed here: a hand-copied definition
-#: drifts, and this bundle is what every user imports and reads in Maltego.
-#: Override the directory with METEORSTORM_TAXONOMY_DIR.
-TAXONOMY_DIR = Path(os.environ.get(
-    "METEORSTORM_TAXONOMY_DIR", str(Path.home() / "Downloads")))
-TAXONOMY_FILES = ("meteorstorm_data_model_v2.json",
-                  "meteorstorm_analytic_layer_v2.json")
+#: The official MISP taxonomy file, kept in this repository as an unchanged copy
+#: of meteorstorm/machinetag.json in MISP/misp-taxonomies. Labels, definitions
+#: and layer names are read from it at build time and never typed by hand.
+#: Override the file with METEORSTORM_TAXONOMY.
+TAXONOMY_FILE = Path(os.environ.get(
+    "METEORSTORM_TAXONOMY",
+    str(Path(__file__).resolve().parent.parent / "taxonomy" / "machinetag.json")))
 
 
 def _published() -> tuple[dict, dict]:
     """(layer -> published layer name, (layer, tag) -> (Label, Definition))."""
+    if not TAXONOMY_FILE.exists():
+        raise SystemExit(f"taxonomy file not found: {TAXONOMY_FILE}")
     layers, rows = {}, {}
-    for name in TAXONOMY_FILES:
-        f = TAXONOMY_DIR / name
-        if not f.exists():
-            raise SystemExit(
-                f"taxonomy export not found: {f}\n"
-                "The entity bundle is built from the published exports. Put "
-                "them in ~/Downloads or set METEORSTORM_TAXONOMY_DIR.")
-        d = json.loads(f.read_text())
-        for pr in d["predicates"]:
-            layers[pr["value"]] = pr["expanded"]
-        for v in d["values"]:
-            for e in v["entry"]:
-                layer, tag = e["value"].split("-", 1)
-                rows[(layer, tag)] = (e["expanded"],
-                                      e["description"].rstrip(".") + ".")
+    d = json.loads(TAXONOMY_FILE.read_text(encoding="utf-8"))
+    for pr in d["predicates"]:
+        layers[pr["value"]] = pr["expanded"]
+    for v in d["values"]:
+        for e in v["entry"]:
+            layer, tag = e["value"].split("-", 1)
+            rows[(layer, tag)] = (e["expanded"], e["description"])
     return layers, rows
 
 
@@ -102,11 +95,11 @@ APPENDIX_A: dict[str, dict] = {
             "fields."
         ),
         "rows": [
-            ("TE", "Terrestrial",  "Surface-based operational zones on planetary bodies."),
-            ("AQ", "Aquatic",      "Water-based operational zones, including maritime domains."),
-            ("AE", "Aerial",       "Atmospheric operational zones spanning low, high, and near-space regions."),
-            ("OR", "Orbital",      "Operational zones within planetary or satellite orbits."),
-            ("DS", "Deep Space",   "Operational zones beyond planetary orbital regimes."),
+            "TE",
+            "AQ",
+            "AE",
+            "OR",
+            "DS",
         ],
     },
     "SEG": {
@@ -124,16 +117,16 @@ APPENDIX_A: dict[str, dict] = {
             "taxonomic elements (comma-separated PCE ETENs)."
         ),
         "rows": [
-            ("LA", "Launch",        "Surface-based services and assets for primary launch operations."),
-            ("LI", "Link",          "Services and assets enabling platform communications across signal paths."),
-            ("GR", "Ground",        "Surface-based services and assets for primary platform operations, serving as the primary locus of control plane activity."),
-            ("US", "User",          "Services and assets for primary end-user operations."),
-            ("AQ", "Aquatic",       "Water-based services and assets for primary platform operations."),
-            ("LO", "Low Altitude",  "Aerial services and assets in the lower atmosphere."),
-            ("HI", "High Altitude", "Aerial services and assets above the lower atmosphere but below near space."),
-            ("NE", "Near Space",    "Aerial services and assets above high altitude and below orbital regions."),
-            ("SP", "Space",         "Services and assets operating in planetary or satellite orbits."),
-            ("DE", "Deep Space",    "Services and assets operating beyond planetary orbital regimes."),
+            "LA",
+            "LI",
+            "GR",
+            "US",
+            "AQ",
+            "LO",
+            "HI",
+            "NE",
+            "SP",
+            "DE",
         ],
     },
     "SVC": {
@@ -154,9 +147,9 @@ APPENDIX_A: dict[str, dict] = {
             "more than one Segment; N when confined to exactly one."
         ),
         "rows": [
-            ("CP", "Control Plane", "Services for managing and orchestrating platform control functions."),
-            ("DP", "Data Plane",    "Services for managing and orchestrating mission product functions."),
-            ("HY", "Hybrid",        "Services integrating both control and data plane functionalities."),
+            "CP",
+            "DP",
+            "HY",
         ],
     },
     "AST": {
@@ -176,12 +169,12 @@ APPENDIX_A: dict[str, dict] = {
             "related Assets which jointly deliver one Service."
         ),
         "rows": [
-            ("HW", "Hardware", "Physical components supporting platform operations."),
-            ("FW", "Firmware", "Embedded control code governing hardware functions."),
-            ("SW", "Software", "Applications and logic executing operational tasks."),
-            ("DA", "Data",     "Information generated, processed, or consumed by the platform."),
-            ("SI", "Signal",   "Communication channels and transmission frequencies."),
-            ("HY", "Hybrid",   "Composite elements combining multiple asset types."),
+            "HW",
+            "FW",
+            "SW",
+            "DA",
+            "SI",
+            "HY",
         ],
     },
     "AN": {
@@ -206,25 +199,25 @@ APPENDIX_A: dict[str, dict] = {
             "Integration Process."
         ),
         "rows": [
-            ("ATT", "Attack Path",              "Known or modeled attack path for a converged space system."),
-            ("IOC", "Indicator of Compromise",  "Verifiable indication that the platform has been compromised."),
-            ("IOA", "Indicator of Attack",      "Verifiable indication that the platform has been targeted."),
-            ("THR", "Threat",                   "Known adversarial threat to the platform."),
-            ("DET", "Detection Signature",      "Pattern, signal, or logic that triggers on contextualized threat behavior."),
-            ("RES", "Resilience Measure",       "Protective capability ensuring resistance or recovery from threats, for either immediate implementation or as feedback for future platform engineering efforts."),
+            "ATT",
+            "IOC",
+            "IOA",
+            "THR",
+            "DET",
+            "RES",
         ],
     },
 }
 
 
-# Every hand-transcribed Label and Definition above is replaced by the
-# published text. The dict keeps only what the taxonomy does not carry: the
-# icon, the section number, the layer index and the ontology sentence.
+# The rows above list only the tags. The Label and the Definition of each tag
+# come from the taxonomy file. The dict keeps what the taxonomy does not carry:
+# the icon, the section number, the layer index and the ontology sentence.
 for _layer, _meta in APPENDIX_A.items():
     _meta["name"] = PUBLISHED_LAYERS[_layer]
     _meta["rows"] = [
         (_tag, PUBLISHED_ROWS[(_layer, _tag)][0], PUBLISHED_ROWS[(_layer, _tag)][1])
-        for _tag, _, _ in _meta["rows"]
+        for _tag in _meta["rows"]
     ]
 
 
