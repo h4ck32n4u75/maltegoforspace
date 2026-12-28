@@ -84,6 +84,7 @@ scenarios:
     # real system.
     analytics:
       - eten: "AN:THR:Threat:00"
+        short_name: "Insecure remote access"
         tag: THR
         label: "Threat"
         description: "State-sponsored actors use insecure remote access tools to reach SATCOM terminals and network equipment."
@@ -92,6 +93,7 @@ scenarios:
         source: Modeled
         phase: Exercise
       - eten: "AN:THR:Threat:01"
+        short_name: "Backup account misuse"
         tag: THR
         label: "Threat"
         description: "Unauthorized use of local or backup accounts within the SATCOM network."
@@ -100,6 +102,7 @@ scenarios:
         source: Modeled
         phase: Exercise
       - eten: "AN:THR:Threat:02"
+        short_name: "Provider trust abuse"
         tag: THR
         label: "Threat"
         description: "Adversary exploits the provider-to-customer trust relationship to reach customer networks and data."
@@ -108,6 +111,7 @@ scenarios:
         source: Modeled
         phase: Exercise
       - eten: "AN:THR:Threat:03"
+        short_name: "Unexpected segment traffic"
         tag: THR
         label: "Threat"
         description: "Traffic from the SATCOM network to other unexpected network segments."
@@ -116,6 +120,7 @@ scenarios:
         source: Modeled
         phase: Exercise
       - eten: "AN:THR:Threat:04"
+        short_name: "Brute force logins"
         tag: THR
         label: "Threat"
         description: "Brute force login attempts over SATCOM network segments against management accounts."
@@ -124,6 +129,7 @@ scenarios:
         source: Modeled
         phase: Exercise
       - eten: "AN:THR:Threat:05"
+        short_name: "Terminal to terminal traffic"
         tag: THR
         label: "Threat"
         description: "Adversary generates unexpected SATCOM terminal to SATCOM terminal traffic between compromised customer edges."
@@ -132,6 +138,7 @@ scenarios:
         source: Modeled
         phase: Exercise
       - eten: "AN:THR:Threat:06"
+        short_name: "Known firmware flaws"
         tag: THR
         label: "Threat"
         description: "Exploitation of known vulnerabilities in terminal firmware, operating systems and software."

@@ -1,0 +1,87 @@
+"""The installer keeps a version that an open Maltego still uses. It runs in a temporary folder, with a stand-in for the Python libraries."""
+import os
+import socket
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def test_a_version_in_use_stays(tmp_path):
+    py = tmp_path / "python"            # makes a small .venv, so that no library is loaded from the internet
+    py.write_text(f'''#!/bin/sh
+if [ "$2" = venv ]; then mkdir -p "$3/bin"; printf '#!/bin/sh\\nexit 0\\n' > "$3/bin/pip"; printf '#!/bin/sh\\necho test\\n' > "$3/bin/python"; chmod 755 "$3/bin/pip" "$3/bin/python"; exit 0; fi
+exec {sys.executable} "$@"
+''')
+    py.chmod(0o755)
+    home = tmp_path / "home"
+    home.mkdir()
+    app = home / "app"
+    env = os.environ | {"HOME": str(home), "PYTHON": str(py), "MFS_HOME": str(app), "MFS_BIN": str(home / "bin"), "MFS_MENU": str(home / "menu"), "MFS_DESKTOP": str(home / "none"), "MFS_GRAPHS": str(home / "graphs")}
+    for n in ("1", "2", "3"):
+        (app / "releases" / n).mkdir(parents=True)
+    (app / "current").symlink_to(app / "releases" / "3")
+    used = subprocess.Popen(["sleep", "60"], cwd=app / "releases" / "1")
+    try:
+        r = subprocess.run([str(ROOT / "install.sh")], env=env, capture_output=True, text=True, timeout=60)
+    finally:
+        used.kill()
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert {p.name for p in (home / "graphs").glob("*.txt")} == {"kestrel orbital, report 1 platform.txt", "kestrel orbital, report 2 incident.txt"}
+    left = {p.name for p in (app / "releases").iterdir()}
+    assert {"1", "3"} < left and "2" not in left and len(left) == 3
+
+
+def test_a_new_secret_word(tmp_path):
+    """The old word stops, the new one works. With a service that runs, the word stays."""
+    from mfs import service
+    run = lambda *a, **k: subprocess.run([sys.executable, "-W", "ignore", "-m", "mfs", *a], cwd=ROOT, env=os.environ | {"MFS_STATE": str(tmp_path), "MFS_PORT": port}, capture_output=True, text=True, timeout=30)
+    with socket.socket() as x:
+        x.bind(("127.0.0.1", 0))
+        port = str(x.getsockname()[1])
+    old = run("address").stdout.strip()
+    r = run("address", "--new")
+    new = r.stdout.strip().splitlines()[-1]
+    assert r.returncode == 0 and new != old and run("address").stdout.strip() == new
+    assert (tmp_path / "service-token").stat().st_mode & 0o777 == 0o600
+    p = subprocess.Popen([sys.executable, "-W", "ignore", "-m", "mfs", "service"], cwd=ROOT, env=os.environ | {"MFS_STATE": str(tmp_path), "MFS_PORT": port}, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        from mfs import certificate
+        get = lambda u: urllib.request.urlopen(u, timeout=5, context=certificate.client_context(tmp_path)).status
+        for _ in range(60):
+            try:
+                assert get(new) == 200
+                break
+            except OSError:
+                time.sleep(0.2)
+        else:
+            raise AssertionError("the service did not start")
+        with pytest.raises(urllib.error.HTTPError) as e:
+            get(old)
+        assert e.value.code == 403
+        r = run("address", "--new")
+        assert r.returncode == 1 and "Close Maltego first" in r.stderr and run("address").stdout.strip() == new
+    finally:
+        p.terminate()
+        p.wait(10)
+
+
+def test_the_logo_is_in_the_window_and_in_the_desktop_icon(tmp_path):
+    """The approved logo: the page shows it with a name for screen readers, and `mfs icon` writes the approved picture."""
+    import subprocess, sys
+    from pathlib import Path
+    brand = Path(__file__).parent.parent / "mfs" / "brand"
+    page = (brand.parent / "copilot.html").read_text(encoding="utf-8")
+    head = page[page.index("<header>"):page.index("</header>")]
+    assert head.count('aria-label="Rubani"') == 1
+    assert "$('name').textContent" not in page   # the title text must not replace the logo
+    for path in __import__("re").findall(r' d="([^"]+)"', (brand / "rubani-logo.svg").read_text(encoding="utf-8")):
+        assert path in head
+    subprocess.run([sys.executable, "-m", "mfs", "icon", str(tmp_path / "icon.png")], check=True, cwd=brand.parent.parent)
+    assert (tmp_path / "icon.png").read_bytes() == (brand / "rubani-icon.png").read_bytes()

@@ -13,13 +13,13 @@ addresses, hostnames, accounts or indicators.
 
 - `scenarios.yaml`: the enumeration itself. Edit this to change the
   platform, then rebuild the graphs.
-- `graphs/`: built from that file by `tools/build_scenario_mtgx.py`. Open
-  `all_scenarios.mtgx` in Maltego CE (File, Open).
+- `graphs/`: built from that file by `mfs build`. Open the graph in Maltego
+  (File, Open).
 
 ## Regenerate
 
 ```bash
-python3 tools/build_scenario_mtgx.py aa22-076-satcom
+mfs build scenarios/aa22-076-satcom/scenarios.yaml scenarios/aa22-076-satcom/graphs
 ```
 
 ## Two structural notes
@@ -32,5 +32,5 @@ the graph carries the full chain rather than the tree.
 
 **The analytic layer.** The seven threats under `analytics:` have no
 structural parent. Each anchors to what it concerns through its `target_refs`
-field, and the builder draws those edges labelled with the target type, `TOE`,
-rather than `PARENT`.
+field, and the builder draws those links as red dashed arrows with the name
+"Target of Exploitation".

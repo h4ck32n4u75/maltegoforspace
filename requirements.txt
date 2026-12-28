@@ -1,0 +1,9 @@
+# Tested together on Python 3.13. PyMISP 3.0.0 does not install together with the other libraries.
+maltego-transforms==1.4.2
+keyring==25.7.0
+PyYAML==6.0.5
+mcp==2.4.1
+anthropic==2.25.0
+pymisp==2.5.34.4
+pypdf==7.4.2
+sgp4==2.27

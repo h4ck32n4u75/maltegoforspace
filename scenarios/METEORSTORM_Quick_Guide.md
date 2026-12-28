@@ -254,7 +254,7 @@ The plugin ships five right-click transforms. Four are auto-link transforms that
 | Show Targets | `meteorstorm.AN.*` | Reads target_refs and target_type, materializes every structural entity the analytic claim attaches to (TOE / TDM / TRE), and draws the analytic-ontology edges. |
 | Lookup Satellite Passes (n2yo) | `meteorstorm.Satellite` | Queries the public n2yo API for the next radio passes of the named satellite over the configured observer location. Reads the API key from the entity's `api_key` property; falls back to the `N2YO_API_KEY` environment variable if blank. |
 
-Together, the 31 entities and 5 transforms make every Taxonomic Element Nomenclature in the METEORSTORM data model directly representable on a Maltego graph, and every PARENT or TARGET ontology relationship resolvable as a one-click transform. The recommended operator platform is Kali Linux, where Maltego CE installs via apt and the plugin's Python transform service runs in a virtualenv created by the repository `setup.sh` script.
+Together, the 30 taxonomy entities and the right-click actions of Maltego for Space make every Taxonomic Element Nomenclature in the METEORSTORM data model directly representable on a Maltego graph, and every PARENT or TARGET ontology relationship resolvable with one click. The recommended operator platform is Kali Linux. The installer `install.sh` makes the local service that Maltego uses.
 
 ## Where to Go Next
 
