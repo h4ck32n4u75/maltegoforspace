@@ -144,7 +144,9 @@ def test_the_form_of_function_04_names_the_rule_for_a_report():
 
 def test_the_path_keeps_the_passages_of_its_sources():
     """Function 03, steps 7 and 8: the state of a record or a signal has its words of the source in the entry."""
-    import replay
+    replay = pytest.importorskip("replay", reason="the record of the real run is only on the computer of the author")
+    if not replay.RECORD.is_file():
+        pytest.skip("the record of the real run is not here")
     d = json.loads(replay.RECORD.read_text())
     form = replay.again(d, 2)
     said = {p["words"] for k in ("waypoints", "rds", "rss") for x in form[k] for p in x["passages"]}
