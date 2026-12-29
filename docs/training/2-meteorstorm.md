@@ -4,7 +4,11 @@ At the end you can name an element, put it in a layer, and attach a threat to it
 
 ## 1. Five layers
 
-METEORSTORM gives one name to each part of a space system. Each part is in one layer.
+The taxonomy describes itself in these words:
+
+> Multiple Environment Threat Evaluation of Resources Space Threats and Operational Risk to Missions (meteorstorm) taxonomy for modeling space, cyber, and multi-domain threats and resilience across five layers: Primary Capability Environment (PCE), Segment (SEG), Service (SVC), Asset (AST), and Analytic (AN).
+
+The Primary Capability Environment Layer has five environments: Terrestrial, Aquatic, Aerial, Orbital, and Deep Space.
 
 | Code | Layer | Definition in the taxonomy | In the example |
 | --- | --- | --- | --- |
@@ -14,8 +18,8 @@ METEORSTORM gives one name to each part of a space system. Each part is in one l
 | AST | Asset Layer | Asset classes composing the system and its interfaces. | Administrative Accounts |
 | AN | Analytic Layer | Analytic constructs for threat, detection, and resilience. | Backup account misuse |
 
-The first four layers are the **system**. Each element has a **parent** one layer up. The fifth layer is the **analysis**. Its elements
-have no parent. They have a **target** in the system.
+The first four layers describe the **platform**. A PCE is the root and has no parent. Each other element of these layers has one or more **parents** one layer up.
+The fifth layer is the **Analytic Layer**. Its elements have no parent. They have a **target** on the platform.
 
 One root is one chain. Do not make a link between two chains.
 
@@ -23,7 +27,7 @@ The five functions of METEORSTORM make a chain, in this order. Guide 4b does the
 
 | Function | Result |
 | --- | --- |
-| 01 Concept of Operations | The system: PCE, SEG, SVC, AST |
+| 01 Concept of Operations | The platform: PCE, SEG, SVC, AST |
 | 02 Contextualized Threat Modeling | The threat (AN-THR) |
 | 03 Converged Detection Engineering | The attack path (AN-ATT), and what you need to see it: required data sources (RDS) and required signal sources (RSS) |
 | 04 Incident Response Preparation | The detection signature (AN-DET), with its rule and playbook |

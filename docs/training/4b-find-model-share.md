@@ -99,7 +99,7 @@ For each function: click **Propose**, read the card, and click **Accept** or **N
 | 02 Contextualized Threat Modeling | The threat (AN-THR) | Does it have one target, and does a source state it? |
 | 03 Converged Detection Engineering | The attack path (AN-ATT), with its required data sources (RDS) and required signal sources (RSS) | Can someone observe each step of the path? |
 | 04 Incident Response Preparation | The detection signature (AN-DET), with a RootA rule and a playbook | Does the playbook have the stages assess, contain, recover and report? |
-| 05 Adversary Management | The resilience measure (AN-RES) | Does it protect the same element that the threat attacks? |
+| 05 Adversary Management | The resilience measure (AN-RES) | Does it protect the same element that the threat is directed against? |
 
 - **Required data source (RDS):** something that is received as a record, for example a login record.
 - **Required signal source (RSS):** something that is measured in the physical layer, for example the received power or the lock status.

@@ -184,7 +184,7 @@ def scope_again(name: str) -> None:
 
 
 def nothing(name: str, reason: str) -> None:
-    """The model found no space system in the sources."""
+    """The model found no platform to enumerate in the sources."""
     if sourcing(name) or ch.find(name):
         raise ValueError("Only function 01 can end in this way.")
     _keep(name, nothing=" ".join(reason.split())[:1000])

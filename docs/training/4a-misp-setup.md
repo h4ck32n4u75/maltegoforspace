@@ -10,7 +10,7 @@ MISP is a server where teams share threat information. If you do not have MISP, 
 | --- | --- |
 | Event | One report in MISP |
 | Organisation | A team that uses this MISP |
-| Taxonomy | A list of tags with fixed names. METEORSTORM is one of them |
+| Taxonomy | A vocabulary that MISP uses for tags, with a definition for each tag. METEORSTORM is one of them. Guide 2 has its description |
 | Auth key | A long secret text. A program uses it in place of your password |
 | TLP mark | A rule for people: who may read this information |
 | Distribution | A setting of the event: MISP uses it to decide who can see the event |

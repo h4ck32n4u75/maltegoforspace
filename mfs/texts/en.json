@@ -318,7 +318,7 @@
   "sources": "Sources",
   "no_passage": "No source states this",
   "nothing": "Nothing to model",
-  "nothing_note": "The model found no space system in these sources. If this is wrong, change the sources.",
+  "nothing_note": "The model found no platform to enumerate in these sources. If this is wrong, change the sources.",
   "reading": "Reading...",
   "function_waits": "A proposal waits below. Read it, then click Accept or No.",
   "shares_more": "Shared with {names}. It leaves this computer.",
@@ -369,7 +369,7 @@
    {"do": "Click on an empty part of the graph. Press Ctrl+A. Right-click Ground. In the search field, click the small bin icon to delete the old text, type check this graph, and click it. The red dot is gone. Green is good, yellow is advice.", "check": ["not_checked", "SEG:GR:Ground:00", "Fault"], "no": "Ground still has a red dot, or the check did not run. If you see No Transforms, click the small bin icon in the search field first."},
    {"do": "At the top left, click the disk icon Save. In Files of Type, choose Maltego Graph (old format) (*.mtgx). Go to the folder Maltego for Space. In File Name, type my first graph. Click Save.", "check": ["file", "my first graph.mtgx"], "no": "I do not find the file my first graph.mtgx in the folder Maltego for Space."}]},
   {"title": "Guide 2: METEORSTORM", "steps": [
-   {"do": "METEORSTORM gives each part of a space system one name and one layer. The layers are environment (PCE), segment (SEG), service (SVC), asset (AST) and analysis (AN). Open the example, press Ctrl+Q, and start Connect {name} in it. Read it from left to right.", "check": ["count", 22], "no": "I do not see the example graph. Open it and start Connect {name}."},
+   {"do": "METEORSTORM: Multiple Environment Threat Evaluation of Resources Space Threats and Operational Risk to Missions (meteorstorm) taxonomy for modeling space, cyber, and multi-domain threats and resilience across five layers: Primary Capability Environment (PCE), Segment (SEG), Service (SVC), Asset (AST), and Analytic (AN). Open the example, press Ctrl+Q, and start Connect {name} in it. Read it from left to right.", "check": ["count", 22], "no": "I do not see the example graph. Open it and start Connect {name}."},
    {"do": "Click Brute force logins. This is a threat. In the Property View at the bottom right you see Targets in place of a parent.", "check": ["selected", "Brute force logins"], "no": "Click one time on Brute force logins, one of the red icons."},
    {"do": "Open my first graph from guide 1, and start Connect {name} in it. In the Entity Palette, search svc-cp. Drag Control Plane (SVC-CP) to the graph.", "check": ["has", "SVC:CP:Control Plane:00", 8], "no": "I do not see Control Plane in your own graph."},
    {"do": "Search ast-da and drag Data Asset (AST-DA) to the graph. Then search an-thr and drag Threat (AN-THR) to the graph.", "check": ["has", "AN:THR:Threat:00", 8], "no": "I do not see Threat in your own graph."},

@@ -28,7 +28,7 @@ Work in a new graph. When an action adds an entity, Maltego changes the layout o
 
    ![Parents, children and a threat](img/3-analytics.png)
 
-6. Copy **Brute force logins** to one more new graph, as in steps 1 and 2. Run **Show Targets**. You see what the threat attacks.
+6. Copy **Brute force logins** to one more new graph, as in steps 1 and 2. Run **Show Targets**. You see the element that the threat is directed against.
 
    ![Show Targets](img/3-targets.png)
 

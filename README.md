@@ -1,7 +1,8 @@
 # #maltegoforspace
 
-METEORSTORM entities and transforms for Maltego, so a space platform can be
-enumerated, linked and reasoned about in the workbench analysts already know.
+METEORSTORM entities and transforms for Maltego, so a platform in any of the
+five METEORSTORM environments (Terrestrial, Aquatic, Aerial, Orbital, and Deep
+Space) can be enumerated, linked and reasoned about in the workbench analysts already know.
 
 `#maltegoforspace` `#spacecollectivedefense`
 
@@ -30,9 +31,9 @@ Two pieces make that bridge.
 Threats and Operational Risk to Missions*, supplies the taxonomy and the
 ontology: **the common language the community needs.** It is a published
 taxonomy, and an
-**[official MISP taxonomy][misp-meteorstorm]**, that names every element of a
-space platform across five layers, from the environment it operates in down to
-the individual asset, and an ontology that says how those elements relate:
+**[official MISP taxonomy][misp-meteorstorm]**, for modeling space,
+cyber, and multi-domain threats and resilience across five layers: Primary
+Capability Environment, Segment, Service, Asset, and Analytic. With it comes an ontology that says how those elements relate:
 every element names its parent, and an analytic finding names what it
 concerns. This repository turns those 30 taxonomic elements into real Maltego
 entity types, so a platform decomposition is a graph with typed nodes and
@@ -274,7 +275,7 @@ The functions come in this order, and the bar in the window shows where you are:
 
 **Next** and **Back** show the next function or the one before. For an incident that is not in your record, click **Find an incident** (see below).
 Its sources are public reports: links, a PDF, or pasted text. You confirm these sources. The model uses only them. The model proposes the result of one function at a time. The program checks it with the rules of that function and
-refuses it with the name of the rule. You accept each result, and you confirm the root and the chain. If a report has no space system, the
+refuses it with the name of the rule. You accept each result, and you confirm the root and the chain. If a report has no platform to enumerate, the
 answer is "Nothing to model".
 
 The free plan of Maltego gives an action at most 24 entities. The five functions work with more, because the accepted elements stay on this
