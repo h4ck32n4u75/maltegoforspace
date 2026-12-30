@@ -336,23 +336,26 @@ with Maltego.
 
 ## What is real here, and what is not
 
-**The threats are real.** They come from the CISA and FBI joint advisory
-AA22-076A, which describes actual activity against SATCOM networks and which
-the US government attributed to Russian state-sponsored actors. Each of the
-seven threats in the example quotes the advisory language it came from.
+**The threats come from a public advisory.** The CISA and FBI joint advisory
+AA22-076A describes possible threats to SATCOM networks and lists signs that
+providers and customers can look for. It does not describe one incident. The
+description of each of the seven threats in the example quotes the advisory.
+Which element each threat targets is our model. One sign of the advisory,
+traffic from the internet to closed group SATCOM networks, is not in the
+example.
 
-**The platform is not.** The provider, its teleport, its customer sites and
+**The platform is not real.** The provider, its teleport, its customer sites and
 its terminals are a representative SATCOM architecture, not any real
 operator's. No company is named, and there are no addresses, hostnames,
 accounts or indicators of any kind. Nothing here resolves to anything in the
 world and nothing names a victim.
 
 That separation is deliberate, and it is the whole method: the advisory says
-what happened, and the enumeration says where it lands on a platform. Keep it
+what to look for, and the enumeration says where it lands on a platform. Keep it
 that way in anything you author from this.
 
-It ships as a **pilot, to gather public feedback**. Because every element and
-every threat cites the advisory, you can check the mapping against the source
+It ships as a **pilot, to gather public feedback**. Because every
+threat quotes the advisory, you can check the mapping against the source
 and tell us where it is wrong. That is the point of publishing it.
 
 These parts can reach a network: the n2yo satellite pass lookup, the other satellite actions

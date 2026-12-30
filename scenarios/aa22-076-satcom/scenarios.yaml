@@ -78,16 +78,17 @@ scenarios:
             description: "Space Segment: the satellites providing the SATCOM service."
 
     # L5 analytic elements. A threat has no structural parent: it anchors
-    # to the elements it concerns through its TOE target field. Every one
-    # below is drawn from AA22-076A. The threats are the advisory's; the
-    # platform they target is representative, and no value here resolves to a
-    # real system.
+    # to the elements it concerns through its TOE target field. The
+    # description of each threat quotes AA22-076A word for word. The advisory
+    # describes possible threats, not one incident. The target of each threat
+    # and the platform are our model, and no value here resolves to a real
+    # system.
     analytics:
       - eten: "AN:THR:Threat:00"
         short_name: "Insecure remote access"
         tag: THR
         label: "Threat"
-        description: "State-sponsored actors use insecure remote access tools to reach SATCOM terminals and network equipment."
+        description: "The advisory: 'The presence of insecure remote access tools', 'facilitating communications to and from SATCOM terminals'."
         target_type: TOE
         target_refs: ["AST:SW:Software:00"]
         source: Modeled
@@ -96,7 +97,7 @@ scenarios:
         short_name: "Backup account misuse"
         tag: THR
         label: "Threat"
-        description: "Unauthorized use of local or backup accounts within the SATCOM network."
+        description: "The advisory: 'Unauthorized use of local or backup accounts within SATCOM networks.'"
         target_type: TOE
         target_refs: ["AST:DA:Data:00"]
         source: Modeled
@@ -105,7 +106,7 @@ scenarios:
         short_name: "Provider trust abuse"
         tag: THR
         label: "Threat"
-        description: "Adversary exploits the provider-to-customer trust relationship to reach customer networks and data."
+        description: "The advisory: 'Threat actors are known to exploit trust relationships between providers and their customers to gain access to customer networks and data.'"
         target_type: TOE
         target_refs: ["AST:HW:Hardware:01"]
         source: Modeled
@@ -114,7 +115,7 @@ scenarios:
         short_name: "Unexpected segment traffic"
         tag: THR
         label: "Threat"
-        description: "Traffic from the SATCOM network to other unexpected network segments."
+        description: "The advisory: 'Network traffic from SATCOM networks to other unexpected network segments.'"
         target_type: TOE
         target_refs: ["SEG:LI:Link:00"]
         source: Modeled
@@ -123,7 +124,7 @@ scenarios:
         short_name: "Brute force logins"
         tag: THR
         label: "Threat"
-        description: "Brute force login attempts over SATCOM network segments against management accounts."
+        description: "The advisory: 'Brute force login attempts over SATCOM network segments.'"
         target_type: TOE
         target_refs: ["SVC:CP:Control Plane:00"]
         source: Modeled
@@ -132,7 +133,7 @@ scenarios:
         short_name: "Terminal to terminal traffic"
         tag: THR
         label: "Threat"
-        description: "Adversary generates unexpected SATCOM terminal to SATCOM terminal traffic between compromised customer edges."
+        description: "The advisory: 'Unexpected SATCOM terminal to SATCOM terminal traffic.'"
         target_type: TOE
         target_refs: ["AST:HW:Hardware:00"]
         source: Modeled
@@ -141,7 +142,7 @@ scenarios:
         short_name: "Known firmware flaws"
         tag: THR
         label: "Threat"
-        description: "Exploitation of known vulnerabilities in terminal firmware, operating systems and software."
+        description: "The advisory: 'immediately patch known exploited vulnerabilities'. The use on terminal firmware is our model."
         target_type: TOE
         target_refs: ["AST:FW:Firmware:00"]
         source: Modeled

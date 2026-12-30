@@ -1,13 +1,14 @@
 # Example: SATCOM Provider Network (AA22-076)
 
-The recommended starting example, enumerated from the CISA and FBI Joint
+The recommended starting example, modeled on the CISA and FBI Joint
 Cybersecurity Advisory AA22-076A: a SATCOM provider and its customers, 22
-enumerated elements, every one cited to the advisory, fifteen structural and
-seven analytic.
+enumerated elements, fifteen structural and seven analytic.
 
-The threats are the advisory's and describe real activity. The platform is
-representative, not any real operator's: no company is named and there are no
-addresses, hostnames, accounts or indicators.
+The description of each threat quotes the advisory. The advisory describes
+possible threats, not one incident. The platform, and the element that each
+threat targets, are our model. The platform is not any real operator's: no
+company is named and there are no addresses, hostnames, accounts or
+indicators.
 
 ## Contents
 
