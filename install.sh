@@ -71,15 +71,23 @@ mkdir -p "$DOCS"
 for g in "$NEW"/scenarios/*/graphs/*.mtgx; do
   if [ ! -e "$DOCS/$(basename "$g")" ]; then cp "$g" "$DOCS/"; fi
 done
-# The two reports of the training company, as text files, for guide 4b.
+# The two reports of each training company, as text files with the name of the company, for guide 4b.
 for t in "$NEW"/scenarios/*/sources/*.md; do
-  f="$DOCS/kestrel orbital, report $(basename "$t" .md | tr '-' ' ').txt"
+  who="${t%/sources/*}"; f="$DOCS/$(basename "$who" | tr '-' ' '), report $(basename "$t" .md | tr '-' ' ').txt"
   if [ -e "$t" ] && [ ! -e "$f" ]; then cp "$t" "$f"; fi
 done
-# The simulated packet capture of the training company, for Wireshark.
+# The simulated packet captures of the training companies, for Wireshark.
 for c in "$NEW"/scenarios/*/captures/*.pcap; do
   if [ -e "$c" ] && [ ! -e "$DOCS/$(basename "$c")" ]; then cp "$c" "$DOCS/"; fi
 done
+# The plugin that lets Wireshark read the drone messages of the third exercise.
+for l in "$NEW"/scenarios/*/wireshark/*.lua; do
+  if [ -e "$l" ] && [ ! -e "$DOCS/$(basename "$l")" ]; then cp "$l" "$DOCS/"; fi
+done
+# The closed practice network of the first exercise.
+if [ -d "$NEW/scenarios/kestrel-platform" ] && [ ! -e "$DOCS/practice network" ]; then
+  mkdir "$DOCS/practice network"; cp "$NEW"/scenarios/kestrel-platform/practice-network.sh "$NEW"/scenarios/kestrel-platform/gateway.py "$DOCS/practice network/"
+fi
 # Keep this version, the one before it, and each version that an open Maltego still uses.
 keep="$NAME $(basename "$(readlink "$APP/previous" 2>/dev/null || echo none)")"
 for p in /proc/[0-9]*/cwd; do

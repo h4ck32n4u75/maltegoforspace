@@ -65,6 +65,13 @@ def test_children_targets_analytics_and_full_chain(maltego, known):
     assert len(r["entities"]) == 7 and len(r["links"]) == 7
 
 
+def test_the_full_chain_says_when_the_plan_of_maltego_cuts_it_off(maltego, known):
+    """Error 222: "29 elements" in the output, and only 24 of them came."""
+    one = [known.get("AN:THR:Threat:42")]
+    assert "click Select All and run Show Full Chain again" in maltego.run("show_full_chain", one, limit=6)["text"]
+    assert "Select All" not in maltego.run("show_full_chain", one, limit=7)["text"]
+
+
 @pytest.mark.parametrize("action,key,reason", [
     ("show_parents", "PCE:TE:Terrestrial:00", "no parent"), ("show_parents", "AN:THR:Threat:42", "Use Show Targets"),
     ("show_children", "AST:DA:Data:00", "last layer"), ("show_analytics", "SEG:GR:Ground:00", "no analytic element"),

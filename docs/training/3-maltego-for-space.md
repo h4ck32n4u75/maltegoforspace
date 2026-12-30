@@ -43,7 +43,8 @@ All actions for a chain:
 | Show Full Chain | All elements and links, in the same graph |
 | Open Chain in New Graph | All elements in a new tab, with the clear layout from left to right |
 
-Your Maltego plan can limit an action to 24 results. **Open Chain in New Graph** has no such limit.
+Your Maltego plan can limit an action to 24 results. **Open Chain in New Graph** has no such limit. In the same graph, click **Select All** and run **Show Full Chain** again
+to see the other elements.
 
 ## 3. Get the clear layout
 

@@ -114,7 +114,7 @@ def start(name: str) -> str:
         raise ValueError(f"The name '{name}' is in use. Choose another name.")
     for s in sources.of(name):            # left from a name that was never modelled
         sources.drop(name, s["id"])
-    _keep(name, kind="new", root=False, chain=False, sources="", nothing="", found={}, scope={}, scoped=False)
+    _keep(name, kind="new", root=False, chain=False, sources="", nothing="", found={}, scope={}, scoped=False, tokens={}, metered=True)
     return name
 
 
@@ -127,7 +127,7 @@ def look_in_misp(name: str) -> None:
     except Exception as e:             # no MISP, or it does not answer: the work can go on, and the user sees that nobody looked
         rows, why = [], str(e) if isinstance(e, ValueError) else type(e).__name__
     here = {r["title"] for r in rows}
-    words = [w.lower() for w in re.findall(r"[^\W_][\w-]{2,}", name) if w.lower() not in misp.COMMON and not w.isdigit()]
+    words = [w.lower() for w in misp.special(name)]
     rows += [{"title": c.name, "id": "", "kind": "here", "number": "", "date": "", "tag": ""} for c in ch.library().values() if c.name not in here and c.name != name and any(w in c.name.lower() for w in words)]
     _keep(name, known=rows, not_searched=why)
 
@@ -522,8 +522,8 @@ def _told(i: int, text: str) -> list[Fault]:
     elif i == 2:
         want("confidence", 2, r"Confidence: \w+[^\n]*\w+ \w+", "the confidence is given with its reason.")
         want("waypoints", 6, r"Waypoints: [^\n,]+, then [^\n,]+, then ", "the path has three waypoints, four at most.")
-        want("rds", 7, r"RDS:00 \||(Data sources|RDS)[^\n]*\n\s*none", "RDS is answered.")
-        want("rss", 8, r"RSS:00 \||(Signal sources|RSS)[^\n]*\n\s*none", "RSS is answered.")
+        want("rds", 7, r"RDS:00 \||RDS: empty list|(Data sources|RDS)[^\n]*\n\s*none", "RDS is answered.")
+        want("rss", 8, r"RSS:00 \||RSS: empty list|(Signal sources|RSS)[^\n]*\n\s*none", "RSS is answered.")
         out += [_no_field(2, "observable")]
         if re.search(r"\| unassessed", text) and "owner:" not in text.lower():
             out.append(Fault(f"{title(2)}: the text does not name the owner of each source that is unassessed.", "unassessed", False))
@@ -962,8 +962,9 @@ def result(name: str, nodes: list[ch.Node], r: dict) -> tuple[list[ch.Node], lis
             add.append(f"Fourth waypoint: {r['fourth_waypoint']}")
         if not r["rds"] and not r["rss"]:
             add.append("Finding: both source fields are empty, so the path as written cannot be detected.")
-        add.append("Records and signals:\n" + "\n".join(f"{k}:{j:02} | {s['name']} | element: {s['element']} | {s['state']}" + (f" | owner: {s['owner']}" if s["owner"] else "") + (f" | {s['record']}" if s["record"] else "")
-                                                       for k, f in (("RDS", "rds"), ("RSS", "rss")) for j, s in enumerate(r[f])))
+        # Function 03, steps 7 and 8: an empty field is written as an empty list, "which is an answer" (NR-08)
+        add.append("Records and signals:\n" + "\n".join(f"{k}: empty list" if not r[f] else "\n".join(f"{k}:{j:02} | {s['name']} | element: {s['element']} | {s['state']}" + (f" | owner: {s['owner']}" if s["owner"] else "") + (f" | {s['record']}" if s["record"] else "")
+                                                       for j, s in enumerate(r[f])) for k, f in (("RDS", "rds"), ("RSS", "rss"))))
     if i == 3 and n.targets[0] in root:
         logs, used = (r["query"], r["log_fields"], r["logs_alert"], r["logs_normal"]), _source_of(r, path)
         wrong = ruletest.faults(*logs)

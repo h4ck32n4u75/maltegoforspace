@@ -164,7 +164,16 @@ CISA and FBI joint advisory AA22-076A. It has 22 elements: 15 structural element
 The installer puts the graph in the folder `Maltego for Space` in your home folder. Open it with the folder icon **Open** in Maltego. Read it from left
 to right: environment, segment, service, asset, and then the threats.
 
-To make a chain of your own, copy the folder, edit `scenarios.yaml`, and run:
+Three more folders hold a hypothetical company with two simulated reports, a graph and packet captures for Wireshark:
+
+- `scenarios/kestrel-orbital/`: a satellite operator and its ground station.
+- `scenarios/harrowmere-shipping/`: a ship and its navigation network.
+- `scenarios/tarnfell-aerial/`: a drone, its field station and its radio link.
+
+The folder `scenarios/kestrel-platform/` has the platform of the satellite operator before the incident: two graphs, a packet capture, and a
+practice network for Nmap that stays on your computer.
+
+To make a chain of your own, copy the folder `aa22-076-satcom`, edit `scenarios.yaml`, and run:
 
 ```bash
 ~/.local/bin/mfs build my-chain/scenarios.yaml my-chain/graphs
@@ -230,6 +239,9 @@ Rubani is the Swahili word for the pilot of a ship or an aircraft. The desktop i
 
 Data with the mark TLP:RED never goes to a service outside this computer. TLP:AMBER needs a second approval. Data without a mark
 has no such stop: open **See the data** before you share it. Rubani reads your MISP only if you allow it for this graph. It cannot send, publish or delete.
+
+The line below the text box shows the tokens of the open incident. Click it to see each function, each agent and the total, and to
+set a limit. If the next request can go over your limit, Rubani asks first and sends nothing before your answer.
 
 Each answer shows its tokens and the name of the model that wrote it. If a model declines a question, its service can answer with another of its models.
 Check each answer: a small model on your own computer makes more mistakes than a large one.

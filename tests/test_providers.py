@@ -8,7 +8,7 @@ import pytest
 
 from mfs import keycheck, keystore, providers, settings, skills
 from mfs.texts import table
-from simulated_model import call, text
+from simulated_model import Simulated, call, text
 from test_copilot import ask, fake, ready, show, KINDS  # noqa: F401
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -138,3 +138,17 @@ def test_no_provider_name_in_the_agents_the_harness_and_the_skills():
     assert len(files) > 12
     for f in files:
         assert not (m := re.search(r"anthropic|claude|openai|chatgpt|gemini|mistral|deepseek|qwen|ollama", f.read_text(encoding="utf-8"), re.I)), (f.name, m)
+
+
+def test_a_long_text_gets_more_length_only_from_a_model_that_has_it():
+    """Error 206: the message said "Choose a larger model", but the program always stopped at 16,384 tokens."""
+    s = Simulated()
+    s.script = lambda body: {"text": "read"}
+    ask = lambda n: providers.Local(model="m", address=s.url).stream("s", [{"role": "user", "text": "x" * n}], [], 16_000, lambda *a: None)
+    s.show["model_info"] = {"x.context_length": 262_144}
+    for n, least, most in ((3_000, 16_384, 16_384), (90_000, 46_000, 50_200)):
+        assert ask(n).text == "read"
+        assert least <= s.requests[-1]["body"]["options"]["num_ctx"] <= most
+    s.show["model_info"] = {"x.context_length": 16_384}
+    with pytest.raises(providers.ModelError, match="too large"):
+        ask(90_000)

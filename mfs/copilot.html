@@ -26,6 +26,7 @@ textarea,select,input[type=text]{width:100%;font:inherit;color:inherit;backgroun
 #bar li::before{content:"";position:absolute;left:4px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--soft)}#bar li:not(:last-child)::after{content:"";position:absolute;left:7px;top:17px;bottom:-6px;border-left:1.5px dashed var(--line)}
 #bar li[aria-current]{color:var(--main);font-weight:700;font-size:15px}#bar li[aria-current]::before{background:var(--main);top:8px;left:2px;width:11px;height:11px}
 #function{border-left:4px solid var(--main)}#function .soft+.text{margin-top:6px}.full{margin:8px 0 8px 26px}.full summary{color:var(--main);cursor:pointer;font-weight:600}.full pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;margin:6px 0}#function pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;max-height:220px;overflow:auto;margin:4px 0}
+table.meter{border-collapse:collapse;width:100%;margin:6px 0}.meter td{padding:3px 0;border-bottom:1px solid var(--line)}.meter td:last-child{text-align:right;font-variant-numeric:tabular-nums}.meter .sum td{font-weight:700;border:0}
 .q{border-left:2px solid var(--line);padding-left:8px;margin:4px 0}textarea.links{height:64px}#function .row a{color:var(--main)}
 #coach{border-left:4px solid var(--main);position:sticky;top:-2px;z-index:2;max-height:62%;overflow-y:auto;box-shadow:0 6px 14px rgba(0,0,0,.35)}fieldset{border:0;padding:0;margin:0}.pick{display:flex;gap:8px;margin:8px 0}.pick input{margin-top:4px;flex:none}.f{margin:10px 0}
 button.i{width:18px;height:18px;padding:0;margin-left:6px;border-radius:50%;border:1px solid var(--main);background:none;color:var(--main);font:italic 700 12px/16px Georgia,serif;vertical-align:middle;flex:none}button.i[aria-expanded=true]{background:var(--main);color:var(--on)}
@@ -78,12 +79,19 @@ async function send(q,role=''){if(busy||!q.trim()||!role&&await opened(q))return
  try{const r=await fetch('ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,role})});const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
   for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;while((i=buf.indexOf('\n'))>=0){const e=JSON.parse(buf.slice(0,i));buf=buf.slice(i+1);
    if(e.t==='about')mine.replaceWith(Object.assign(meCard(q,e.names),{id:'x'}));else if(e.t==='text'){t.textContent+=e.text;d.textContent=''}else if(e.t==='note'||e.t==='call')d.textContent=e.text;
-   else if(e.t==='offer')late.push(e.offer);else if(e.t==='done'){good=true;t.textContent=e.text;answerFoot(c,e,e.n)}else if(e.t==='error')throw new Error(e.text);down()}}
+   else if(e.t==='limit'){if(!e.over){c.before(limitCard(e));d.textContent=''}}else if(e.t==='offer')late.push(e.offer);else if(e.t==='done'){good=true;t.textContent=e.text;answerFoot(c,e,e.n)}else if(e.t==='error')throw new Error(e.text);down()}}
   if(!good)throw new Error(X.lost)}
- catch(e){c.remove();fault(e instanceof TypeError?X.lost:e.message);if(!role)$('q').value=q}
+ catch(e){c.remove();document.querySelectorAll('.limit button').forEach(b=>b.disabled=true);fault(e instanceof TypeError?X.lost:e.message);if(!role)$('q').value=q}
  d.remove();busy=false;$('send').textContent=X.send;late.forEach(o=>$('log').append(offerCard(o)));down();const card=$('log').lastElementChild;if(late.length)card.scrollIntoView();if(good)shown=S.conversation+'|'+(S.count+2);await poll();$('q').focus()}
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('ask').requestSubmit()}});
 $('ask').addEventListener('submit',safe(async e=>{e.preventDefault();if(busy){await post('stop');return}await poll();send($('q').value)}));
+const num=n=>n.toLocaleString('en');
+function total(s){const t=$('total'),m=s.meter,a=s.total?fill('tokens',{total:num(s.total)}):'',b=m?fill(m.limit?'meter_line_limit':'meter_line',{total:num(m.total),limit:num(m.limit)}):'',k=a+'|'+b;if(t.dataset.k===k)return;t.dataset.k=k;t.textContent='';if(b)t.append(btn(b,()=>openPanel('meter'),'link'),a?'. ':'');t.append(a)}
+function meterPanel(c,done){const m=S.meter;c.append(el('b','t',X.meter_title));if(!m)return;const tb=el('table','meter'),row=(a,b,k)=>{const r=el('tr',k);r.append(el('td','',a),el('td','',b));tb.append(r)};m.rows.forEach(r=>row(r.number?r.number+'  '+r.title:X['meter_'+r.part],num(r.tokens)));if(m.rows.length){row(X.meter_total,num(m.total),'sum');c.append(tb)}else c.append(el('div','',X.meter_none));
+ if(m.partial)c.append(el('div','soft',X.meter_partial));c.append(el('div','soft',X.meter_text));const f=el('div','f'),i=el('input'),e=el('div','bad'),r=el('div','row');i.type='text';i.inputMode='numeric';i.maxLength=13;i.value=m.limit?num(m.limit):'';i.ariaLabel=X.meter_limit;f.append(el('label','soft',X.meter_limit),i);
+ r.append(btn(X.meter_save,async()=>{e.textContent='';const v=i.value.replace(/[,\s]/g,'');try{await post('limit',{value:v===''?0:/^\d+$/.test(v)?Number(v):-1});done();poll()}catch(k){e.textContent=k.message}}),btn(X.close,done,'quiet'));c.append(f,e,r)}
+function limitCard(e){const c=el('div','card limit'),v=Math.ceil((e.used+e.need+100000)/50000)*50000,r=el('div','row');c.append(el('b','t',X.meter_ask_title),el('div','',fill('meter_ask',{used:num(e.used),limit:num(e.limit),need:num(e.need)})),r);
+ r.append(btn(fill('meter_more',{value:num(v)}),safe(async()=>{r.querySelectorAll('button').forEach(b=>b.disabled=true);await post('limit',{value:v});r.textContent=fill('meter_raised',{value:num(v)})})),btn(X.meter_stop,safe(()=>post('stop')),'quiet'));return c}
 const act={incident:()=>openPanel('incident'),setup:()=>openPanel('setup'),learn:()=>openPanel('learn'),example:safe(()=>post('do',{what:'example'})),layout:safe(()=>post('do',{what:'layout'}))};
 function openPanel(k){forced=k;drawPanel(true)}
 $('b-setup').onclick=()=>openPanel('setup');$('b-learn').onclick=()=>openPanel('learn');$('b-new').onclick=safe(async()=>{if(!busy){await post('new');shown='';poll()}});$('b-stopshare').onclick=safe(async()=>{await post('stopshare');poll()});
@@ -92,6 +100,7 @@ function drawPanel(go){const P=prole&&S.agents[prole]||S.provider&&{...S.provide
  if(k==='learn'){c.append(el('b','t',X.coach_choose));S.guides.forEach((g,i)=>{const r=el('div','row');r.append(btn(g,safe(async()=>{await post('coach',{act:'start',guide:i});done();await poll();$('main').scrollTop=0}),'quiet'));c.append(r)});const r=el('div','row');r.append(btn(X.close,done,'link'));c.append(r)}
  else if(k==='old'){c.append(el('b','t',X.old_answer),el('div','soft',S.old.question),el('div','text',S.old.text),el('div','soft',fill('used',{tokens:S.old.tokens,model:S.old.model})));const r=el('div','row');r.append(btn(X.close,safe(async()=>{await post('closeold');S.old=null;done()}),'quiet'));c.append(r)}
  else if(k==='setup')setup(c,done);
+ else if(k==='meter')meterPanel(c,done);
  else if(k==='incident')findPanel(c,done);
  else if(k==='need-red'){c.append(el('b','t bad',X.red_title),el('div','',X.red_text));const r=el('div','row');r.append(btn(X.settings,()=>openPanel('setup')),btn(X.close,()=>{pending=null;prole='';done()},'quiet'));c.append(r)}
  else{const amber=k==='need-amber',v={count:S.graph?S.graph.count:0,provider:P.title,model:P.model};
@@ -171,7 +180,7 @@ let kept={};function sourceCard(c,f){if(kept.chain!==f.chain)kept={chain:f.chain
 let stepKey='';async function poll(){let s;try{s=await(await fetch('state')).json()}catch(e){$('sharetext').textContent=X.lost;$('sharetext').className='bad';return}
  S=s;$('graph').textContent=s.graph?fill(s.graph.chain?'connected_known':s.graph.part?'connected_part':'connected',{title:s.graph.title,count:s.graph.count,chain:s.graph.chain}):X.not_connected;$('graph').title=s.graph?'':fill('how_connect');
  const p=s.provider,t=$('sharetext');if(!p){t.textContent=X.no_model;t.className='soft'}else if(!p.leaves){t.textContent=fill('shares_local',{model:p.model});t.className='in'}else if(s.shared){t.textContent=s.shared_with.length>1?fill('shares_more',{names:s.shared_with.join('; ')}):fill('shares',{provider:p.title,model:p.model});t.className='out'}else{t.textContent=fill('not_shared',{provider:p.title,model:p.model});t.className='soft'}
- $('b-stopshare').hidden=!s.shared;$('total').textContent=s.total?fill('tokens',{total:s.total.toLocaleString('en')}):'';
+ $('b-stopshare').hidden=!s.shared;total(s);
  if(s.asked!==seen){seen=s.asked;if(s.asked_names.length)$('about').textContent=fill('about',{names:s.asked_names.slice(0,5).join(', ')});if(s.asked)$('q').focus()}
  if(!busy){const k=s.conversation+'|'+s.count;if(k!==shown){shown=k;await history()}const sk=JSON.stringify(s.steps);if(sk!==stepKey||$('steps').querySelector(':disabled')){stepKey=sk;const m=$('main'),end=m.scrollHeight-m.scrollTop-m.clientHeight<60;$('steps').textContent='';s.steps.forEach(x=>$('steps').append(btn(x.label,()=>x.ask?send(x.ask):act[x.do](),'quiet')));if(end)down()}}
  const card=s.count||busy||$('log').children.length?'':s.graph?'hello':'hint';

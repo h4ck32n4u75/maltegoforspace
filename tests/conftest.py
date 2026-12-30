@@ -35,7 +35,7 @@ class Client:
             t = a.read()
             return json.loads(t) if t else None
 
-    def run(self, name, nodes, links=(), answers=None, settings=(), graph="graph-of-the-test"):
+    def run(self, name, nodes, links=(), answers=None, settings=(), graph="graph-of-the-test", limit=255):
         """nodes: elements of a chain, or (type, fields). Returns entities, links, updates and messages."""
         from mfs import entities, graphfile
         rows = []
@@ -48,7 +48,7 @@ class Client:
         for r in rows:
             kinds[r["type"]] = kinds.get(r["type"], 0) + 1
         body = {"input": {"metadata": {"entitiesTypesStat": kinds, "entitiesTotalCount": len(rows)}, "graph": g},
-                "transformSettings": list(settings), "limit": 255,
+                "transformSettings": list(settings), "limit": limit,
                 "transformRunExecutionContext": {"graphId": graph, "runSource": "SET", "sourceName": "test"}}
         path = f"/transforms/meteorstorm.{name}/run"
         res = self.call(path, body)["result"]

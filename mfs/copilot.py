@@ -19,7 +19,7 @@ import time
 from pathlib import Path
 from typing import Callable
 
-from . import agents, chain as ch, desktop, find, harness, keystore, live, misp, passes, proposals, providers, service, sources, taxonomy as tx, tools, transforms as tf, skills
+from . import agents, chain as ch, desktop, find, harness, keystore, live, meter, misp, passes, proposals, providers, service, sources, taxonomy as tx, tools, transforms as tf, skills
 from .providers import ModelError, guess
 from .texts import COPILOT_NAME, T
 
@@ -247,7 +247,7 @@ def source(c: dict, g: live.Live | None, act: str, value: str, title: str = "") 
         p = providers.current()
         if not p:
             raise ModelError(T("choose_provider"))
-        r = _web(c, p, name)
+        r = _web(c, p, name, name=name)
         have = {s["url"] for s in sources.of(name)}
         rows = {s["url"]: s for x in r["incidents"] for s in x["sources"]} | {s["url"]: s for s in r["pages"]}
         if not (rows := [s for u, s in rows.items() if u not in have]):
@@ -280,12 +280,23 @@ def source(c: dict, g: live.Live | None, act: str, value: str, title: str = "") 
 _hits: dict[str, dict] = {}           # conversation: the last result of a search. Only in memory
 
 
-def _web(c: dict, p: providers.Provider, words: str, since: str = "", until: str = "") -> dict:
-    r = find.web(words, p, since, until)
-    with _lock:
-        c["tokens"] += r["tokens"]
-        save(c)
-    return r
+def _web(c: dict, p: providers.Provider, words: str, since: str = "", until: str = "", name: str = "") -> dict:
+    if name:
+        meter.may_search(name)
+    used = 0
+    try:
+        r = find.web(words, p, since, until)
+        used = r["tokens"]
+        return r
+    except ModelError as e:
+        used = e.tokens
+        raise
+    finally:
+        if name:
+            meter.count(name, "search", used)
+        with _lock:
+            c["tokens"] += used
+            save(c)
 
 
 def find_incident(c: dict, g: live.Live | None, act: str, d: dict) -> dict:
@@ -647,6 +658,8 @@ def ask(c: dict, g: live.Live | None, question: str, selected: list[str], emit: 
     limit, used, calls, words, model = providers.token_limit(), 0, [], [], p.model
     waiting = guess(base) + guess(turn) + guess([t for t, _ in table.values()]) + len(system) // 3
     say = lambda kind, t: emit({"t": kind, "text": t})
+    mine = h["chain"] if h and not h["record"] else ""
+    what = str(h["present"]) if "submit_step" in table else "questions"      # the function that is worked on, or a question at another time
     try:
         for _ in range(ROUNDS):
             if stop and stop.is_set():
@@ -654,6 +667,8 @@ def ask(c: dict, g: live.Live | None, question: str, selected: list[str], emit: 
             room = limit - used - waiting
             if room < 500:
                 raise ModelError(T("limit", tokens=used, limit=limit))
+            if mine:
+                meter.ask_first(mine, waiting + min(providers.OUTPUT, room), emit, stop)
             try:
                 r = p.stream(system, base + turn, [t for t, _ in table.values()], room, say)
             except providers.NoFunctions:
@@ -661,7 +676,12 @@ def ask(c: dict, g: live.Live | None, question: str, selected: list[str], emit: 
                 table, system = {}, RULES + NO_ACTS + types
                 emit({"t": "note", "text": T("no_functions")})
                 continue
+            except ModelError as e:
+                used += e.tokens
+                meter.count(mine, what, e.tokens)
+                raise
             used, model = used + r.tokens, r.model or model
+            meter.count(mine, what, r.tokens)
             turn.append({"role": "assistant", "text": r.text, "calls": r.calls, "raw": r.raw})
             if r.text:
                 words.append(r.text)
@@ -721,7 +741,14 @@ def ask_agent(c: dict, g: live.Live | None, role: str, emit: Callable[[dict], No
     if why := need(c, g, p):
         raise ModelError(T(f"need_{why}"))
     emit({"t": "note", "text": T("agent_reads")})
-    r = agents.run(role, h["chain"], _nodes(g, h["chain"]), p, lambda k, t: emit({"t": k, "text": t}), stop)
+    try:
+        r = agents.run(role, h["chain"], _nodes(g, h["chain"]), p, lambda k, t: emit({"t": k, "text": t}), stop, emit)
+    except ModelError as e:
+        with _lock:
+            c = load(c["id"])
+            c["tokens"] += e.tokens
+            save(c)
+        raise
     text = agents.told(role, r)
     with _lock:
         c = load(c["id"])

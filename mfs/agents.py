@@ -87,7 +87,7 @@ def allowed(name: str, role: str, nodes: list[ch.Node]) -> bool:
     return role == "reviewer" or role == "lead" and bool(((v["reviews"].get("reviewer") or {}).get("valid")))
 
 
-def run(role: str, name: str, nodes: list[ch.Node], p: providers.Provider, say: Callable[[str, str], None], stop: threading.Event | None = None) -> dict:
+def run(role: str, name: str, nodes: list[ch.Node], p: providers.Provider, say: Callable[[str, str], None], stop: threading.Event | None = None, emit: Callable[[dict], None] = lambda e: None) -> dict:
     """One conversation of one agent. Gives the kept review."""
     if role not in ROLES or not allowed(name, role, nodes):
         raise ModelError(T("agent_waits"))
@@ -97,17 +97,24 @@ def run(role: str, name: str, nodes: list[ch.Node], p: providers.Provider, say: 
     method = "".join(f"<function>\n{skills.published(f)}\n</function>\n\n" for f in skills.FUNCTIONS)
     turn = [{"role": "user", "text": sources.text_for_model(name) + method + _chain_text(name, nodes) + f"Do your task for this chain. Then call {tool} one time with the complete form."}]
     tools = [{"name": tool, "description": "Sends your result. The program checks the form. A form with a fault comes back with the reason.", "schema": form}]
+    from . import meter
     used, limit, waiting = 0, providers.token_limit(), guess(turn) + guess(tools) + guess(system)
     for _ in range(ROUNDS):
         if stop and stop.is_set():
-            raise ModelError(T("stopped"))
+            raise ModelError(T("stopped"), used)
         if limit - used - waiting < 500:
-            raise ModelError(T("limit", tokens=used, limit=limit))
+            raise ModelError(T("limit", tokens=used, limit=limit), used)
         try:
+            meter.ask_first(name, waiting + min(providers.OUTPUT, limit - used - waiting), emit, stop)
             r = p.stream(system, turn, tools, limit - used - waiting, lambda k, t: say("note", t))
         except providers.NoFunctions:
             raise ModelError(T("no_functions")) from None
+        except ModelError as e:
+            meter.count(name, role, e.tokens)
+            e.tokens += used
+            raise
         used += r.tokens
+        meter.count(name, role, r.tokens)
         turn.append({"role": "assistant", "text": r.text, "calls": r.calls, "raw": r.raw})
         if not r.calls:
             turn.append({"role": "user", "text": f"Call {tool} with the complete form."})
@@ -121,7 +128,7 @@ def run(role: str, name: str, nodes: list[ch.Node], p: providers.Provider, say: 
             say("note", T("agent_again"))
             turn.append({"role": "results", "results": rows})
         waiting = r.tokens + guess(turn[-1])
-    raise ModelError(T("rounds", tokens=used))
+    raise ModelError(T("rounds", tokens=used), used)
 
 
 def _keep(role: str, name: str, nodes: list[ch.Node], form: dict, model: str, used: int, file: str) -> dict:

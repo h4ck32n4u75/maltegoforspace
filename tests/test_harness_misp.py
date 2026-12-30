@@ -143,6 +143,22 @@ def test_the_draft_holds_the_full_chain(server):
     assert n.eten.tag == "DET" and fields == ["Rule", "Playbook", "Sources", "Targets"]
 
 
+def test_an_ordinary_word_is_no_sign_of_the_same_incident():
+    assert misp.special("Harrowmere Shipping false position (hypothetical)") == ["Harrowmere", "Shipping"]
+    assert misp.special("volt typhoon campaign") == ["volt", "typhoon", "campaign"]      # typed without a capital letter: each word
+
+
+def test_one_word_in_the_text_is_no_sign_of_the_same_incident(monkeypatch):
+    """Error 205: "Survey" in the text of a record brought an unrelated real incident for the company Tarnfell Aerial Survey."""
+    rec = lambda u, title: misp.Record(**({f: "" for f in misp.Record.__dataclass_fields__} | {"uuid": u, "title": title, "kind": "incident", "tags": []}))
+    store = {"Tarnfell": [rec("a", "Tarnfell drone"), rec("b", "A report")], "Survey": [rec("b", "A report"), rec("c", "Another strike"), rec("d", "Surveyor lost")], "example.org/x": [rec("e", "By its link")]}
+    monkeypatch.setattr(misp, "search", lambda q, *a, **k: store.get(q, []))
+    assert misp.special("Tarnfell Aerial Survey lost control link (hypothetical)") == ["Tarnfell", "Survey"]
+    assert {r.uuid for r in misp.same_incident("Tarnfell Aerial Survey lost control link (hypothetical)", ["https://www.example.org/x/"])} == {"a", "b", "e"}
+    assert {r.uuid for r in misp.same_incident("survey")} == set()
+    assert {r.uuid for r in misp.same_incident("Survey")} == {"b", "c", "d"}      # one word only: as before
+
+
 def test_a_name_of_the_taxonomy_is_no_sign_of_the_same_incident(server, monkeypatch):
     """Each record holds PCE:OR:Orbital or a similar name, so "Kestrel Orbital" brought incidents that have nothing to do with it."""
     asked = []
@@ -158,12 +174,14 @@ def test_a_key_that_reads_only_cannot_send(server):
     assert server.writes == 0
 
 
-def test_the_chain_of_a_real_run(server):
-    """The chain that the product made of the hypothetical company Kestrel Orbital: draft, read back, 0 differences."""
+@pytest.mark.parametrize("company", ["kestrel", "harrowmere", "tarnfell"])
+def test_the_chain_of_a_real_run(server, company):
+    """The chains that the product made of the two hypothetical companies: draft, read back, 0 differences."""
     replay = pytest.importorskip("replay", reason="the record of the real run is only on the computer of the author")
-    if not replay.RECORD.is_file():
+    record = replay.RECORD.parents[1] / company / "chain.json"
+    if not record.is_file():
         pytest.skip("the record of the real run is not here")
-    d = json.loads(replay.RECORD.read_text())
+    d = json.loads(record.read_text())
     c = ch._load(d["chain"])
     r = misp.send(misp.draft_event(c.name, c.nodes, "clear"))
     x = misp.compare(c.nodes, misp.elements_in(misp.event(r["number"])))

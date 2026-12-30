@@ -10,7 +10,7 @@ import secrets
 import threading
 from pathlib import Path
 
-from . import agents, chain as ch, coach, copilot, desktop, find, harness, keystore, live, misp, normative, providers, service, settings, transforms as tf
+from . import agents, chain as ch, coach, copilot, desktop, find, harness, keystore, live, meter, misp, normative, providers, service, settings, transforms as tf
 from .texts import COPILOT_NAME, T, table
 
 WORD = secrets.token_urlsafe(24)      # new at each start of the service
@@ -76,7 +76,7 @@ def _state() -> dict:
     return {"conversation": c["id"], "count": len(c["show"]), "total": c["tokens"], "graph": {"title": g.data.title(), "count": g.data.count, "part": g.data.part, "chain": len(copilot.of_part(g))} if g else None,
             "provider": {"id": p.id, "title": p.title, "model": p.model, "leaves": p.leaves, "searches": p.searches, "search_model": p.search_model, "no_search": "" if p.searches else T(p.no_search, provider=p.title)} if p else None, "need": needs, "mark": mark,
             "shared": bool(p and p.leaves and c["approved"] and c["approved"]["ident"] == p.ident()), "shared_with": (c["approved"] or {}).get("names", []), "agents": team, "roles": {r: {"provider": x["provider"], "model": x["model"], "address": x["address"]} for r, x in (mine.get("roles") or {}).items()}, "misp": bool((settings.read().get("misp") or {}).get("url")), "with_misp": c["misp"],
-            "steps": copilot.steps(c, g), "function": h, "coach": coach.state(), "guides": coach.titles(), "choices": choices, "public": find.public(), "old": _old, "asked": live.asked["n"], "asked_names": live.asked["names"]}
+            "steps": copilot.steps(c, g), "function": h, "meter": meter.view(h["chain"]) if h else None, "coach": coach.state(), "guides": coach.titles(), "choices": choices, "public": find.public(), "old": _old, "asked": live.asked["n"], "asked_names": live.asked["names"]}
 
 
 def _stored(choices: list[dict]) -> None:
@@ -164,6 +164,9 @@ def _answer(path: str, d: dict) -> dict:
         return {"text": text}
     elif path == "source":
         return copilot.source(c, g, str(d.get("act")), str(d.get("value") or ""), str(d.get("title") or ""))
+    elif path == "limit":
+        h = copilot.function(c, g)
+        meter.set_limit(h["chain"] if h else "", d.get("value"))
     elif path == "find":
         return copilot.find_incident(c, g, str(d.get("act")), d)
     elif path == "open":
@@ -200,8 +203,8 @@ def _answer(path: str, d: dict) -> dict:
     return {}
 
 
-SEEN = ("approve", "stopshare", "accept", "refuse", "pin", "new", "function", "open", "source", "find")      # these act on the graph that the user saw
-POSTS = ("source", "find", "function", "open", "approve", "stopshare", "stop", "accept", "refuse", "pin", "new", "do", "models", "choose", "key", "closeold", "coach")
+SEEN = ("approve", "stopshare", "accept", "refuse", "pin", "new", "function", "open", "source", "find", "limit")      # these act on the graph that the user saw
+POSTS = ("limit", "source", "find", "function", "open", "approve", "stopshare", "stop", "accept", "refuse", "pin", "new", "do", "models", "choose", "key", "closeold", "coach")
 
 
 def _reasoned(f, *a) -> dict:

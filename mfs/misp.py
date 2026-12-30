@@ -248,12 +248,23 @@ orbit hypothetical simulated training exercise""".split())
 COMMON |= {w.lower() for e in tx.elements().values() for w in e.eten_label.split()}
 
 
+def special(name: str) -> list[str]:
+    """The words of the name of an incident that can point to it. If the name has words with a capital letter or a digit, only these: "false position" is in many records."""
+    words = [w for w in dict.fromkeys(re.findall(r"[^\W_][\w-]{2,}", name)) if w.lower() not in COMMON and not w.isdigit()]
+    return ([w for w in words if w != w.lower() or re.search(r"\d", w)] or words)[:4]
+
+
 def same_incident(name: str, links: list[str] = ()) -> list[Record]:
-    """What MISP has already about this incident: records and events with a special word of the name, or with one of the links."""
-    words = [w for w in dict.fromkeys(re.findall(r"[^\W_][\w-]{2,}", name)) if w.lower() not in COMMON and not w.isdigit()][:4]
-    out: dict[str, Record] = {}
-    for q in [*words, *(re.sub(r"^https?://(www\.)?|[?#].*$|/$", "", u) for u in links)]:
+    """What MISP has already about this incident: a record or event with one of the links, with a special word of the name in its title, or with two of these words in its text.
+    One word in the text alone is not enough if the name has more: "Survey" is in the text of records that have nothing to do with a company of that name."""
+    words, out, hits = special(name), {}, {}
+    for q in words:
         for r in search(q):
+            out.setdefault(r.uuid, r)
+            hits[r.uuid] = hits.get(r.uuid, 0) + 1
+    out = {u: r for u, r in out.items() if len(words) == 1 or hits[u] > 1 or any(re.search(rf"(?<!\w){re.escape(w)}(?!\w)", r.title, re.I) for w in words)}
+    for u in links:
+        for r in search(re.sub(r"^https?://(www\.)?|[?#].*$|/$", "", u)):
             out.setdefault(r.uuid, r)
     return sorted(out.values(), key=lambda r: r.kind != "incident")[:12]
 

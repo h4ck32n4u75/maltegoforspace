@@ -181,8 +181,9 @@ async def show_analytics(graph: MaltegoGraph, context: MaltegoContext) -> None:
 
 @register_transform(display_name="Show Full Chain", transform_set=NAVIGATE, input_constraint=ELEMENTS,
                     description="Shows all elements and links of the chain of this element.")
-async def show_full_chain(graph: MaltegoGraph, context: MaltegoContext) -> None:
+async def show_full_chain(graph: MaltegoGraph, context: MaltegoContext, limit: int) -> None:
     v = View(graph, context)
+    before = len(v.on)
     for name in dict.fromkeys(n.chain for n in v.selected):
         first = next(n for n in v.selected if n.chain == name)
         if name not in v.known:
@@ -192,6 +193,8 @@ async def show_full_chain(graph: MaltegoGraph, context: MaltegoContext) -> None:
             for r in v.refs(n):
                 v.relate(n, r)
         v.say(f"Chain '{name or 'without a name'}': {len(v.pool[name])} elements.")
+    if limit and len(v.on) - before > limit:      # Maltego cuts the rest off and does not say it
+        v.say(f"Your Maltego plan shows at most {limit} results for each action. To see the other elements, click Select All and run Show Full Chain again.")
 
 
 @register_transform(display_name="Open Chain in New Graph", transform_set=NAVIGATE, input_constraint=ELEMENTS,

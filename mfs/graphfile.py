@@ -68,7 +68,8 @@ def _node_xml(n: Node, nid: str) -> str:
 
 def _link_xml(eid: str, a: str, b: str, label: str, show: bool, identity: str) -> str:
     # Show Label: 0 follows the setting of the program, 1 always shows, 2 never shows.
-    props = (_prop("maltego.link.label", "Label", label) + _prop("maltego.link.show-label", "Show Label", "1" if show else "2", "int")
+    # Maltego draws the label of a manual link only from this field (error 223)
+    props = (_prop("maltego.link.manual.type", "Label", label) + _prop("maltego.link.show-label", "Show Label", "1" if show else "2", "int")
              + _prop("maltego.link.is_reversed", "Reversed", "false", "boolean")
              + _prop("maltego.link.color", "Color", ANALYTIC_LINK if show else STRUCTURE_LINK, "color")
              + _prop("maltego.link.style", "Style", "1" if show else "0", "int")
@@ -78,15 +79,16 @@ def _link_xml(eid: str, a: str, b: str, label: str, show: bool, identity: str) -
             f'<data key="d3"><mtg:LinkRenderer/></data></edge>')
 
 
-def graphml(nodes: list[Node]) -> str:
+def graphml(nodes: list[Node], part: bool = False) -> str:
+    """part: the picture has only some elements of a chain. Each one keeps its fields, and only the relations inside the picture are drawn."""
     ids = {(n.chain, n.key): f"n{i}" for i, n in enumerate(nodes)}
     links = []
     for n in nodes:
         me = ids[n.chain, n.key]
         # The arrow goes from the parent to the child, so that it follows the reading order.
-        links += [(ids[n.chain, p], me, "contains", False, link_id(f"{n.chain}|{p}", f"{n.chain}|{n.key}", "contains")) for p in n.parents]
+        links += [(ids[n.chain, p], me, "contains", False, link_id(f"{n.chain}|{p}", f"{n.chain}|{n.key}", "contains")) for p in n.parents if not part or (n.chain, p) in ids]
         name = tx.TARGET_NAME[n.target_type] if n.targets else ""
-        links += [(me, ids[n.chain, t], name, True, link_id(f"{n.chain}|{n.key}", f"{n.chain}|{t}", name)) for t in n.targets]
+        links += [(me, ids[n.chain, t], name, True, link_id(f"{n.chain}|{n.key}", f"{n.chain}|{t}", name)) for t in n.targets if not part or (n.chain, t) in ids]
     return ("<?xml version='1.0' encoding='UTF-8'?>\n"
             '<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:mtg="http://maltego.paterva.com/xml/mtgx">\n'
             '<VersionInfo createdBy="Maltego for Space" subtitle="" version="1.0"/>\n'

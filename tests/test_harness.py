@@ -157,6 +157,19 @@ def test_the_path_keeps_the_passages_of_its_sources():
     assert said and said <= {s["passage"] for s in n.sources} and len(rows) == len(set(rows))
 
 
+def test_an_empty_source_field_is_written_as_an_answer():
+    """Function 03, steps 7 and 8: "the field is an empty list, which is an answer". Before, an empty RSS was not in the text (error 171)."""
+    begin()
+    nodes = take(harness.submit(NAME, [], ROOT, "test"), [])
+    harness.confirm(NAME, nodes)
+    nodes = take(harness.submit(NAME, nodes, THR, "test"), nodes)
+    text = harness.result(NAME, nodes, ATT)[0][0].description
+    assert "\nRDS:00 | Console login record" in text and "\nRSS: empty list" in text and "RDS: empty list" not in text
+    assert "\nRDS: empty list\nRSS: empty list" in harness.result(NAME, nodes, ATT | {"rds": []})[0][0].description
+    assert not [f for f in harness._told(2, text) if f.row in ("rds", "rss")]
+    assert [f for f in harness._told(2, text.replace("RSS: empty list", "")) if f.row == "rss"]
+
+
 def test_the_scope_comes_first():
     """Function 01, step 1. No element before the user confirmed the scope, and the scope has what is out and why."""
     harness.start(NAME)

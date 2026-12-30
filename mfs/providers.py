@@ -22,7 +22,10 @@ OUTPUT = 16_000
 
 
 class ModelError(RuntimeError):
-    """A reason that the user can understand."""
+    """A reason that the user can understand. tokens: what the failed request used, so that the count stays complete."""
+    def __init__(self, text: str = "", tokens: int = 0):
+        super().__init__(text)
+        self.tokens = tokens
 
 
 @dataclass
@@ -196,9 +199,9 @@ class Anthropic(Provider):
         u = r.usage
         used = u.input_tokens + (u.cache_creation_input_tokens or 0) + (u.cache_read_input_tokens or 0) + u.output_tokens
         if r.stop_reason == "refusal":
-            raise ModelError(T("declined", tokens=used))
+            raise ModelError(T("declined", tokens=used), used)
         if r.stop_reason not in ("end_turn", "tool_use", "stop_sequence"):
-            raise ModelError(T("cut_off", tokens=used))
+            raise ModelError(T("cut_off", tokens=used), used)
         text = "\n".join(b.text for b in r.content if b.type == "text").strip()
         calls = [{"id": b.id, "name": b.name, "input": b.input} for b in r.content if b.type == "tool_use"] if r.stop_reason == "tool_use" else []
         return Turn(text, calls, used, r.model, {"by": self.ident(), "content": [b.to_dict(mode="json") for b in r.content]})
@@ -225,9 +228,9 @@ class Anthropic(Provider):
                     break
                 messages = [*messages, {"role": "assistant", "content": [b.to_dict(mode="json") for b in r.content]}]
         if r.stop_reason in ("refusal", "max_tokens"):
-            raise ModelError(T("declined" if r.stop_reason == "refusal" else "cut_off", tokens=used))
+            raise ModelError(T("declined" if r.stop_reason == "refusal" else "cut_off", tokens=used), used)
         if bad and not pages:
-            raise ModelError(T("search_failed", provider=self.title, why=bad))
+            raise ModelError(T("search_failed", provider=self.title, why=bad), used)
         return Found(text, _pages(pages), used, r.model)
 
 
@@ -305,11 +308,11 @@ class _Http(Provider):
         used = (d.get("usage") or {}).get("total_tokens") or guess(d)
         parts = [x for i in rows if i.get("type") == "message" for x in i.get("content") or [] if isinstance(x, dict)]
         if any(x.get("type") == "refusal" for x in parts):
-            raise ModelError(T("declined", tokens=used))
+            raise ModelError(T("declined", tokens=used), used)
         if d.get("status") == "failed" or d.get("error"):
-            raise ModelError(T("search_failed", provider=self.title, why=keystore.Redact.clean(str((d.get("error") or {}).get("message") or ""))[:300]))
+            raise ModelError(T("search_failed", provider=self.title, why=keystore.Redact.clean(str((d.get("error") or {}).get("message") or ""))[:300]), used)
         if d.get("status") == "incomplete":
-            raise ModelError(T("cut_off", tokens=used))
+            raise ModelError(T("cut_off", tokens=used), used)
         pages = [s for x in parts for s in x.get("annotations") or []] + [s for i in rows if i.get("type") == "web_search_call" for s in (i.get("action") or {}).get("sources") or []]
         return Found("".join(x.get("text") or "" for x in parts if x.get("type") == "output_text"), _pages(pages), used, d.get("model") or self.model)
 
@@ -427,7 +430,7 @@ class Compatible(_Http):
                     k["more"] |= {n: v for n, v in f.items() if n not in ("index", "id", "type", "function")}
         tokens = tokens or guess(body) + guess(text)
         if stop in ("length", "model_length", "content_filter"):
-            raise ModelError(T("cut_off" if stop != "content_filter" else "declined", tokens=tokens))
+            raise ModelError(T("cut_off" if stop != "content_filter" else "declined", tokens=tokens), tokens)
         if stop in ("error", "aborted", "insufficient_system_resource"):
             raise ModelError(T("bad_answer", provider=self.title))
         for i, c in calls.items():
@@ -470,7 +473,7 @@ class DeepSeek(_Named):
         c = (d.get("choices") or [{}])[0]
         m, used = c.get("message") or {}, (d.get("usage") or {}).get("total_tokens") or guess(d)
         if c.get("finish_reason") in ("length", "content_filter"):
-            raise ModelError(T("cut_off" if c["finish_reason"] == "length" else "declined", tokens=used))
+            raise ModelError(T("cut_off" if c["finish_reason"] == "length" else "declined", tokens=used), used)
         pages = [s for step in m.get("server_tool_calls") or [] for k in step.get("calls") or [] for s in k.get("sources") or []]
         return Found(m.get("content") or "", _pages([*(m.get("annotations") or []), *pages]), used, d.get("model") or self.search_model)
 
@@ -570,9 +573,9 @@ class OpenAI(_Named):
             raise ModelError(T("not_accepted", provider=self.title, code=e.get("code") or "", text=keystore.Redact.clean(str(e.get("message")))[:300]))
         why = (end.get("incomplete_details") or {}).get("reason")
         if any(x.get("type") == "refusal" for x in parts) or why == "content_filter":
-            raise ModelError(T("declined", tokens=used))
+            raise ModelError(T("declined", tokens=used), used)
         if end.get("status") == "incomplete" or why:
-            raise ModelError(T("cut_off", tokens=used))
+            raise ModelError(T("cut_off", tokens=used), used)
         calls = [{"id": i["call_id"], "name": i["name"], "input": _input(i.get("arguments"))} for i in rows if i.get("type") == "function_call"]
         return Turn(text, calls, used, end.get("model") or self.model, {"by": self.ident(), "content": rows})
 
@@ -634,11 +637,14 @@ class Local(_Http):
 
     def stream(self, system, messages, tools, limit, say) -> Turn:
         self._show()                  # each time: the model can change behind the same name
-        size = min(self.window, max([v for k, v in (self._show().get("model_info") or {}).items() if k.endswith(".context_length")] or [self.window]))
         body = {"model": self.model, "messages": self._messages(system, messages), "stream": True, "keep_alive": "10m",
-                "options": {"num_ctx": size, "num_predict": 1500, "temperature": 0.2}}
+                "options": {"num_ctx": self.window, "num_predict": 1500, "temperature": 0.2}}
         if tools:
             body["tools"] = [_function(t) for t in tools]
+        most = max([v for k, v in (self._show().get("model_info") or {}).items() if k.endswith(".context_length")] or [self.window])
+        if guess(body) + 1500 > self.window:      # the text does not fit: more length, if the model has it. It takes more memory, so not before
+            body["options"]["num_ctx"] = max(self.window, -(-(guess(body) + min(OUTPUT, limit)) // 4096) * 4096)
+        size = body["options"]["num_ctx"] = min(most, body["options"]["num_ctx"])
         body["options"]["num_predict"] = max(1500, min(OUTPUT, limit, size - guess(body)))      # an inventory needs more than a short answer
         if guess(body) * 3 // 4 > size:
             raise ModelError(T("too_long_for_model", model=self.model))
@@ -660,7 +666,7 @@ class Local(_Http):
             if d.get("done"):
                 tokens, stop = (d.get("prompt_eval_count") or 0) + (d.get("eval_count") or 0), d.get("done_reason")
         if stop == "length":
-            raise ModelError(T("cut_off", tokens=tokens))
+            raise ModelError(T("cut_off", tokens=tokens), tokens)
         return Turn(text.strip(), calls, tokens or guess(body) + guess(text), self.model)
 
 

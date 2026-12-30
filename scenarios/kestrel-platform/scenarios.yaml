@@ -1,0 +1,248 @@
+# The platform of Kestrel Orbital, a hypothetical company for training. SYNTHETIC: nothing here is real.
+# Made by make_graphs.py from the signed chain, word for word: the elements of report 1, before the incident.
+
+scenarios:
+- name: Kestrel Orbital platform (training)
+  pces:
+  - eten: PCE:TE:Terrestrial:00
+    short_name: Nevada site
+    description: The terrestrial zone in Nevada, United States, at latitude 40.0 and longitude -118.0, where the operator controls the site of the operations center and the ground station, under the jurisdiction of the United States.
+    sources:
+    - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      passage: The operations center and the ground station are at one site in Nevada, United States, at latitude 40.0, longitude -118.0.
+    - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      passage: The operator controls this site.
+    segments:
+    - eten: SEG:GR:Ground:00
+      short_name: Ground segment
+      description: The enclave of services and assets at the Nevada site that gives remote access, controls the station, prepares commands and receives telemetry.
+      sources:
+      - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        passage: Staff and one maintenance supplier use it to reach the station control network.
+      - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        passage: The antenna and the transmitter send commands to the satellite and receive its telemetry.
+      services:
+      - eten: SVC:CP:Control Plane:00
+        short_name: Remote access service
+        description: The service that gives staff and the maintenance supplier access to the station control network.
+        sources:
+        - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          passage: The remote access service gives staff and the supplier access to the station control network.
+        assets:
+        - eten: AST:HW:Hardware:00
+          short_name: Remote access gateway
+          description: The physical OpenVPN device, vpn.kestrel-orbital.example at 203.0.113.30, that staff and the supplier use to reach the station control network.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            passage: The remote access gateway is an OpenVPN device with the name vpn.kestrel-orbital.example and the address 203.0.113.30.
+        - eten: AST:DA:Data:02
+          short_name: Authentication log
+          description: The stored log of the gateway that records logins and each connection from the gateway to a server of the station control network, and that Security Operations can search in Elastic.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            passage: The remote access gateway writes an authentication log.
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            passage: The same log records each connection from the gateway to a server of the station control network.
+      - eten: SVC:CP:Control Plane:01
+        short_name: Station control service
+        description: The service that configures and operates the antenna and the transmitter for each pass.
+        sources:
+        - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          passage: The station control service configures and operates the antenna and the transmitter for each pass.
+        assets:
+        - eten: AST:HW:Hardware:01
+          short_name: Station control server
+          description: The physical server that stores the pass configuration and runs the station control software; the sources do not state its make or model.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            passage: 'The station control server stores the pass configuration: antenna schedule, uplink frequency and transmitter power.'
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            passage: The station control software on this server sets the transmitter before each pass.
+        - eten: AST:HW:Hardware:02
+          short_name: Station antenna
+          description: The physical antenna of the ground station that tracks the satellite, sends commands and receives telemetry.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            passage: The antenna and the transmitter send commands to the satellite and receive its telemetry.
+          additional_parents:
+          - SVC:CP:Control Plane:02
+          - SVC:CP:Control Plane:03
+        - eten: AST:HW:Hardware:03
+          short_name: Station transmitter
+          description: The physical transmitter of the ground station that sends commands to the satellite with an approved power of 200 watts.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            passage: The antenna and the transmitter send commands to the satellite and receive its telemetry.
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            passage: The approved transmitter power is 200 watts.
+          additional_parents:
+          - SVC:CP:Control Plane:02
+        - eten: AST:SW:Software:00
+          short_name: Station control software
+          description: The ground software on the station control server that reads the pass configuration 5 minutes before each pass and sets the transmitter; the sources do not state its version.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            passage: The station control software on this server sets the transmitter before each pass.
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            passage: The station control software reads the pass configuration one time, 5 minutes before each pass.
+        - eten: AST:DA:Data:00
+          short_name: Active pass configuration
+          description: The stored settings on the station control server for the antenna schedule, the uplink frequency and the transmitter power.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            passage: 'The station control server stores the pass configuration: antenna schedule, uplink frequency and transmitter power.'
+        - eten: AST:DA:Data:01
+          short_name: Protected configuration copy
+          description: The stored copy of the approved pass configuration that Satellite Operations keeps away from the station control server.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            passage: Satellite Operations keeps a protected copy of the approved pass configuration that is not on the station control server.
+        - eten: AST:DA:Data:03
+          short_name: Configuration change log
+          description: The stored log of the station control server that records the time, the account, the setting, the old value and the new value of each change, and is in Elastic within one minute.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            passage: The station control server writes a configuration change log.
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            passage: Each record of the configuration change log has the time, the account, the name of the setting, the old value and the new value, and it is in Elastic within one minute.
+        - eten: AST:DA:Data:04
+          short_name: Forward power record
+          description: The stored record of the forward power of the transmitter, kept at the station and not in Elastic.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            passage: The station records the forward power of the transmitter.
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            passage: The forward power record and the radio monitor record are kept at the station and are not in Elastic.
+      - eten: SVC:CP:Control Plane:02
+        short_name: Command service
+        description: The service that sends commands from the ground through the uplink to the satellite, where they are received and checked.
+        sources:
+        - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          passage: The command service sends commands to the satellite.
+        - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          passage: The uplink carries commands from the ground station to the satellite in S-band.
+        - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          passage: The on-board computer checks each command, counts the accepted commands and keeps a log of rejected commands.
+        additional_parents:
+        - SEG:LI:Link:00
+        - SEG:SP:Space:00
+        assets:
+        - eten: AST:HW:Hardware:04
+          short_name: Radio monitor
+          description: The physical receiver at the station that monitors the uplink band and writes the radio monitor record.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            passage: The station has a radio monitor for the uplink band.
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            passage: The radio monitor is a receiver at the station and writes the radio monitor record.
+        - eten: AST:HW:Hardware:05
+          short_name: Command receiver
+          description: The physical receiver on the satellite that receives the uplink and reports carrier lock and signal level in telemetry.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            passage: The command receiver of the satellite receives the uplink and reports carrier lock and signal level in telemetry.
+          additional_parents:
+          - SVC:CP:Control Plane:03
+        - eten: AST:HW:Hardware:06
+          short_name: On-board computer
+          description: The physical computer on the satellite that checks each command, counts accepted commands and keeps a log of rejected commands.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            passage: The on-board computer checks each command, counts the accepted commands and keeps a log of rejected commands.
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            passage: It sends the command counter and this log to the ground in telemetry.
+          additional_parents:
+          - SVC:CP:Control Plane:03
+        - eten: AST:SW:Software:01
+          short_name: Mission control software
+          description: The ground software that prepares the commands and shows the command verification; the sources do not state its version.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            passage: The mission control software prepares the commands and shows the command verification.
+          additional_parents:
+          - SVC:CP:Control Plane:03
+        - eten: AST:DA:Data:05
+          short_name: Radio monitor record
+          description: The stored record that the radio monitor writes about the uplink band, kept at the station and not in Elastic.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            passage: The radio monitor is a receiver at the station and writes the radio monitor record.
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            passage: The forward power record and the radio monitor record are kept at the station and are not in Elastic.
+        - eten: AST:DA:Data:06
+          short_name: Command counter
+          description: The stored count of accepted commands that the on-board computer keeps and sends to the ground in telemetry.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            passage: It sends the command counter and this log to the ground in telemetry.
+          additional_parents:
+          - SVC:CP:Control Plane:03
+        - eten: AST:DA:Data:07
+          short_name: Log of rejected commands
+          description: The stored log of rejected commands that the on-board computer keeps and sends to the ground in telemetry.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            passage: The on-board computer checks each command, counts the accepted commands and keeps a log of rejected commands.
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            passage: It sends the command counter and this log to the ground in telemetry.
+          additional_parents:
+          - SVC:CP:Control Plane:03
+        - eten: AST:DA:Data:08
+          short_name: Carrier lock and signal level
+          description: The stored telemetry values of carrier lock and signal level that the command receiver reports about the uplink.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            passage: The command receiver of the satellite receives the uplink and reports carrier lock and signal level in telemetry.
+          additional_parents:
+          - SVC:CP:Control Plane:03
+        - eten: AST:SI:Signal:00
+          short_name: S-band command uplink
+          description: The transmitted S-band signal that carries commands from the ground station to the satellite.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            passage: The uplink carries commands from the ground station to the satellite in S-band.
+      - eten: SVC:CP:Control Plane:03
+        short_name: Telemetry service
+        description: The service that receives the state of the satellite on the ground through the telemetry downlink.
+        sources:
+        - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          passage: The telemetry service receives the state of the satellite.
+        - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          passage: The downlink carries telemetry in S-band and image data in X-band.
+        - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          passage: It sends the command counter and this log to the ground in telemetry.
+        additional_parents:
+        - SEG:LI:Link:00
+        - SEG:SP:Space:00
+        assets:
+        - eten: AST:SI:Signal:01
+          short_name: S-band telemetry downlink
+          description: The transmitted S-band signal that carries telemetry from the satellite to the ground station.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            passage: The downlink carries telemetry in S-band and image data in X-band.
+    - eten: SEG:LI:Link:00
+      short_name: Link segment
+      description: The enclave of services and assets that carries commands and telemetry between the ground station and the satellite.
+      sources:
+      - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        passage: The uplink carries commands from the ground station to the satellite in S-band.
+      - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        passage: The downlink carries telemetry in S-band and image data in X-band.
+      additional_parents:
+      - PCE:OR:Orbital:00
+  - eten: PCE:OR:Orbital:00
+    short_name: Low Earth orbit
+    description: The orbital zone in low Earth orbit, with an inclination of 97.5 degrees, where KESTREL-1 operates; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      passage: Kestrel Orbital operates one Earth observation satellite, KESTREL-1 (training number 90001), in a low Earth orbit with an inclination of 97.5 degrees and about 15.1 orbits in a day.
+    - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      passage: The satellite operates in low Earth orbit.
+    segments:
+    - eten: SEG:SP:Space:00
+      short_name: Space segment
+      description: The enclave of services and assets on KESTREL-1 in orbit that receives and checks commands and reports the state of the satellite.
+      sources:
+      - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        passage: Kestrel Orbital operates one Earth observation satellite, KESTREL-1 (training number 90001), in a low Earth orbit with an inclination of 97.5 degrees and about 15.1 orbits in a day.
