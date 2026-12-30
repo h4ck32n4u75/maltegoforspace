@@ -91,7 +91,7 @@ scenarios:
         description: "The advisory: 'The presence of insecure remote access tools', 'facilitating communications to and from SATCOM terminals'."
         target_type: TOE
         target_refs: ["AST:SW:Software:00"]
-        source: Modeled
+        source: synthetic
         phase: Exercise
       - eten: "AN:THR:Threat:01"
         short_name: "Backup account misuse"
@@ -100,7 +100,7 @@ scenarios:
         description: "The advisory: 'Unauthorized use of local or backup accounts within SATCOM networks.'"
         target_type: TOE
         target_refs: ["AST:DA:Data:00"]
-        source: Modeled
+        source: synthetic
         phase: Exercise
       - eten: "AN:THR:Threat:02"
         short_name: "Provider trust abuse"
@@ -109,7 +109,7 @@ scenarios:
         description: "The advisory: 'Threat actors are known to exploit trust relationships between providers and their customers to gain access to customer networks and data.'"
         target_type: TOE
         target_refs: ["AST:HW:Hardware:01"]
-        source: Modeled
+        source: synthetic
         phase: Exercise
       - eten: "AN:THR:Threat:03"
         short_name: "Unexpected segment traffic"
@@ -118,7 +118,7 @@ scenarios:
         description: "The advisory: 'Network traffic from SATCOM networks to other unexpected network segments.'"
         target_type: TOE
         target_refs: ["SEG:LI:Link:00"]
-        source: Modeled
+        source: synthetic
         phase: Exercise
       - eten: "AN:THR:Threat:04"
         short_name: "Brute force logins"
@@ -127,7 +127,7 @@ scenarios:
         description: "The advisory: 'Brute force login attempts over SATCOM network segments.'"
         target_type: TOE
         target_refs: ["SVC:CP:Control Plane:00"]
-        source: Modeled
+        source: synthetic
         phase: Exercise
       - eten: "AN:THR:Threat:05"
         short_name: "Terminal to terminal traffic"
@@ -136,7 +136,7 @@ scenarios:
         description: "The advisory: 'Unexpected SATCOM terminal to SATCOM terminal traffic.'"
         target_type: TOE
         target_refs: ["AST:HW:Hardware:00"]
-        source: Modeled
+        source: synthetic
         phase: Exercise
       - eten: "AN:THR:Threat:06"
         short_name: "Known firmware flaws"
@@ -145,5 +145,5 @@ scenarios:
         description: "The advisory: 'immediately patch known exploited vulnerabilities'. The use on terminal firmware is our model."
         target_type: TOE
         target_refs: ["AST:FW:Firmware:00"]
-        source: Modeled
+        source: synthetic
         phase: Exercise

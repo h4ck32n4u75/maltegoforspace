@@ -137,6 +137,7 @@
  "window_open": "Look at the {name} window.",
  "window_failed": "The {name} window did not open. Start Maltego with the icon Maltego for Space.",
  "other_graph": "Another graph is in front now. Look at the name at the top, and click again.",
+ "many_results": "The chain has {n} elements up to this function. Your Maltego plan can limit an action to {most} results. If elements are missing, run Open Chain in New Graph, which has no such limit.",
  "part_check": "Maltego gives at most 24 entities of a graph, and it gave all 24. The graph can have more. So nobody can tell from this data what is complete or missing.",
  "part_known": "Maltego gives at most 24 entities of a graph. These elements did not come, and their text is from the chain on this computer: {names}. A change by hand in them is not known. To compare them with the graph, select them and run Check This Chain.",
  "part_all": "Maltego gives at most 24 entities of a graph. Each element of the chain on this computer came. An element that was added by hand beyond the 24 is not known.",

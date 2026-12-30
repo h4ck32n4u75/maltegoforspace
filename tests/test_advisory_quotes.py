@@ -27,3 +27,12 @@ def test_no_text_says_that_the_advisory_describes_an_incident():
     for p in (tx.ROOT / "README.md", FOLDER / "README.md"):
         t = " ".join(p.read_text().split()).lower()
         assert "threats are real" not in t and "real activity" not in t and "actual activity" not in t, p
+
+
+def test_source_is_observable_or_synthetic():
+    """NR-04 (error log, row 240)."""
+    from mfs import entities
+    assert {f.help for s in entities.specs().values() if s.type_id.startswith("meteorstorm.AN.") for f in s.fields if f.name == "source"} == {"observable or synthetic."}
+    for p in tx.ROOT.glob("scenarios/*/scenarios.yaml"):
+        for s in yaml.safe_load(p.read_text())["scenarios"]:
+            assert {a["source"] for a in s.get("analytics") or []} <= {"observable", "synthetic"}, p

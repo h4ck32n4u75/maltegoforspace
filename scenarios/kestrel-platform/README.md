@@ -9,8 +9,10 @@ The question of this exercise: what can a person on the internet see of this sat
 | `graphs/kestrel orbital platform, start.mtgx` | The domain, and the remote access gateway from the platform description |
 | `graphs/kestrel orbital platform, result.mtgx` | The two sides on one graph, joined at the same device |
 | `captures/kestrel orbital platform, practice scan.pcap` | The scan of the practice network, for Wireshark |
+| `captures/kestrel orbital, normal pass.pcap` | One normal pass on 2026-12-19: three telecommands and the telemetry, for Wireshark. Simulated |
 | `practice-network.sh`, `gateway.py` | The practice network: a simulated gateway in a closed network on your computer |
 | `scenarios.yaml`, `make_graphs.py` | The platform, and the program that makes the graphs |
+| `make_normal_pass.py` | The program that makes the capture of the normal pass |
 
 ## The practice network
 

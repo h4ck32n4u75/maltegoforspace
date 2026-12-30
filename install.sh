@@ -84,6 +84,12 @@ done
 for l in "$NEW"/scenarios/*/wireshark/*.lua; do
   if [ -e "$l" ] && [ ! -e "$DOCS/$(basename "$l")" ]; then cp "$l" "$DOCS/"; fi
 done
+# The orbit file for Gpredict and the saved table of NOAA, for the exercise about passes.
+P="$NEW/scenarios/kestrel-passes"
+if [ -d "$P/orbit data" ] && [ ! -e "$DOCS/orbit data" ]; then cp -r "$P/orbit data" "$DOCS/"; fi
+for n in "$P"/noaa*.txt; do
+  if [ -e "$n" ] && [ ! -e "$DOCS/$(basename "$n")" ]; then cp "$n" "$DOCS/"; fi
+done
 # The closed practice network of the first exercise.
 if [ -d "$NEW/scenarios/kestrel-platform" ] && [ ! -e "$DOCS/practice network" ]; then
   mkdir "$DOCS/practice network"; cp "$NEW"/scenarios/kestrel-platform/practice-network.sh "$NEW"/scenarios/kestrel-platform/gateway.py "$DOCS/practice network/"

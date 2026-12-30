@@ -346,7 +346,7 @@ def elements_in(e: dict) -> list[ch.Node]:
             continue
         n.chain = n.chain or e.get("info", "")
         if v.get("rule"):
-            n.rule = {"name": n.short_name, "format": "RootA with Elastic ES|QL", "severity": "", "text": v["rule"]}
+            n.rule = {"name": n.short_name, "format": "RootA with Elastic ES|QL", "severity": scor.severity_of(v["rule"]), "text": v["rule"]}
         if v.get("playbook"):
             n.playbook = scor._playbook(v["playbook"])
         n.sources = [{"title": re.sub(r"^https?://(www\.)?", "", a["value"]).split("/")[0], "url": a["value"]} for a in o["Attribute"] if a["object_relation"] == "reference"]

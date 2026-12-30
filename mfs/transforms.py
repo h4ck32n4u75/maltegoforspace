@@ -338,6 +338,7 @@ async def show_sources(graph: MaltegoGraph, context: MaltegoContext) -> None:
     for n in v.selected:
         own = n.sources
         rows = own or (v.chains[n.chain].sources if n.chain in v.chains else [])
+        rows = list({(s.get("title"), s.get("url")): s for s in reversed(rows)}.values())[::-1]      # one source can support an element with more than one passage
         for s in rows:
             v.link(v.show(n), v.graph.add_entity(helper("Source", s.get("title") or s.get("url"), **{k: s.get(k) for k in ("url", "publisher", "date", "tlp")})),
                    "source", False)

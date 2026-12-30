@@ -117,7 +117,7 @@ def test_a_new_incident_from_01_to_05():
     assert "says why" in refused(nodes, DET | {"actions": [*DET["actions"], ACT("recover", "Move the contact.", d="space")]})
     nodes = take(harness.submit(NAME, nodes, DET, "test"), nodes)
     d = nodes[-1]
-    assert list(__import__("yaml").safe_load(d.rule["text"]))[-1] == "meteorstorm" and d.playbook["steps"].startswith("1. assess, Security Operations")
+    assert list(__import__("yaml").safe_load(d.rule["text"]))[-1] == "meteorstorm" and d.playbook["steps"].startswith("ACT:00. assess, Security Operations")
     assert "compensating control" in refused(nodes, RES | {"cadence": "phased"}) and "fixed element" in refused(nodes, RES | {"lifecycle": "fixed"})
     nodes = take(harness.submit(NAME, nodes, RES, "test"), nodes)
     v = harness.view(NAME, nodes)

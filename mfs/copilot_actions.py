@@ -135,7 +135,8 @@ def show_function(v: View, chain: str, to: int) -> str:
                     v.link(v.show(n), v.graph.add_entity(make(n, data)), label, False)
     harness.shown(chain, to)
     colour(v, chain)
-    return harness.title(to) + "."
+    n = len(harness.upto(c, to))
+    return harness.title(to) + "." + (" " + T("many_results", n=n, most=live.MOST) if n > live.MOST else "")
 
 
 def answer_entity(o: dict) -> MaltegoEntity:

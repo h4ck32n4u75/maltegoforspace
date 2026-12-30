@@ -188,7 +188,7 @@ Asset classes composing the system and its interfaces. Every Asset enumerates a 
 
 ### 8.5 Analytic Layer (AN)
 
-Classifies what an analyst knows about the platform. Analytic entries do not enumerate a PARENT reference; they enumerate a TARGET reference (TOE, TDM, or TRE) plus a SOURCE phase (Real, Modeled, or Synthetic).
+Classifies what an analyst knows about the platform. Analytic entries do not enumerate a PARENT reference; they enumerate a TARGET reference (TOE, TDM, or TRE) plus a SOURCE (observable or synthetic).
 
 **Table 8.5. Analytic Layer (AN) Data Model.**
 

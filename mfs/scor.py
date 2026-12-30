@@ -52,20 +52,23 @@ def _playbook(text: str) -> dict:
     if not text:
         return {}
     d = yaml.safe_load(text)
-    steps = [f"{i}. {a.get('stage', '')}, {a.get('raci', {}).get('r', '')}: {a.get('action', '')}" for i, a in enumerate(d.get("actions") or [], 1)]
+    steps = [f"{a.get('id') or i}. {a.get('stage', '')}, {a.get('raci', {}).get('r', '')}: {a.get('action', '')}" for i, a in enumerate(d.get("actions") or [], 1)]
     return {"name": d.get("name") or d.get("playbook") or "", "steps": "\n".join(steps), "owner": (d.get("roles") or {}).get("accountable", ""),
             "text": text}
+
+
+def severity_of(rule: str) -> str:
+    try:
+        return str((yaml.safe_load(rule) or {}).get("severity") or "")
+    except (yaml.YAMLError, AttributeError):
+        return ""
 
 
 def _rule(meta: dict, name: str) -> dict:
     text = _one(meta.get("roota"))
     if not text:
         return {}
-    try:
-        severity = str((yaml.safe_load(text) or {}).get("severity") or "")
-    except yaml.YAMLError:
-        severity = ""
-    return {"name": name, "format": "RootA with Elastic ES|QL" if "elastic-esql-query" in text else "RootA", "severity": severity, "text": text}
+    return {"name": name, "format": "RootA with Elastic ES|QL" if "elastic-esql-query" in text else "RootA", "severity": severity_of(text), "text": text}
 
 
 def chain_from(incident: dict, others: list[tuple[str, dict]], name: str = "") -> Chain:

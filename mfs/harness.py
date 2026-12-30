@@ -77,7 +77,7 @@ def find(words: str) -> list[ch.Chain | misp.Record]:
     w = re.sub(r"^\s*open\s+(the\s+)?(incident\s+)?", "", words.strip(), flags=re.I).lower().split()
     if not w or len(w) > 8 or "?" in words:
         return []
-    fits = lambda name: all(re.search(rf"\b{re.escape(x)}", name.lower()) for x in w)
+    fits = lambda name: all(re.search(rf"(?<!\w){re.escape(x)}", name.lower()) for x in w)
     here = [c for c in ch.library().values() if fits(c.name)]
     here += [ch.Chain(k, []) for k in _all() if own(k) and not ch.find(k) and fits(k)]      # work of the user that has no element yet
     if here and all(c.notes for c in here):

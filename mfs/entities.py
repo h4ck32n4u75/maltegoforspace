@@ -73,7 +73,7 @@ def _taxonomy_spec(e: tx.Element) -> Spec:
         f += [
             Field("target_type", "Target type", f"{t}: {tx.TARGET_NAME[t]}.", t),
             Field("target_refs", "Targets", "The full names (ETEN) of the elements in layers 1 to 4 that this concerns, with commas between them."),
-            Field("source", "Source", "Real, Modeled or Synthetic."),
+            Field("source", "Source", "observable or synthetic."),
             Field("phase", "Phase", "Operational, System Development or Exercise."),
         ]
     return Spec(e.type_id, f"{e.name} ({e.layer}-{e.tag})", f"{e.name} ({e.layer}-{e.tag})",

@@ -11,7 +11,7 @@ At the end you can find an incident, make its METEORSTORM chain from public repo
 
 **The example.** Kestrel Orbital is a hypothetical company. Its devices, addresses, satellite and reports are simulated. A satellite operator sends a command and gets no confirmation. Was it the satellite, the radio link, or an attack on the ground?
 
-**What it costs.** One clean run of the five functions and the two agents used about 240000 tokens in our test. With all corrections, this example used about 1.2 million. Your model service takes money for tokens, so set a spending limit at your provider first.
+**What it costs.** One clean run of the five functions and the two agents used about 210000 tokens in our test. With all corrections, this example used about 1.2 million. Your model service takes money for tokens, so set a spending limit at your provider first.
 
 The pictures show a recorded run. Your answers and your token numbers will be different.
 
