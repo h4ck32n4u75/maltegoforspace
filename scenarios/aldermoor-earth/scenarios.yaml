@@ -1,0 +1,95 @@
+# Aldermoor Earth, a hypothetical company for training. SYNTHETIC: nothing here is real.
+# An example for training.
+# No threat. The candidate is only a note at the Command receiver:
+#   CANDIDATE, NOT A CONFIRMED THREAT.
+#   LOCK WITH NO PLANNED CONTACT.
+#   ALDER-1, 2026-12-08, 05:10 TO 05:14 UTC,
+#   PACKETS 841 TO 852.
+#   ALDER-2, 2026-12-04, 20:58 TO 21:02 UTC,
+#   PACKETS 672 TO 682.
+#   NO COMMAND ACCEPTED.
+#   OPEN QUESTION: WAS IT ANOTHER OPERATOR?
+#   OWNER: SECURITY OPERATIONS.
+# Why these types (taxonomy, version 3):
+# - SEG:LI:Link:00: "Services and assets enabling platform communications across signal paths." Reason: report 1 has a paragraph Links, with the command uplink and the downlink.
+# - SVC:CP:Control Plane:01: "Services for managing and orchestrating platform control functions." Reason: it receives the reports of the satellites about themselves, which the operators need for control; the pictures have their own service.
+# - AST:HW:Hardware:00: "Physical components supporting platform operations." Reason: it is a device that listens; the radio signal is an own element.
+# - AST:DA:Data:00: "Information generated, processed, or consumed by the platform." Reason: the lines are kept "in a memory": they are stored information, and the radio signal that brings them down is not meant.
+
+scenarios:
+- name: Aldermoor Earth event (training)
+  tlp: tlp:clear
+  pces:
+  - eten: PCE:OR:Orbital:00
+    short_name: Orbital Environment
+    description: The low Earth orbit zone where ALDER-1 and ALDER-2 operate. The operations center and the rented ground station Harl Point are on land, outside this zone; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Aldermoor Earth, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. No frequency is given.'
+      url: ''
+      source: S1
+      passage: The satellites operate in low Earth orbit.
+    segments:
+    - eten: SEG:SP:Space:00
+      short_name: Space segment
+      description: The enclave of services and assets on the satellites ALDER-1 and ALDER-2.
+      sources:
+      - title: 'S1: Aldermoor Earth, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. No frequency is given.'
+        url: ''
+        source: S1
+        passage: operates two Earth observation satellites, ALDER-1 (training number 90011) and ALDER-2 (training number 90012)
+      services:
+      - eten: SVC:CP:Control Plane:00
+        short_name: Command service
+        description: The service that sends commands to the satellites.
+        sources:
+        - title: 'S1: Aldermoor Earth, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. No frequency is given.'
+          url: ''
+          source: S1
+          passage: ALDER-1 checks the form and the number of each command. It does not check who sent it.
+        additional_parents:
+        - SEG:LI:Link:00
+        assets:
+        - eten: AST:HW:Hardware:00
+          short_name: Command receiver
+          description: The physical command receiver on each satellite that listens for the command uplink and reports carrier lock, bit lock and level.
+          sources:
+          - title: 'S1: Aldermoor Earth, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. No frequency is given.'
+            url: ''
+            source: S1
+            passage: The command receiver of each satellite listens for the command uplink.
+        - eten: AST:SI:Signal:00
+          short_name: Command uplink
+          description: The transmitted signal that carries commands from a ground station to the satellite.
+          sources:
+          - title: 'S1: Aldermoor Earth, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. No frequency is given.'
+            url: ''
+            source: S1
+            passage: The command uplink carries commands from a ground station to the satellite.
+      - eten: SVC:CP:Control Plane:01
+        short_name: Telemetry service
+        description: The service that receives the reports of the satellites.
+        sources:
+        - title: 'S1: Aldermoor Earth, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. No frequency is given.'
+          url: ''
+          source: S1
+          passage: The telemetry service receives their reports.
+        additional_parents:
+        - SEG:LI:Link:00
+        assets:
+        - eten: AST:DA:Data:00
+          short_name: Stored telemetry
+          description: The stored lines that each satellite writes every 20 seconds and sends down at a later contact.
+          sources:
+          - title: 'S1: Aldermoor Earth, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. No frequency is given.'
+            url: ''
+            source: S1
+            passage: The satellite keeps the lines in a memory and sends them down at the next contact that is planned for this.
+    - eten: SEG:LI:Link:00
+      short_name: Link segment
+      description: The enclave of the signal paths between the ground station and the satellites.
+      sources:
+      - title: 'S1: Aldermoor Earth, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. No frequency is given.'
+        url: ''
+        source: S1
+        passage: The downlink carries telemetry and image data to the ground station.
+  analytics: []

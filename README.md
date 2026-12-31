@@ -179,6 +179,9 @@ practice network for Nmap that stays on your computer. Two more folders continue
 The folder `scenarios/corvane-relay/` has another hypothetical company: a relay satellite with a stranger on its channel. It has two simulated
 reports, two graphs, two packet captures, and a recording of the channel for inspectrum.
 
+The folder `scenarios/aldermoor-earth/` has one more hypothetical company: a satellite that heard a transmitter when no contact was planned. It has two
+simulated reports, two graphs, three packet captures, a pass plan, and two invented orbits for Gpredict.
+
 To make a chain of your own, copy the folder `aa22-076-satcom`, edit `scenarios.yaml`, and run:
 
 ```bash

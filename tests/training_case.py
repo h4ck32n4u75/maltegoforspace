@@ -1,0 +1,60 @@
+"""What the tests of the training companies share: the chain, the graphs, and what may not be in a folder."""
+import importlib.util
+import struct
+import zipfile
+from pathlib import Path
+
+from mfs import chain as ch, harness
+
+ALL = Path(__file__).resolve().parents[1] / "scenarios"
+EXAMPLES = ("192.0.2.", "198.51.100.", "203.0.113.")
+dot = lambda x: ".".join(map(str, x))
+
+
+def chain(folder, name, count, upto, graphs):
+    """0 faults, all elements, and the functions 01 to upto + 1. graphs: file, number of elements of this chain. The last one is the finished graph."""
+    whole = {n.key: n for n in ch.find(name).nodes}
+    assert len(whole) == count and not [f.text for f in ch.check(list(whole.values())) if f.fault] and not harness.check_chain(list(whole.values()), upto)
+    assert all(s.get("passage") for n in whole.values() for s in n.sources) and all(n.sources for n in whole.values())
+    for file, number in graphs.items():
+        chains, _ = ch.read_graph(ALL / folder / "graphs" / file)
+        assert [(c.name, len(c.nodes)) for c in chains] == [(name, number)], file
+        for n in chains[0].nodes:
+            w = whole[n.key]
+            assert (n.short_name, n.description, n.parents, n.targets) == (w.short_name, w.description, w.parents, w.targets)
+    assert number == count
+    assert not [n for n in whole.values() if n.rule or n.playbook]
+
+
+def graphs_are_what_the_program_makes(folder, out):
+    spec = importlib.util.spec_from_file_location("make_graphs", ALL / folder / "make_graphs.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    m.graphs(out)
+    parts = lambda p: {n: zipfile.ZipFile(p).read(n) for n in zipfile.ZipFile(p).namelist()}
+    made = {p.name: parts(p) for p in out.glob("*.mtgx")}
+    assert made and made == {p.name: parts(p) for p in (ALL / folder / "graphs").iterdir()}
+
+
+def frames(path):
+    """The bytes of each packet of a classic pcap file."""
+    b, at = path.read_bytes(), 24
+    while at < len(b):
+        n = struct.unpack("<I", b[at + 8:at + 12])[0]
+        yield b[at + 16:at + 16 + n]
+        at += 16 + n
+
+
+def udp(path, port):
+    """The data of the UDP packets from or to a port."""
+    return [f[42:] for f in frames(path) if f[12:14] == b"\x08\x00" and f[23] == 17 and port in struct.unpack(">HH", f[34:38])]
+
+
+def clean(folder):
+    """Only addresses that are reserved for examples, and locally administered hardware addresses."""
+    captures = list((ALL / folder).rglob("*.pcap"))
+    assert captures
+    for p in captures:
+        found = {dot(x) for f in frames(p) if f[12:14] == b"\x08\x00" for x in (f[26:30], f[30:34])}
+        assert found and all(x.startswith(EXAMPLES) for x in found), (p.name, found)
+        assert all(f[6] & 2 and f[0] & 2 for f in frames(p)), p.name
