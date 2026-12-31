@@ -174,7 +174,7 @@ The folder `scenarios/kestrel-platform/` has the platform of the satellite opera
 practice network for Nmap that stays on your computer. Two more folders continue it:
 
 - `scenarios/kestrel-site/`: the traffic of the site on a normal day, and the address sheet of the company.
-- `scenarios/kestrel-incident/`: the full chain of the incident with a start graph, and the traffic of the attack path.
+- `scenarios/kestrel-incident/`: the full chain of the incident with a start graph, the traffic of the attack path, and practice files for Suricata and Elastic.
 
 The folder `scenarios/corvane-relay/` has another hypothetical company: a relay satellite with a stranger on its channel. It has two simulated
 reports, two graphs, two packet captures, and a recording of the channel for inspectrum.

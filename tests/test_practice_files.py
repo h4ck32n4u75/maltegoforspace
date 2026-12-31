@@ -1,4 +1,5 @@
 """The files of the exercises about the site and about the attack path: they have the numbers of the exercises, and they agree with each other."""
+import json
 import re
 import shutil
 import struct
@@ -56,6 +57,27 @@ def test_the_site_traffic_has_the_numbers_of_the_exercise():
     assert [bool(x[0] & 0x10) for x in space].count(True) == 2 and len(space) == 63
     for n, text in ((184, b"CAMERA HEATER ON"), (183, b"ACCEPTED: 0020"), (189, b"ACCEPTED: 0021"), (222, b"CAMERA ON"), (223, b"ACCEPTED: 0022")):
         assert text in p[n - 1][6]
+
+
+def test_the_practice_rules_fit_two_moments_of_the_attack():
+    """Suricata is not needed here: the same conditions, written in Python. The rules are practice, and no part of a chain."""
+    rules = (INCIDENT / "practice/kestrel practice.rules").read_text()
+    assert "PRACTICE" in rules and "not a part of the METEORSTORM chain" in rules
+    assert re.findall(r"sid:(\d+)", rules) == ["1000001", "1000002"] and "192.0.2.30 any -> 192.0.2.40 3389" in rules and "192.0.2.40 any -> 192.0.2.50 514" in rules
+    p = packets(PATH)
+    first = [n for n, x in enumerate(p, 1) if (x[1], x[2], x[5]) == ("192.0.2.30", "192.0.2.40", 3389)][0]
+    late = [n for n, x in enumerate(p, 1) if (x[1], x[2], x[5]) == ("192.0.2.40", "192.0.2.50", 514) and b"setting=transmitter_power" in x[6] and b"new=200;" not in x[6]]
+    assert (first, late) == (19, [34]) and b"account=maint-02" in p[33][6]
+
+
+def test_the_practice_records_can_be_sent():
+    for name in ("practice logs", "practice change now"):
+        lines = (INCIDENT / f"practice/kestrel orbital, {name}.txt").read_text().splitlines()
+        assert lines[0].startswith("# PRACTICE") and "not a part of the METEORSTORM chain" in lines[1]
+        for l in lines:
+            assert not l or l[0] == "#" or l.startswith(("PUT /", "POST /")) or isinstance(json.loads(l), dict)
+    logs = (INCIDENT / "practice/kestrel orbital, practice logs.txt").read_text()
+    assert logs.count('{"create":{}}') == 11 and len(re.findall("^PUT ", logs, re.M)) == 2
 
 
 @pytest.mark.skipif(not shutil.which("tshark"), reason="no tshark")

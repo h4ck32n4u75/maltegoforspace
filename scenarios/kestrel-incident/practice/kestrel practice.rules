@@ -1,0 +1,4 @@
+# PRACTICE. Kestrel Orbital is a hypothetical company, and nothing here is real.
+# These two Suricata rules are not a part of the METEORSTORM chain.
+alert tcp 192.0.2.30 any -> 192.0.2.40 3389 (msg:"KESTREL TRAINING remote desktop from gateway to station control server"; tcp.flags:S,CE; sid:1000001; rev:1;)
+alert udp 192.0.2.40 any -> 192.0.2.50 514 (msg:"KESTREL TRAINING transmitter power not approved"; content:"setting=transmitter_power"; content:!"new=200|3B|"; sid:1000002; rev:1;)

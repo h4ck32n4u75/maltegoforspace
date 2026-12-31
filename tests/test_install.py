@@ -35,11 +35,11 @@ exec {sys.executable} "$@"
     assert r.returncode == 0, r.stdout + r.stderr
     # each report has the name of its own company, and its text (error 172)
     reports = {f"{c}, report {n}.txt": (c, n) for c in ("corvane relay", "harrowmere shipping", "kestrel orbital", "tarnfell aerial") for n in ("1 platform", "2 incident")}
-    assert {p.name for p in (home / "graphs").glob("*.txt")} == set(reports) | {"noaa daily geomagnetic data, 2026-12-30.txt", "kestrel orbital platform, address sheet.txt"}
+    assert {p.name for p in (home / "graphs").glob("*.txt")} == set(reports) | {"noaa daily geomagnetic data, 2026-12-30.txt", "kestrel orbital platform, address sheet.txt", "kestrel orbital, practice logs.txt", "kestrel orbital, practice change now.txt"}
     for f, (c, n) in reports.items():
         assert (home / "graphs" / f).read_text() == (ROOT / "scenarios" / c.replace(" ", "-") / "sources" / f"{n.replace(' ', '-')}.md").read_text()
     assert {"corvane relay, 1 monitoring network.pcap", "corvane relay, 2 operations network.pcap", "harrowmere shipping, 1 navigation network.pcap", "harrowmere shipping, 2 satellite link.pcap", "kestrel orbital platform, practice scan.pcap", "kestrel orbital platform, site traffic.pcap", "kestrel orbital, attack path.pcap", "kestrel orbital, normal pass.pcap", "kestrel orbital, station telemetry 1.pcap", "kestrel orbital, station telemetry 2.pcap", "kestrel orbital, telecommands.pcap", "tarnfell aerial, 1 field network.pcap", "tarnfell aerial, 2 field wi-fi.pcap"} == {p.name for p in (home / "graphs").glob("*.pcap")}
-    assert (home / "graphs/mavlink_2_common.lua").is_file()
+    assert (home / "graphs/mavlink_2_common.lua").is_file() and (home / "graphs/kestrel practice.rules").is_file()
     assert os.access(home / "graphs/practice network/practice-network.sh", os.X_OK) and (home / "graphs/practice network/gateway.py").is_file()
     assert (home / "graphs/orbit data/kestrel-1.tle").read_bytes() == (ROOT / "scenarios/kestrel-passes/orbit data/kestrel-1.tle").read_bytes()
     assert (home / "graphs/kestrel orbital passes, start.mtgx").is_file() and (home / "graphs/kestrel orbital incident, start.mtgx").is_file()

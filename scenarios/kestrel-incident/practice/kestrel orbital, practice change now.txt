@@ -1,0 +1,8 @@
+# PRACTICE. Kestrel Orbital is a hypothetical company, and nothing here is real.
+# One simulated log record with the time of this moment, for a test server. It is not a part of the METEORSTORM chain.
+
+PUT /_ingest/pipeline/kestrel-practice-now
+{"description":"Kestrel Orbital practice: puts the time of this moment into the record","processors":[{"set":{"field":"@timestamp","value":"{{{_ingest.timestamp}}}"}}]}
+
+POST /kestrel-station-config-change/_doc?pipeline=kestrel-practice-now&refresh=true
+{"user.name":"maint-02","config.setting":"transmitter_power","config.old_value":200,"config.new_value":2}
