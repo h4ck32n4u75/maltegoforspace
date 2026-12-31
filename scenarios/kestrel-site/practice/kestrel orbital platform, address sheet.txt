@@ -1,0 +1,61 @@
+TLP:CLEAR
+Kestrel Orbital, address sheet of the Nevada site. SYNTHETIC: a hypothetical company for training. No fact here is real.
+
+ADDRESSES
+203.0.113.30   remote access gateway, outside
+192.0.2.30     remote access gateway, inside
+192.0.2.10     mission control
+192.0.2.11     operator's computer in mission control
+192.0.2.20     radio equipment of the ground station (Modbus gateway: unit 1 is the transmitter, unit 2 is the antenna)
+192.0.2.40     station control server
+192.0.2.50     log server of Security Operations
+203.0.113.60   image server, images.kestrel-orbital.example
+198.51.100.40  computer of the staff, on the internet
+198.51.100.80  computer of a customer, on the internet
+
+THE RECORDING
+It was made at the switch of the site. The switch sends a copy of the traffic from both sides of the remote access gateway to the computer that records.
+
+ACCOUNT
+satops-03      an account of Satellite Operations
+
+REGISTERS
+Unit 1, register 1    transmitter power, watts
+Unit 1, register 10   forward power, watts
+Unit 2, register 1    antenna direction, tenths of a degree from north
+Unit 2, register 2    antenna height above the horizon, tenths of a degree
+
+FULL NAMES
+Nevada site                 PCE:TE:Terrestrial:00
+Ground segment              SEG:GR:Ground:00
+Remote access service       SVC:CP:Control Plane:00
+Station control service     SVC:CP:Control Plane:01
+Remote access gateway       AST:HW:Hardware:00
+Station control server      AST:HW:Hardware:01
+Active pass configuration   AST:DA:Data:00
+For the test in Part 4: Station antenna   AST:FW:Firmware:00 (wrong on purpose)
+For the exercise at the end:
+Low Earth orbit             PCE:OR:Orbital:00
+Link segment                SEG:LI:Link:00
+Space segment               SEG:SP:Space:00
+Command service             SVC:CP:Control Plane:02
+Telemetry service           SVC:CP:Control Plane:03
+
+DESCRIPTIONS OF THE SEVEN ELEMENTS
+Nevada site: The terrestrial zone in Nevada, United States, at latitude 40.0 and longitude -118.0, where the operator controls the site of the operations center and the ground station, under the jurisdiction of the United States.
+Ground segment: The enclave of services and assets at the Nevada site that gives remote access, controls the station, prepares commands and receives telemetry.
+Remote access service: The service that gives staff and the maintenance supplier access to the station control network.
+Station control service: The service that configures and operates the antenna and the transmitter for each pass.
+Remote access gateway: The physical OpenVPN device, vpn.kestrel-orbital.example at 203.0.113.30, that staff and the supplier use to reach the station control network.
+Station control server: The physical server that stores the pass configuration and runs the station control software; the sources do not state its make or model.
+Active pass configuration: The stored settings on the station control server for the antenna schedule, the uplink frequency and the transmitter power.
+
+FOR THE TEST IN PART 4 OF THE VIDEO
+Station antenna: The physical antenna of the ground station that tracks the satellite, sends commands and receives telemetry.
+
+FOR THE EXERCISE AT THE END OF THE VIDEO
+Low Earth orbit: The orbital zone in low Earth orbit, with an inclination of 97.5 degrees, where KESTREL-1 operates; the sources do not state the jurisdiction.
+Link segment: The enclave of services and assets that carries commands and telemetry between the ground station and the satellite.
+Space segment: The enclave of services and assets on KESTREL-1 in orbit that receives and checks commands and reports the state of the satellite.
+Command service: The service that sends commands from the ground through the uplink to the satellite, where they are received and checked.
+Telemetry service: The service that receives the state of the satellite on the ground through the telemetry downlink.

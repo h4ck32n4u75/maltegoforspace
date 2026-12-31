@@ -80,6 +80,10 @@ done
 for c in "$NEW"/scenarios/*/captures/*.pcap; do
   if [ -e "$c" ] && [ ! -e "$DOCS/$(basename "$c")" ]; then cp "$c" "$DOCS/"; fi
 done
+# The address sheet of the exercise about the site.
+for t in "$NEW"/scenarios/*/practice/*; do
+  if [ -e "$t" ] && [ ! -e "$DOCS/$(basename "$t")" ]; then cp "$t" "$DOCS/"; fi
+done
 # The plugin that lets Wireshark read the drone messages of the third exercise.
 for l in "$NEW"/scenarios/*/wireshark/*.lua; do
   if [ -e "$l" ] && [ ! -e "$DOCS/$(basename "$l")" ]; then cp "$l" "$DOCS/"; fi

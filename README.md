@@ -171,7 +171,10 @@ Three more folders hold a hypothetical company with two simulated reports, a gra
 - `scenarios/tarnfell-aerial/`: a drone, its field station and its radio link.
 
 The folder `scenarios/kestrel-platform/` has the platform of the satellite operator before the incident: two graphs, a packet capture, and a
-practice network for Nmap that stays on your computer.
+practice network for Nmap that stays on your computer. Two more folders continue it:
+
+- `scenarios/kestrel-site/`: the traffic of the site on a normal day, and the address sheet of the company.
+- `scenarios/kestrel-incident/`: the full chain of the incident with a start graph, and the traffic of the attack path.
 
 To make a chain of your own, copy the folder `aa22-076-satcom`, edit `scenarios.yaml`, and run:
 

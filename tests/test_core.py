@@ -1,4 +1,5 @@
 import logging
+import os
 import random
 import sys
 import zipfile
@@ -125,7 +126,11 @@ def test_a_read_makes_no_new_key_store(monkeypatch):
     assert keystore.get("n2yo") is None and keystore.get("model-anthropic") is None and not calls
 
 
+@pytest.mark.skipif(not os.environ.get("MFS_TEST_KEYSTORE"), reason="it uses the password store of the user: only with MFS_TEST_KEYSTORE=1")
 def test_real_key_store(monkeypatch):
+    monkeypatch.delenv("PYTHON_KEYRING_BACKEND", raising=False)
+    import keyring
+    keyring.core.init_backend()
     monkeypatch.setattr(keystore, "APP", "maltego-for-space-test")
     try:
         keystore.put("n2yo", "dummy-value-for-test")

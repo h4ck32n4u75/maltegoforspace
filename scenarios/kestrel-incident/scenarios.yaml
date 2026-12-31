@@ -1,0 +1,825 @@
+# The incident of Kestrel Orbital, a hypothetical company for training. SYNTHETIC: nothing here is real.
+# An example for training.
+
+scenarios:
+- name: Kestrel Orbital incident (training)
+  pces:
+  - eten: PCE:TE:Terrestrial:00
+    short_name: Nevada site
+    description: The terrestrial zone in Nevada, United States, at latitude 40.0 and longitude -118.0, where the operator controls the site of the operations center and the ground station, under the jurisdiction of the United States.
+    sources:
+    - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The operations center and the ground station are at one site in Nevada, United States, at latitude 40.0, longitude -118.0.
+      standing: Confirmed
+    - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The operator controls this site.
+      standing: Confirmed
+    segments:
+    - eten: SEG:GR:Ground:00
+      short_name: Ground segment
+      description: The enclave of services and assets at the Nevada site that gives remote access, controls the station, prepares commands and receives telemetry.
+      sources:
+      - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        url: ''
+        source: S1
+        passage: Staff and one maintenance supplier use it to reach the station control network.
+        standing: Confirmed
+      - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        url: ''
+        source: S1
+        passage: The antenna and the transmitter send commands to the satellite and receive its telemetry.
+        standing: Confirmed
+      services:
+      - eten: SVC:CP:Control Plane:00
+        short_name: Remote access service
+        description: The service that gives staff and the maintenance supplier access to the station control network.
+        sources:
+        - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The remote access service gives staff and the supplier access to the station control network.
+          standing: Confirmed
+        assets:
+        - eten: AST:HW:Hardware:00
+          short_name: Remote access gateway
+          description: The physical OpenVPN device, vpn.kestrel-orbital.example at 203.0.113.30, that staff and the supplier use to reach the station control network.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The remote access gateway is an OpenVPN device with the name vpn.kestrel-orbital.example and the address 203.0.113.30.
+            standing: Confirmed
+        - eten: AST:DA:Data:02
+          short_name: Authentication log
+          description: The stored log of the gateway that records logins and each connection from the gateway to a server of the station control network, and that Security Operations can search in Elastic.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The remote access gateway writes an authentication log.
+            standing: Confirmed
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The same log records each connection from the gateway to a server of the station control network.
+            standing: Confirmed
+        - eten: AST:DA:Data:09
+          short_name: Supplier account maint-02
+          description: The stored account of the maintenance supplier for the remote access gateway, which had a password only and no second factor at the time of the incident.
+          sources:
+          - title: 'S2: Kestrel Orbital, incident report of 2026-12-20. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S2
+            passage: The gateway accepted a login of the supplier account maint-02 from the address 198.51.100.77.
+            standing: Confirmed
+          - title: 'S2: Kestrel Orbital, incident report of 2026-12-20. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S2
+            passage: The account had a password only and no second factor.
+            standing: Confirmed
+      - eten: SVC:CP:Control Plane:01
+        short_name: Station control service
+        description: The service that configures and operates the antenna and the transmitter for each pass.
+        sources:
+        - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The station control service configures and operates the antenna and the transmitter for each pass.
+          standing: Confirmed
+        assets:
+        - eten: AST:HW:Hardware:01
+          short_name: Station control server
+          description: The physical server that stores the pass configuration and runs the station control software; the sources do not state its make or model.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: 'The station control server stores the pass configuration: antenna schedule, uplink frequency and transmitter power.'
+            standing: Confirmed
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The station control software on this server sets the transmitter before each pass.
+            standing: Confirmed
+        - eten: AST:HW:Hardware:02
+          short_name: Station antenna
+          description: The physical antenna of the ground station that tracks the satellite, sends commands and receives telemetry.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The antenna and the transmitter send commands to the satellite and receive its telemetry.
+            standing: Confirmed
+          - title: 'S2: Kestrel Orbital, incident report of 2026-12-20. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S2
+            passage: The antenna tracked the satellite and the telemetry lock was held.
+            standing: Confirmed
+          additional_parents:
+          - SVC:CP:Control Plane:02
+          - SVC:CP:Control Plane:03
+        - eten: AST:HW:Hardware:03
+          short_name: Station transmitter
+          description: The physical transmitter of the ground station that sends commands to the satellite with an approved power of 200 watts.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The antenna and the transmitter send commands to the satellite and receive its telemetry.
+            standing: Confirmed
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The approved transmitter power is 200 watts.
+            standing: Confirmed
+          additional_parents:
+          - SVC:CP:Control Plane:02
+        - eten: AST:SW:Software:00
+          short_name: Station control software
+          description: The ground software on the station control server that reads the pass configuration 5 minutes before each pass and sets the transmitter; the sources do not state its version.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The station control software on this server sets the transmitter before each pass.
+            standing: Confirmed
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The station control software reads the pass configuration one time, 5 minutes before each pass.
+            standing: Confirmed
+        - eten: AST:DA:Data:00
+          short_name: Active pass configuration
+          description: The stored settings on the station control server for the antenna schedule, the uplink frequency and the transmitter power.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: 'The station control server stores the pass configuration: antenna schedule, uplink frequency and transmitter power.'
+            standing: Confirmed
+          - title: 'S2: Kestrel Orbital, incident report of 2026-12-20. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S2
+            passage: The account maint-02 changed the transmitter power in the pass configuration from 200 watts to 2 watts.
+            standing: Confirmed
+        - eten: AST:DA:Data:01
+          short_name: Protected configuration copy
+          description: The stored copy of the approved pass configuration that Satellite Operations keeps away from the station control server.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: Satellite Operations keeps a protected copy of the approved pass configuration that is not on the station control server.
+            standing: Confirmed
+        - eten: AST:DA:Data:03
+          short_name: Configuration change log
+          description: The stored log of the station control server that records the time, the account, the setting, the old value and the new value of each change, and is in Elastic within one minute.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The station control server writes a configuration change log.
+            standing: Confirmed
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: Each record of the configuration change log has the time, the account, the name of the setting, the old value and the new value, and it is in Elastic within one minute.
+            standing: Confirmed
+        - eten: AST:DA:Data:04
+          short_name: Forward power record
+          description: The stored record of the forward power of the transmitter, kept at the station and not in Elastic.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The station records the forward power of the transmitter.
+            standing: Confirmed
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The forward power record and the radio monitor record are kept at the station and are not in Elastic.
+            standing: Confirmed
+      - eten: SVC:CP:Control Plane:02
+        short_name: Command service
+        description: The service that sends commands from the ground through the uplink to the satellite, where they are received and checked.
+        sources:
+        - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The command service sends commands to the satellite.
+          standing: Confirmed
+        - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The uplink carries commands from the ground station to the satellite in S-band.
+          standing: Confirmed
+        - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The on-board computer checks each command, counts the accepted commands and keeps a log of rejected commands.
+          standing: Confirmed
+        additional_parents:
+        - SEG:LI:Link:00
+        - SEG:SP:Space:00
+        assets:
+        - eten: AST:HW:Hardware:04
+          short_name: Radio monitor
+          description: The physical receiver at the station that monitors the uplink band and writes the radio monitor record.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The station has a radio monitor for the uplink band.
+            standing: Confirmed
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The radio monitor is a receiver at the station and writes the radio monitor record.
+            standing: Confirmed
+        - eten: AST:HW:Hardware:05
+          short_name: Command receiver
+          description: The physical receiver on the satellite that receives the uplink and reports carrier lock and signal level in telemetry.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The command receiver of the satellite receives the uplink and reports carrier lock and signal level in telemetry.
+            standing: Confirmed
+          additional_parents:
+          - SVC:CP:Control Plane:03
+        - eten: AST:HW:Hardware:06
+          short_name: On-board computer
+          description: The physical computer on the satellite that checks each command, counts accepted commands and keeps a log of rejected commands.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The on-board computer checks each command, counts the accepted commands and keeps a log of rejected commands.
+            standing: Confirmed
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: It sends the command counter and this log to the ground in telemetry.
+            standing: Confirmed
+          additional_parents:
+          - SVC:CP:Control Plane:03
+        - eten: AST:SW:Software:01
+          short_name: Mission control software
+          description: The ground software that prepares the commands and shows the command verification; the sources do not state its version.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The mission control software prepares the commands and shows the command verification.
+            standing: Confirmed
+          additional_parents:
+          - SVC:CP:Control Plane:03
+        - eten: AST:DA:Data:05
+          short_name: Radio monitor record
+          description: The stored record that the radio monitor writes about the uplink band, kept at the station and not in Elastic.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The radio monitor is a receiver at the station and writes the radio monitor record.
+            standing: Confirmed
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The forward power record and the radio monitor record are kept at the station and are not in Elastic.
+            standing: Confirmed
+        - eten: AST:DA:Data:06
+          short_name: Command counter
+          description: The stored count of accepted commands that the on-board computer keeps and sends to the ground in telemetry.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: It sends the command counter and this log to the ground in telemetry.
+            standing: Confirmed
+          - title: 'S2: Kestrel Orbital, incident report of 2026-12-20. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S2
+            passage: The command counter had not advanced and the log of rejected commands was empty.
+            standing: Confirmed
+          additional_parents:
+          - SVC:CP:Control Plane:03
+        - eten: AST:DA:Data:07
+          short_name: Log of rejected commands
+          description: The stored log of rejected commands that the on-board computer keeps and sends to the ground in telemetry.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The on-board computer checks each command, counts the accepted commands and keeps a log of rejected commands.
+            standing: Confirmed
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: It sends the command counter and this log to the ground in telemetry.
+            standing: Confirmed
+          additional_parents:
+          - SVC:CP:Control Plane:03
+        - eten: AST:DA:Data:08
+          short_name: Carrier lock and signal level
+          description: The stored telemetry values of carrier lock and signal level that the command receiver reports about the uplink.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The command receiver of the satellite receives the uplink and reports carrier lock and signal level in telemetry.
+            standing: Confirmed
+          - title: 'S2: Kestrel Orbital, incident report of 2026-12-20. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S2
+            passage: The command receiver had no carrier lock, and its signal level stayed at the noise floor for the full pass.
+            standing: Confirmed
+          additional_parents:
+          - SVC:CP:Control Plane:03
+        - eten: AST:SI:Signal:00
+          short_name: S-band command uplink
+          description: The transmitted S-band signal that carries commands from the ground station to the satellite.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The uplink carries commands from the ground station to the satellite in S-band.
+            standing: Confirmed
+      - eten: SVC:CP:Control Plane:03
+        short_name: Telemetry service
+        description: The service that receives the state of the satellite on the ground through the telemetry downlink.
+        sources:
+        - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The telemetry service receives the state of the satellite.
+          standing: Confirmed
+        - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The downlink carries telemetry in S-band and image data in X-band.
+          standing: Confirmed
+        - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: It sends the command counter and this log to the ground in telemetry.
+          standing: Confirmed
+        additional_parents:
+        - SEG:LI:Link:00
+        - SEG:SP:Space:00
+        assets:
+        - eten: AST:SI:Signal:01
+          short_name: S-band telemetry downlink
+          description: The transmitted S-band signal that carries telemetry from the satellite to the ground station.
+          sources:
+          - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The downlink carries telemetry in S-band and image data in X-band.
+            standing: Confirmed
+    - eten: SEG:LI:Link:00
+      short_name: Link segment
+      description: The enclave of services and assets that carries commands and telemetry between the ground station and the satellite.
+      sources:
+      - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        url: ''
+        source: S1
+        passage: The uplink carries commands from the ground station to the satellite in S-band.
+        standing: Confirmed
+      - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        url: ''
+        source: S1
+        passage: The downlink carries telemetry in S-band and image data in X-band.
+        standing: Confirmed
+      additional_parents:
+      - PCE:OR:Orbital:00
+  - eten: PCE:OR:Orbital:00
+    short_name: Low Earth orbit
+    description: The orbital zone in low Earth orbit, with an inclination of 97.5 degrees, where KESTREL-1 operates; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: Kestrel Orbital operates one Earth observation satellite, KESTREL-1 (training number 90001), in a low Earth orbit with an inclination of 97.5 degrees and about 15.1 orbits in a day.
+      standing: Confirmed
+    - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The satellite operates in low Earth orbit.
+      standing: Confirmed
+    segments:
+    - eten: SEG:SP:Space:00
+      short_name: Space segment
+      description: The enclave of services and assets on KESTREL-1 in orbit that receives and checks commands and reports the state of the satellite.
+      sources:
+      - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        url: ''
+        source: S1
+        passage: Kestrel Orbital operates one Earth observation satellite, KESTREL-1 (training number 90001), in a low Earth orbit with an inclination of 97.5 degrees and about 15.1 orbits in a day.
+        standing: Confirmed
+  analytics:
+  - eten: AN:THR:Threat:00
+    short_name: Pass configuration tampering
+    description: 'An unknown adversary with a valid password of the supplier account maint-02 logs in to the remote access gateway, opens a remote desktop connection to the station control server, and lowers the transmitter power in the active pass configuration from 200 watts to 2 watts. During the next pass the satellite does not receive commands. Confidence: High for the change and its path, because the company found them in its own logs and station record; the identity and purpose of the adversary are not known. Source: S2, Kestrel Orbital incident report of 2026-12-20 (synthetic, for training).
+
+
+      Actor: Unknown adversary. The identity and the purpose are not known. The class is not known. S2 gives two facts: the login came from the internet, from an address that had not been used before, and the supplier states that nobody of its staff logged in. Neither fact proves that the person is external.
+
+
+      Capability: The adversary had a valid password of the supplier account maint-02, which had no second factor. The means were a login to the gateway from the internet (address 198.51.100.77), a remote desktop connection to the station control server, and a change of the transmitter power. The adversary knew where the station software stores the transmitter power. No malicious software was found on the gateway or on the station control server. It is not known how the adversary got the password.
+
+
+      Lowest layer that the source resolves: The source names the thing that was changed: the transmitter power in the pass configuration. This is a data asset, in the layer AST, below the station control service. The server and the software are the means to reach and use it. No source states that they were altered. The setting is part of the asset, not a separate element.
+
+
+      Confidence: High for the change and its path: the authentication log, the configuration change log and the forward power record agree. The identity, the purpose and the origin of the password are not known, so no confidence is given for them.
+
+
+      Excluded: Hostile proximity operation by the object 90002. Gate: No enumerable target. The source states that nothing shows a hostile act of the object, and it names no element of the platform as a target. The object is out of the confirmed scope.
+
+
+      Excluded: Space weather as a cause of the loss of commands. Gate: No enumerable target and no adversary. The source states that no geomagnetic storm occurred in the 24 hours before the pass.
+
+
+      Other threat, not in this chain: Use of the supplier account maint-02 by an unknown adversary to log in to the remote access gateway. Confirmed in S2. In this chain it is a means of the threat; as a separate threat it needs its own ordinal and chain, on AST:DA:Data:09. It needs its own ordinal.
+
+
+      Other threat, not in this chain: Possible jamming of the uplink from the parked van. Not confirmed: the report does not show that the van transmitted, the signal level stayed at the noise floor, and the company cannot confirm jamming, on AST:SI:Signal:00. It needs its own ordinal.
+
+
+      Coverage: SEG:GR:Ground:00: covered; SEG:LI:Link:00: thin, The effect was seen on the uplink, but the threat is directed against the configuration on the ground. The possible jamming of the uplink is not confirmed and is an open point; SEG:SP:Space:00: thin, The satellite did not receive commands, but no source states a threat directed against an element on the satellite. Object 90002 is excluded, because nothing shows a hostile act
+
+
+      Standing in the sources: Confirmed
+
+
+      Source: S2: Kestrel Orbital, incident report of 2026-12-20. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.; S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+    sources:
+    - title: 'S2: Kestrel Orbital, incident report of 2026-12-20. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The adversary reached the station control server and lowered the transmitter power in the pass configuration.
+      standing: Confirmed
+    - title: 'S2: Kestrel Orbital, incident report of 2026-12-20. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The account maint-02 changed the transmitter power in the pass configuration from 200 watts to 2 watts.
+      standing: Confirmed
+    - title: 'S2: Kestrel Orbital, incident report of 2026-12-20. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: During the next pass the satellite did not receive commands.
+      standing: Confirmed
+    - title: 'S2: Kestrel Orbital, incident report of 2026-12-20. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: Security Operations found the change, the remote desktop connection and the login of maint-02 in Elastic.
+      standing: Confirmed
+    - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: 'The station control server stores the pass configuration: antenna schedule, uplink frequency and transmitter power.'
+      standing: Confirmed
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:ATT:Attack Path:00
+    short_name: Supplier login to power change
+    description: 'Entry: the adversary logs in to the remote access gateway (AST:HW:Hardware:00) from the internet with the supplier account maint-02. Pivot: the same session opens a remote desktop connection to the station control server (AST:HW:Hardware:01). Objective: the account changes the transmitter power in the active pass configuration (AST:DA:Data:00) from 200 watts to 2 watts. The station control software reads the configuration 5 minutes before the pass, and during the pass the satellite does not receive commands. Source: S2, Kestrel Orbital incident report of 2026-12-20, and S1, Kestrel Orbital platform description (both synthetic, for training).
+
+
+      Confidence: High: the incident report states each step of the path directly. The identity and purpose of the adversary, and how the password was obtained, are not known, so no confidence is given for them.
+
+
+      Waypoints: AST:HW:Hardware:00, then AST:HW:Hardware:01, then AST:DA:Data:00
+
+
+      Observable:
+
+      AST:HW:Hardware:00: The adversary must log in to the gateway. The login of maint-02 comes from an address that was not used before, and no maintenance is planned.
+
+      AST:HW:Hardware:01: The adversary must open a connection from the gateway to the station control server. Here it is a remote desktop connection in the session of maint-02.
+
+      AST:DA:Data:00: The adversary must write a new value of the transmitter power. The change goes from the approved 200 watts to 2 watts, with no planned maintenance.
+
+
+      Records and signals:
+
+      RDS:00 | Gateway login record with account and source address | element: AST:HW:Hardware:00 | Available | Authentication log of the gateway vpn.kestrel-orbital.example, in Elastic. The sources do not state the index name.
+
+      RDS:01 | Gateway-to-server connection record | element: AST:HW:Hardware:00 | Available | Authentication log of the gateway vpn.kestrel-orbital.example, in Elastic: the records of connections to the station control network. The sources do not state the index name.
+
+      RDS:02 | Pass configuration change record with account, setting, old value and new value | element: AST:HW:Hardware:01 | Available | Configuration change log of the station control server, in Elastic within one minute. The sources do not state the index name.
+
+      RSS:00 | Forward power of the station transmitter during the pass | element: AST:HW:Hardware:03 | Partial | The station measures and records the forward power, but the record is kept at the station and is not in Elastic. Security Operations cannot search it there or correlate it with the change log.
+
+
+      Standing in the sources: Confirmed
+
+
+      Source: S2: Kestrel Orbital, incident report of 2026-12-20. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.; S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+    sources:
+    - title: 'S2: Kestrel Orbital, incident report of 2026-12-20. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The adversary reached the station control server and lowered the transmitter power in the pass configuration.
+      standing: Confirmed
+    - title: 'S2: Kestrel Orbital, incident report of 2026-12-20. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: During the next pass the satellite did not receive commands.
+      standing: Confirmed
+    - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The station control software reads the pass configuration one time, 5 minutes before each pass.
+      standing: Confirmed
+    - title: 'S2: Kestrel Orbital, incident report of 2026-12-20. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The gateway accepted a login of the supplier account maint-02 from the address 198.51.100.77.
+      standing: Confirmed
+      about: AST:HW:Hardware:00
+    - title: 'S2: Kestrel Orbital, incident report of 2026-12-20. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: This address had not been used before.
+      standing: Confirmed
+      about: AST:HW:Hardware:00
+    - title: 'S2: Kestrel Orbital, incident report of 2026-12-20. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The same session opened a remote desktop connection from the gateway to the station control server.
+      standing: Confirmed
+      about: AST:HW:Hardware:01
+    - title: 'S2: Kestrel Orbital, incident report of 2026-12-20. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The account maint-02 changed the transmitter power in the pass configuration from 200 watts to 2 watts.
+      standing: Confirmed
+      about: AST:DA:Data:00
+    - title: 'S2: Kestrel Orbital, incident report of 2026-12-20. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: No maintenance was planned.
+      standing: Confirmed
+      about: AST:DA:Data:00
+    - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The remote access gateway writes an authentication log.
+      standing: Confirmed
+      about: AST:HW:Hardware:00
+    - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The Security Operations Center receives the authentication log and the configuration change log in Elastic and can search both.
+      standing: Confirmed
+      about: AST:HW:Hardware:00
+    - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The same log records each connection from the gateway to a server of the station control network.
+      standing: Confirmed
+      about: AST:HW:Hardware:00
+    - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: Each record of the configuration change log has the time, the account, the name of the setting, the old value and the new value, and it is in Elastic within one minute.
+      standing: Confirmed
+      about: AST:HW:Hardware:01
+    - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The Security Operations Center receives the authentication log and the configuration change log in Elastic and can search both.
+      standing: Confirmed
+      about: AST:HW:Hardware:01
+    - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The station records the forward power of the transmitter.
+      standing: Confirmed
+      about: AST:HW:Hardware:03
+    - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The forward power record and the radio monitor record are kept at the station and are not in Elastic.
+      standing: Confirmed
+      about: AST:HW:Hardware:03
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:DET:Detection Signature:00
+    short_name: Transmitter power not approved
+    description: 'Finds each record of the configuration change log in which the new transmitter power in the active pass configuration is not the approved 200 watts, or is empty. In the incident, the account maint-02 changed the power from 200 watts to 2 watts, 14 minutes before the pass, and the satellite did not receive commands. The rule covers AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S2, Kestrel Orbital incident report of 2026-12-20, and S1, Kestrel Orbital platform description (both synthetic, for training).
+
+
+      Details: Known benign causes: a planned change of the transmitter power that the Mission Lead approved, or a typing error of an operator that is corrected later. A load of the approved 200 watts gives no alert. Assumptions: the sources do not state the index name, the field names, the name of the setting in the log or the data types. The names in the query are proposals. config.new_value must be numeric and in watts. Check the mapping on the real log before use. If the field holds text, for example a value with a unit, the query can fail: convert the value in the query, and make sure that a failed conversion gives an empty value, which still gives an alert. If the approved power changes, change the number 200 in the rule. The rule is a proposal. It is tested only on synthetic logs and is not operational. Known limits: The rule does not see if the Mission Lead approved the change, who used the account, or how the person logged in. It does not see a change of the antenna schedule or
+      the uplink frequency. It does not see a change that the log does not record, or a record in which the name of the setting is empty or different from the proposed name. An empty new value gives an alert, because the query uses IS NULL. The rule does not see the real forward power, because that record is kept at the station and is not in Elastic. The record can arrive up to one minute after the change, and the interval of the search adds more delay. A change shortly before the station control software reads the configuration can be found too late for that pass. State of the source ''Pass configuration change record with account, setting, old value and new value'' in Function 03: Available. Configuration change log of the station control server, in Elastic within one minute. The sources do not state the index name. Tested on synthetic logs in Elasticsearch 9.5.9: 2 result(s) on 2 log rows that must give an alert, none on 5 normal log rows. No real log was used.
+
+
+      Standing in the sources: Confirmed
+
+
+      Source: S2: Kestrel Orbital, incident report of 2026-12-20. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.; S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+    sources:
+    - title: 'S2: Kestrel Orbital, incident report of 2026-12-20. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The account maint-02 changed the transmitter power in the pass configuration from 200 watts to 2 watts. No maintenance was planned.
+      standing: Confirmed
+    - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: Each record of the configuration change log has the time, the account, the name of the setting, the old value and the new value, and it is in Elastic within one minute.
+      standing: Confirmed
+    - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The approved transmitter power is 200 watts.
+      standing: Confirmed
+    - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The station control software reads the pass configuration one time, 5 minutes before each pass.
+      standing: Confirmed
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TDM
+    source: synthetic
+    rule:
+      name: Transmitter power not approved
+      format: RootA with Elastic ES|QL
+      severity: high
+      text: "name: Transmitter power not approved\ndetails: 'Known benign causes: a planned change of the transmitter power that the Mission Lead approved, or a typing error of an operator that is corrected later. A load of the approved 200 watts gives no alert. Assumptions: the sources do not state the index name, the field names, the name of the setting in the log or the data types. The names in the query are proposals. config.new_value must be numeric and in watts. Check the mapping on the real log before use. If the field holds text, for example a value with a unit, the query can fail: convert the value in the query, and make sure that a failed conversion gives an empty value, which still gives an alert. If the approved power changes, change the number 200 in the rule. The rule is a proposal. It is tested only on synthetic logs and is not operational. Known limits: The rule does not see if the Mission Lead approved the change, who used the account, or how the person logged in. It does\
+        \ not see a change of the antenna schedule or the uplink frequency. It does not see a change that the log does not record, or a record in which the name of the setting is empty or different from the proposed name. An empty new value gives an alert, because the query uses IS NULL. The rule does not see the real forward power, because that record is kept at the station and is not in Elastic. The record can arrive up to one minute after the change, and the interval of the search adds more delay. A change shortly before the station control software reads the configuration can be found too late for that pass. State of the source ''Pass configuration change record with account, setting, old value and new value'' in Function 03: Available. Configuration change log of the station control server, in Elastic within one minute. The sources do not state the index name. Tested on synthetic logs in Elasticsearch 9.5.9: 2 result(s) on 2 log rows that must give an alert, none on 5 normal log rows.\
+        \ No real log was used.'\nauthor: Proposed, not reviewed\nseverity: high\ntype: alert\nclass: behavioral\ndate: '2026-12-28'\ndetection:\n  language: elastic-esql-query\n  body: FROM kestrel-station-config-change | WHERE config.setting == \"transmitter_power\" AND (config.new_value != 200 OR config.new_value IS NULL) | KEEP @timestamp, user.name, config.setting, config.old_value, config.new_value\nlogsource:\n  product: Station control server\n  service: Configuration change log\n  audit:\n    source: Pass configuration change record with account, setting, old value and new value\n    identifier: Configuration change log of the station control server, in Elastic within one minute. The sources do not state the index name.\nreferences:\n- AN:THR:Threat:00\n- AN:ATT:Attack Path:00\n- 'S2: Kestrel Orbital, incident report of 2026-12-20. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'\n- 'S1: Kestrel Orbital, platform description. SYNTHETIC:\
+        \ a hypothetical company for training. No fact here is real.'\ntags: meteorstorm\nversion: '1.0'\nmeteorstorm:\n  pce: PCE:TE:Terrestrial:00\n  seg: SEG:GR:Ground:00\n  svc: SVC:CP:Control Plane:01\n  ast: AST:DA:Data:00\n  playbook: PB-00\n  an:\n    eten: AN:DET:Detection Signature:00\n    tdm: AST:DA:Data:00\n"
+      test:
+        good: true
+        text: 'Tested on synthetic logs in Elasticsearch 9.5.9: 2 result(s) on 2 log rows that must give an alert, none on 5 normal log rows. No real log was used.'
+        synthetic: true
+        fields:
+        - name: '@timestamp'
+          type: date
+        - name: user.name
+          type: keyword
+        - name: config.setting
+          type: keyword
+        - name: config.old_value
+          type: double
+        - name: config.new_value
+          type: double
+        alert:
+        - row: '{"@timestamp":"2026-12-20T13:52:00Z","user.name":"maint-02","config.setting":"transmitter_power","config.old_value":200,"config.new_value":2}'
+          count: 1
+          step_seconds: 0
+        - row: '{"@timestamp":"2026-12-20T13:53:00Z","user.name":"maint-02","config.setting":"transmitter_power","config.old_value":200,"config.new_value":null}'
+          count: 1
+          step_seconds: 0
+        normal:
+        - row: '{"@timestamp":"2026-12-20T15:41:00Z","user.name":"satops-01","config.setting":"transmitter_power","config.old_value":2,"config.new_value":200}'
+          count: 1
+          step_seconds: 0
+        - row: '{"@timestamp":"2026-12-18T09:00:00Z","user.name":"satops-01","config.setting":"antenna_schedule","config.old_value":14,"config.new_value":15}'
+          count: 3
+          step_seconds: 3600
+        - row: '{"@timestamp":"2026-12-18T10:00:00Z","user.name":"satops-02","config.setting":"uplink_frequency","config.old_value":2050,"config.new_value":2051}'
+          count: 1
+          step_seconds: 0
+    playbook:
+      name: Transmitter power not approved
+      steps: '1. assess, Security Operations: Read the change record in Elastic and write down the time, the account, the old value and the new value. Call the Mission Lead and ask if the change was approved. If the Mission Lead confirms the approval, write it down, tell Satellite Operations, and close the alert without the contain and recover actions. If the Mission Lead does not confirm it or does not answer, continue. The record is in Elastic, so this works also when the station control server is offline.
+
+        2. assess, Security Operations: Search the authentication log in Elastic for the account of the change record. Write down each login, its source address, and each connection from the gateway to the station control server. Look for other accounts that used the same address.
+
+        3. assess, Satellite Operations: Compare the active pass configuration with the protected copy. Write down each different value and the start time of the next pass, and tell Security Operations. If the station control server is offline, the active configuration cannot be read: tell Security Operations that the server is offline, and use the new value from the change record that Security Operations has.
+
+        4. assess, Satellite Operations: If a pass has begun since the change, read the carrier lock and the signal level in telemetry and the forward power in the station record. Low forward power with a signal level at the noise floor agrees with a changed power setting. A raised signal level can point to jamming: tell the Mission Lead. If there is no telemetry, write that this check is open.
+
+        5. contain, Security Operations: Disable the account of the change record on the gateway and end its session. Keep it disabled until the Mission Lead agrees to enable it. Enable the supplier account only for a planned maintenance window and with a second factor.
+
+        6. contain, Security Operations: If another unknown session or account is found, or if the account cannot be disabled, get the agreement of Satellite Operations and disconnect the gateway from the station control network. Nobody then has remote access, but the operations center can still command the satellite.
+
+        7. contain, Security Operations: Save the evidence of the station control server before any restart or restore: first the memory, then a copy of the disk and the local logs. Only a restart or a restore of the server waits for this evidence. If the server operates and Satellite Operations can load the approved configuration on it, ACT:09 does not wait for these copies: the active values are written down first, and the change record is already in Elastic. Keep the copies away from the server and write down what was saved and when. Do not stop the station control software during a pass. If the server is off, do not start it: copy the disk and write that the memory is lost. If the server cannot be read, write that and tell the Mission Lead. No source states the tool or the place for the copies: this is an open point.
+
+        8. recover, Security Operations: If the server is offline or cannot be trusted, and its evidence is saved, get the agreement of Satellite Operations and restore the server and its software from the protected backup. Do not start before the record shows that the disk and the local logs are saved, and that the memory is saved or was already lost because the server was off. Tell Satellite Operations when the server operates again.
+
+        9. recover, Security Operations: If the server is offline or cannot be trusted, and its evidence cannot be saved, do not start the restore before the Mission Lead approves it in writing. The Mission Lead gets the agreement of Satellite Operations with the time of the restore as a part of the written approval. The approval names the evidence that will be lost and records this agreement. Security Operations waits for that approval. Then restore the server and its software from the protected backup. After the restore, tell Satellite Operations that the server operates again.
+
+        10. recover, Satellite Operations: Do this only if the Mission Lead did not confirm the change as approved. Write down the active value, get the agreement of Security Operations by telephone, and load the approved pass configuration with 200 watts from the protected copy. If the server operates and you can load the configuration on it, do not wait for the copy of the memory, the disk and the logs in ACT:06. Finish more than 5 minutes before the pass. A later load has an effect only at the next pass. If the server is offline or the configuration cannot be loaded on it, wait until Security Operations has restored it: there is no manual control of the transmitter power. If the server is restored after the load, load the approved configuration again.
+
+        11. recover, Satellite Operations: If a pass is lost, or begins before the approved configuration is loaded, move its commands to the next pass and tell the Mission Lead.
+
+        12. recover, Satellite Operations: During the next pass, make sure that the forward power is 200 watts, the command receiver has carrier lock, and the command counter advances after a command. Write down the result and tell Security Operations. If one check fails, tell the Mission Lead and start the assess actions again.
+
+        13. recover, Security Operations: Replace the password of the account of the change record while the account is still disabled. Do the same for each other account that the adversary used. Do not use the old password again. Give the new password only to the confirmed owner of the account, by telephone on a number that is already known. Write down the time of the change. Do not enable the account before this is done and the conditions of ACT:04 are met. If the gateway is offline, keep the account disabled and replace the password when the gateway operates again, before the account is enabled. No source states how a password is replaced: this is an open point.
+
+        14. recover, Security Operations: Do this only if the gateway was disconnected in ACT:05. First make sure that each unknown session is ended, each unknown account is disabled, and ACT:12 is done. If one of these is not true, keep the gateway disconnected. Then get the agreement of Satellite Operations and connect the gateway to the station control network again. Make sure that one staff member can log in, and search the authentication log in Elastic for unknown logins and connections. If you find one, do ACT:05 again. If the gateway is offline, remote access stays closed: the operations center can still command the satellite. No source states how to restore the gateway: this is an open point.
+
+        15. report, Security Operations: Security Operations starts the NIS2 clock when the company becomes aware of a significant incident, not when it is solved. Write down the time of awareness and the three limits: early warning within 24 hours, incident notification within 72 hours, final report within one month. Prepare each text from the records of this playbook.
+
+        16. report, Security Operations: Security Operations gets the written approval of the Mission Lead for each text and then sends it: the early warning within 24 hours, the incident notification within 72 hours and the final report within one month of the clock that Security Operations started. The sources do not name the authority that receives the texts: this is an open point.'
+      owner: Mission Lead
+      text: "playbook: PB-00\nname: Transmitter power not approved\ncovers: AN:DET:Detection Signature:00\ntdm: AST:DA:Data:00\ntrigger: 'AN:DET:Detection Signature:00 on AST:DA:Data:00. The signature Transmitter power not approved fires on one change record of the active pass configuration (AST:DA:Data:00) in which the new transmitter power is not 200 watts or is empty. Confidence: medium. One record proves the change, but not that it is hostile, because an approved change looks the same. High confidence needs the answer of the Mission Lead and the login records. The playbook does not wait for them: in the incident the change came at 13:52 and the pass began at 14:06, so the software read the configuration at about 14:01. That left about 9 minutes.'\nroles:\n  accountable: Mission Lead\n  cyber: Security Operations\n  space: Satellite Operations\nactions:\n- id: ACT:00\n  stage: assess\n  domain: cyber\n  action: Read the change record in Elastic and write down the time, the account, the\
+        \ old value and the new value. Call the Mission Lead and ask if the change was approved. If the Mission Lead confirms the approval, write it down, tell Satellite Operations, and close the alert without the contain and recover actions. If the Mission Lead does not confirm it or does not answer, continue. The record is in Elastic, so this works also when the station control server is offline.\n  element: AST:DA:Data:03\n  reversibility: reversible\n  level: solo\n  raci:\n    r: Security Operations\n    a: Mission Lead\n    c: []\n    i:\n    - Mission Lead\n    - Satellite Operations\n- id: ACT:01\n  stage: assess\n  domain: cyber\n  action: Search the authentication log in Elastic for the account of the change record. Write down each login, its source address, and each connection from the gateway to the station control server. Look for other accounts that used the same address.\n  element: AST:DA:Data:02\n  reversibility: reversible\n  level: solo\n  raci:\n    r: Security Operations\n\
+        \    a: Mission Lead\n    c: []\n    i:\n    - Mission Lead\n    - Satellite Operations\n- id: ACT:02\n  stage: assess\n  domain: space\n  action: 'Compare the active pass configuration with the protected copy. Write down each different value and the start time of the next pass, and tell Security Operations. If the station control server is offline, the active configuration cannot be read: tell Security Operations that the server is offline, and use the new value from the change record that Security Operations has.'\n  element: AST:DA:Data:00\n  why: The comparison decides if the next pass can send commands, which is mission operational state, and Satellite Operations keeps the protected copy.\n  reversibility: reversible\n  level: solo\n  raci:\n    r: Satellite Operations\n    a: Mission Lead\n    c: []\n    i:\n    - Mission Lead\n    - Security Operations\n- id: ACT:03\n  stage: assess\n  domain: space\n  action: 'If a pass has begun since the change, read the carrier lock and\
+        \ the signal level in telemetry and the forward power in the station record. Low forward power with a signal level at the noise floor agrees with a changed power setting. A raised signal level can point to jamming: tell the Mission Lead. If there is no telemetry, write that this check is open.'\n  element: AST:DA:Data:08\n  why: The check finds the state of the uplink and of the satellite, which is mission operational state.\n  reversibility: reversible\n  level: solo\n  raci:\n    r: Satellite Operations\n    a: Mission Lead\n    c: []\n    i:\n    - Mission Lead\n    - Security Operations\n- id: ACT:04\n  stage: contain\n  domain: cyber\n  action: Disable the account of the change record on the gateway and end its session. Keep it disabled until the Mission Lead agrees to enable it. Enable the supplier account only for a planned maintenance window and with a second factor.\n  element: AST:HW:Hardware:00\n  reversibility: reversible\n  level: solo\n  raci:\n    r: Security Operations\n\
+        \    a: Mission Lead\n    c: []\n    i:\n    - Mission Lead\n    - Satellite Operations\n- id: ACT:05\n  stage: contain\n  domain: cyber\n  action: If another unknown session or account is found, or if the account cannot be disabled, get the agreement of Satellite Operations and disconnect the gateway from the station control network. Nobody then has remote access, but the operations center can still command the satellite.\n  element: SVC:CP:Control Plane:00\n  reversibility: disruptive\n  level: collaborative\n  raci:\n    r: Security Operations\n    a: Mission Lead\n    c:\n    - Satellite Operations\n    i: []\n- id: ACT:06\n  stage: contain\n  domain: cyber\n  action: 'Save the evidence of the station control server before any restart or restore: first the memory, then a copy of the disk and the local logs. Only a restart or a restore of the server waits for this evidence. If the server operates and Satellite Operations can load the approved configuration on it, ACT:09 does not\
+        \ wait for these copies: the active values are written down first, and the change record is already in Elastic. Keep the copies away from the server and write down what was saved and when. Do not stop the station control software during a pass. If the server is off, do not start it: copy the disk and write that the memory is lost. If the server cannot be read, write that and tell the Mission Lead. No source states the tool or the place for the copies: this is an open point.'\n  element: AST:HW:Hardware:01\n  reversibility: reversible\n  level: solo\n  raci:\n    r: Security Operations\n    a: Mission Lead\n    c: []\n    i:\n    - Mission Lead\n    - Satellite Operations\n- id: ACT:07\n  stage: recover\n  domain: cyber\n  action: If the server is offline or cannot be trusted, and its evidence is saved, get the agreement of Satellite Operations and restore the server and its software from the protected backup. Do not start before the record shows that the disk and the local logs are\
+        \ saved, and that the memory is saved or was already lost because the server was off. Tell Satellite Operations when the server operates again.\n  element: AST:HW:Hardware:01\n  reversibility: disruptive\n  level: collaborative\n  raci:\n    r: Security Operations\n    a: Mission Lead\n    c:\n    - Satellite Operations\n    i: []\n- id: ACT:08\n  stage: recover\n  domain: cyber\n  action: If the server is offline or cannot be trusted, and its evidence cannot be saved, do not start the restore before the Mission Lead approves it in writing. The Mission Lead gets the agreement of Satellite Operations with the time of the restore as a part of the written approval. The approval names the evidence that will be lost and records this agreement. Security Operations waits for that approval. Then restore the server and its software from the protected backup. After the restore, tell Satellite Operations that the server operates again.\n  element: AST:HW:Hardware:01\n  reversibility: irreversible\n\
+        \  level: escalated\n  raci:\n    r: Security Operations\n    a: Mission Lead\n    c: []\n    i:\n    - Satellite Operations\n- id: ACT:09\n  stage: recover\n  domain: space\n  action: 'Do this only if the Mission Lead did not confirm the change as approved. Write down the active value, get the agreement of Security Operations by telephone, and load the approved pass configuration with 200 watts from the protected copy. If the server operates and you can load the configuration on it, do not wait for the copy of the memory, the disk and the logs in ACT:06. Finish more than 5 minutes before the pass. A later load has an effect only at the next pass. If the server is offline or the configuration cannot be loaded on it, wait until Security Operations has restored it: there is no manual control of the transmitter power. If the server is restored after the load, load the approved configuration again.'\n  element: AST:DA:Data:00\n  why: The load changes the transmitter power for the next\
+        \ pass, which is mission operational state.\n  reversibility: disruptive\n  level: collaborative\n  raci:\n    r: Satellite Operations\n    a: Mission Lead\n    c:\n    - Security Operations\n    i: []\n- id: ACT:10\n  stage: recover\n  domain: space\n  action: If a pass is lost, or begins before the approved configuration is loaded, move its commands to the next pass and tell the Mission Lead.\n  element: SVC:CP:Control Plane:02\n  why: The action changes the plan of the commands for a pass, which is mission operational state.\n  reversibility: reversible\n  level: solo\n  raci:\n    r: Satellite Operations\n    a: Mission Lead\n    c: []\n    i:\n    - Mission Lead\n    - Security Operations\n- id: ACT:11\n  stage: recover\n  domain: space\n  action: During the next pass, make sure that the forward power is 200 watts, the command receiver has carrier lock, and the command counter advances after a command. Write down the result and tell Security Operations. If one check fails, tell\
+        \ the Mission Lead and start the assess actions again.\n  element: AST:DA:Data:06\n  why: The check confirms that the satellite accepts commands, which is mission operational state.\n  reversibility: reversible\n  level: solo\n  raci:\n    r: Satellite Operations\n    a: Mission Lead\n    c: []\n    i:\n    - Mission Lead\n    - Security Operations\n- id: ACT:12\n  stage: recover\n  domain: cyber\n  action: 'Replace the password of the account of the change record while the account is still disabled. Do the same for each other account that the adversary used. Do not use the old password again. Give the new password only to the confirmed owner of the account, by telephone on a number that is already known. Write down the time of the change. Do not enable the account before this is done and the conditions of ACT:04 are met. If the gateway is offline, keep the account disabled and replace the password when the gateway operates again, before the account is enabled. No source states how\
+        \ a password is replaced: this is an open point.'\n  element: AST:HW:Hardware:00\n  reversibility: reversible\n  level: solo\n  raci:\n    r: Security Operations\n    a: Mission Lead\n    c: []\n    i:\n    - Mission Lead\n    - Satellite Operations\n- id: ACT:13\n  stage: recover\n  domain: cyber\n  action: 'Do this only if the gateway was disconnected in ACT:05. First make sure that each unknown session is ended, each unknown account is disabled, and ACT:12 is done. If one of these is not true, keep the gateway disconnected. Then get the agreement of Satellite Operations and connect the gateway to the station control network again. Make sure that one staff member can log in, and search the authentication log in Elastic for unknown logins and connections. If you find one, do ACT:05 again. If the gateway is offline, remote access stays closed: the operations center can still command the satellite. No source states how to restore the gateway: this is an open point.'\n  element: SVC:CP:Control\
+        \ Plane:00\n  reversibility: disruptive\n  level: collaborative\n  raci:\n    r: Security Operations\n    a: Mission Lead\n    c:\n    - Satellite Operations\n    i: []\n- id: ACT:14\n  stage: report\n  domain: cyber\n  action: 'Security Operations starts the NIS2 clock when the company becomes aware of a significant incident, not when it is solved. Write down the time of awareness and the three limits: early warning within 24 hours, incident notification within 72 hours, final report within one month. Prepare each text from the records of this playbook.'\n  element: SEG:GR:Ground:00\n  reversibility: reversible\n  level: solo\n  raci:\n    r: Security Operations\n    a: Mission Lead\n    c: []\n    i:\n    - Mission Lead\n    - Satellite Operations\n- id: ACT:15\n  stage: report\n  domain: cyber\n  action: 'Security Operations gets the written approval of the Mission Lead for each text and then sends it: the early warning within 24 hours, the incident notification within 72 hours\
+        \ and the final report within one month of the clock that Security Operations started. The sources do not name the authority that receives the texts: this is an open point.'\n  element: SEG:GR:Ground:00\n  reversibility: irreversible\n  level: escalated\n  raci:\n    r: Security Operations\n    a: Mission Lead\n    c: []\n    i:\n    - Satellite Operations\n"
+  - eten: AN:RES:Resilience Measure:00
+    short_name: Second approval and comparison
+    description: 'A change of the active pass configuration (AST:DA:Data:00) needs the approval of a second person, and the active configuration is compared with the protected copy (AST:DA:Data:01) 30 minutes before each pass. Goal: Adapt. It counters AN:THR:Threat:00, Pass configuration tampering, and AN:ATT:Attack Path:00, Supplier login to power change, at the objective of the path. Today both controls are procedures done by people since 2026-12-21. The next version of the station control software (AST:SW:Software:00) refuses a change without a second approval, does the comparison and gives an alarm if a value is different. It does not stop a pass. Cadence: phased. The wider protection reaches the remote access gateway (AST:HW:Hardware:00) and the supplier account (AST:DA:Data:09) through the controls of remote access in force since 2026-12-21. Known limit: the comparison is 30 minutes before the pass, but the software reads the configuration 5 minutes before the pass. In the incident
+      the change came 14 minutes before the pass, so this comparison alone would not have found it. Source: S2, Kestrel Orbital incident report of 2026-12-20, and S1, Kestrel Orbital platform description (both synthetic, for training).
+
+
+      Counters: AN:THR:Threat:00, AN:ATT:Attack Path:00
+
+
+      Recurrence: AST:DA:Data:00 4, AST:HW:Hardware:00 3, AST:HW:Hardware:01 2, AST:HW:Hardware:03 1. Counted in this chain only: the targets of the threat, the path and the detection, the waypoints, and the elements of the RDS and RSS.
+
+
+      Goal: Adapt. The measure changes how the platform accepts a change of the pass configuration. When the next software version is installed, one account alone can no longer change the transmitter power, so the same path does not work twice. I rejected Recover: loading the approved configuration restores a known-good state, but it is only the response to a difference and leaves the path open. I rejected Anticipate: it fits the controls of remote access, which remove the opportunity at the gateway, but they are applied to other elements. I rejected Withstand: the measure does not keep the uplink in operation while the power is wrong.
+
+
+      Lifecycle: reachable
+
+
+      Cadence: phased
+
+
+      Satellite Operations: In force since 2026-12-21: get the approval of a second person for each change of the pass configuration. An operator compares the active configuration with the protected copy 30 minutes before each pass. If a value is different, the operator writes down the active value, tells Security Operations, gets its agreement by telephone, and then loads the approved configuration. Satellite Operations owns the risk that a person forgets the comparison. Proposal, not in the sources: do a second comparison shortly before the software reads the configuration, 5 minutes before the pass.
+
+
+      Satellite Design and Engineering: Next version of the station control software: refuse a change without a second approval, compare the configuration 30 minutes before each pass, and give an alarm if a value is different. It does not stop a pass. The sources give no installation date. Proposal, not in the sources: also compare the configuration at the time when the software reads it, 5 minutes before the pass.
+
+
+      Compensating control: on AST:HW:Hardware:00: A second factor for each account, for staff and for the supplier, and the administration page closed to the internet. In force since 2026-12-21.
+
+
+      Compensating control: on AST:DA:Data:09: The supplier account is enabled only for a planned maintenance window. In force since 2026-12-21.
+
+
+      Residual risk: Until the next version of the software is installed, a person can forget the comparison. Owner: Satellite Operations. Closed when: The installation of the next version of the station control software, which does the comparison and gives an alarm.
+
+
+      Residual risk: Until the next version is installed, the software accepts a change without a second approval. A change made after the comparison and before the software reads the configuration, from 30 to 5 minutes before the pass, is not found by the comparison. The change in the incident was in this period. Owner: Satellite Operations (proposal: the sources name no owner for this risk). Closed when: Two parts. (1) The missing approval check: closed by the installation of the next version of the station control software, which refuses a change without a second approval. (2) The time gap from 30 to 5 minutes before the pass: not closed by the next version, because it still compares 30 minutes before each pass. It is closed only by the proposed comparison at the time when the software reads the configuration, 5 minutes before the pass. That comparison is a proposal and is not in the sources.
+
+
+      Standing in the sources: Confirmed
+
+
+      Source: S2: Kestrel Orbital, incident report of 2026-12-20. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.; S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+    sources:
+    - title: 'S2: Kestrel Orbital, incident report of 2026-12-20. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: From 2026-12-21, a change of the pass configuration needs the approval of a second person, and an operator of Satellite Operations compares the active configuration with the protected copy 30 minutes before each pass.
+      standing: Confirmed
+    - title: 'S2: Kestrel Orbital, incident report of 2026-12-20. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The station control software cannot enforce these two controls today.
+      standing: Confirmed
+    - title: 'S2: Kestrel Orbital, incident report of 2026-12-20. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: 'Satellite Design and Engineering adds them to the next version of the software: it refuses a change without a second approval, compares the configuration 30 minutes before each pass, and gives an alarm if a value is different.'
+      standing: Confirmed
+    - title: 'S2: Kestrel Orbital, incident report of 2026-12-20. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: Until that version is installed, a person can forget the comparison. Satellite Operations owns this risk, and the installation of the next version closes it.
+      standing: Confirmed
+    - title: 'S2: Kestrel Orbital, incident report of 2026-12-20. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: These three controls of remote access are in force since 2026-12-21.
+      standing: Confirmed
+    - title: 'S2: Kestrel Orbital, incident report of 2026-12-20. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The account maint-02 changed the transmitter power in the pass configuration from 200 watts to 2 watts.
+      standing: Confirmed
+    - title: 'S1: Kestrel Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The station control software reads the pass configuration one time, 5 minutes before each pass.
+      standing: Confirmed
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TRE
+    source: synthetic

@@ -353,7 +353,9 @@ def test_the_signature_is_for_exactly_these_elements():
 def test_a_chain_over_the_limit_goes_complete(server, actions):
     """Maltego gives 24 elements. The draft and the comparison hold all of them."""
     c = next(x for x in ch.library().values() if len(x.nodes) > 10)
-    more = [replace(c.nodes[-1], eten=replace(c.nodes[-1].eten, ordinal=f"{i:02}"), chain="Test large chain") for i in range(40, 40 + 27 - len(c.nodes))]
+    used = {n.eten.ordinal for n in c.nodes}                    # an earlier test can leave elements in this chain
+    free = [f"{i:02}" for i in range(40, 100) if f"{i:02}" not in used]
+    more = [replace(c.nodes[-1], eten=replace(c.nodes[-1].eten, ordinal=i), chain="Test large chain") for i in free[:27 - len(c.nodes)]]
     nodes = [replace(n, chain="Test large chain") for n in c.nodes] + more
     ch.remember(ch.Chain("Test large chain", nodes))
     first = nodes[:24]

@@ -1,6 +1,8 @@
 """The tests use their own state folder and port, never those of the user."""
+import atexit
 import json
 import os
+import shutil
 import socket
 import subprocess
 import sys
@@ -14,6 +16,9 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 os.environ["MFS_STATE"] = tempfile.mkdtemp(prefix="mfs-test-")
 os.environ["MFS_GRAPHS"] = tempfile.mkdtemp(prefix="mfs-graphs-")
+for _d in (os.environ["MFS_STATE"], os.environ["MFS_GRAPHS"]):
+    atexit.register(shutil.rmtree, _d, ignore_errors=True)     # the tests leave no files behind
+os.environ["PYTHON_KEYRING_BACKEND"] = "keyring.backends.null.Keyring"     # the tests never use the password store of the user
 os.environ["MFS_MALTEGO"] = "/bin/true"     # the tests never open a file in the Maltego of the user
 with socket.socket() as _s:
     _s.bind(("127.0.0.1", 0))
