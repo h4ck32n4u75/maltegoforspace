@@ -1,0 +1,15 @@
+{
+ "global": {
+  "core:datatype": "cf32_le",
+  "core:sample_rate": 32000,
+  "core:version": "1.0.0",
+  "core:description": "SYNTHETIC. Channel 3 of CORVANE-1, a hypothetical satellite. 0 Hz is the center of the channel. No real frequency."
+ },
+ "captures": [
+  {
+   "core:sample_start": 0,
+   "core:datetime": "2026-12-15T09:12:00Z"
+  }
+ ],
+ "annotations": []
+}

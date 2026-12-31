@@ -176,6 +176,9 @@ practice network for Nmap that stays on your computer. Two more folders continue
 - `scenarios/kestrel-site/`: the traffic of the site on a normal day, and the address sheet of the company.
 - `scenarios/kestrel-incident/`: the full chain of the incident with a start graph, and the traffic of the attack path.
 
+The folder `scenarios/corvane-relay/` has another hypothetical company: a relay satellite with a stranger on its channel. It has two simulated
+reports, two graphs, two packet captures, and a recording of the channel for inspectrum.
+
 To make a chain of your own, copy the folder `aa22-076-satcom`, edit `scenarios.yaml`, and run:
 
 ```bash

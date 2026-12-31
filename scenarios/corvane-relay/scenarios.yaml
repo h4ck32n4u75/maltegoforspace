@@ -1,0 +1,108 @@
+# Corvane Relay, a hypothetical company for training. SYNTHETIC: nothing here is real.
+# An example for training.
+# Why these types (taxonomy, version 3):
+# - SVC:DP:Data Plane:00: "Services for managing and orchestrating mission product functions." Reason: the calls of the customers are the product of the mission; the control of the satellite has its own service in report 1.
+# - AST:HW:Hardware:00: "Physical components supporting platform operations." Reason: it is a device on board; the report says that no computer on board reads the content.
+# - AST:SI:Signal:02: "Communication channels and transmission frequencies." Reason: "Channel 3 is for the clinics and the rescue teams": a channel is a part of the frequencies and not a device. The same for channels 1, 2 and 4.
+
+scenarios:
+- name: Corvane Relay incident (training)
+  tlp: tlp:clear
+  pces:
+  - eten: PCE:OR:Orbital:00
+    short_name: Orbital Environment
+    description: The geostationary orbit zone where CORVANE-1 operates. The operations center, the terminals and the monitoring receivers are on land, outside this zone; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Corvane Relay, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. No real frequency is given: each position is a distance from the center of a channel.'
+      url: ''
+      source: S1
+      passage: The satellite operates in geostationary orbit
+    segments:
+    - eten: SEG:SP:Space:00
+      short_name: Space segment
+      description: The enclave of services and assets on the relay satellite CORVANE-1.
+      sources:
+      - title: 'S1: Corvane Relay, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. No real frequency is given: each position is a distance from the center of a channel.'
+        url: ''
+        source: S1
+        passage: one relay satellite, CORVANE-1, in a geostationary orbit
+      services:
+      - eten: SVC:DP:Data Plane:00
+        short_name: Relay service
+        description: The service that carries the calls of the customers through CORVANE-1.
+        sources:
+        - title: 'S1: Corvane Relay, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. No real frequency is given: each position is a distance from the center of a channel.'
+          url: ''
+          source: S1
+          passage: The transponder repeats each signal that it receives inside a channel. It does not check who sends it.
+        assets:
+        - eten: AST:HW:Hardware:00
+          short_name: Transponder
+          description: The physical transponder that makes each received signal stronger and sends it down on another frequency; it does not check who sends it.
+          sources:
+          - title: 'S1: Corvane Relay, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. No real frequency is given: each position is a distance from the center of a channel.'
+            url: ''
+            source: S1
+            passage: It makes the signal stronger and sends it down on another frequency.
+        - eten: AST:SI:Signal:00
+          short_name: Channel 1
+          description: The transmitted signal channel 1, 25 kilohertz wide, for other customers.
+          sources:
+          - title: 'S1: Corvane Relay, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. No real frequency is given: each position is a distance from the center of a channel.'
+            url: ''
+            source: S1
+            passage: Channels 1 and 2 are for other customers.
+        - eten: AST:SI:Signal:01
+          short_name: Channel 2
+          description: The transmitted signal channel 2, 25 kilohertz wide, for other customers.
+          sources:
+          - title: 'S1: Corvane Relay, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. No real frequency is given: each position is a distance from the center of a channel.'
+            url: ''
+            source: S1
+            passage: Channels 1 and 2 are for other customers.
+        - eten: AST:SI:Signal:02
+          short_name: Channel 3
+          description: The transmitted signal channel 3, 25 kilohertz wide, for the clinics and the rescue teams.
+          sources:
+          - title: 'S1: Corvane Relay, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. No real frequency is given: each position is a distance from the center of a channel.'
+            url: ''
+            source: S1
+            passage: Channel 3 is for the clinics and the rescue teams.
+        - eten: AST:SI:Signal:03
+          short_name: Channel 4
+          description: The transmitted signal channel 4, 25 kilohertz wide, free and kept as a reserve.
+          sources:
+          - title: 'S1: Corvane Relay, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. No real frequency is given: each position is a distance from the center of a channel.'
+            url: ''
+            source: S1
+            passage: Channel 4 is free and is kept as a reserve.
+  analytics:
+  - eten: AN:THR:Threat:00
+    short_name: Unapproved use of channel 3
+    description: 'An unknown adversary transmits on channel 3 of CORVANE-1 without permission. Assessed capability: a transmitter, and a place from which the satellite can be reached. It used no terminal and no account of the company. Effect: two calls of the clinic, at 09:12 and at 09:20 on 2026-12-15, did not get through. Confidence: high for the use without permission, because two receivers at two places heard six starts, no terminal has a transmit record for them, and each customer and the operator of the next satellite said that it was not theirs. Low for the person, the place and the purpose, because no source states them. Excluded: a faulty transponder. Gate: it is not adversary activity, and the tests do not support it. Excluded: a fault of one receiver. Gate: it is not adversary activity, and the signal was gone when channel 3 was off. Excluded: a customer with a wrong setting. Gate: an approved terminal writes a transmit record also with a wrong setting, and there is none. Excluded:
+      a transmitter for a neighbor satellite. Gate: its operator had no transmission at this position. Coverage: Space segment, the one segment in scope. Open point: Function 03 is not complete for this threat, because the evidence supports one waypoint, channel 3, and not three. Closed by: evidence of more elements where the adversary must act. Owner: Security Operations. Source: S2, incident report of 2026-12-15, and S1, platform description. Both are synthetic.'
+    sources:
+    - title: 'S2: Corvane Relay, incident report of 2026-12-15. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. No real frequency is given.'
+      url: ''
+      source: S2
+      passage: 'Confirmed: somebody without permission used channel 3, six starts on one day, and two calls failed.'
+    - title: 'S2: Corvane Relay, incident report of 2026-12-15. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. No real frequency is given.'
+      url: ''
+      source: S2
+      passage: Use of channel 3 by an unknown transmitter, without permission.
+    - title: 'S2: Corvane Relay, incident report of 2026-12-15. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. No real frequency is given.'
+      url: ''
+      source: S2
+      passage: The transmitter used no terminal and no account of the company.
+    - title: 'S2: Corvane Relay, incident report of 2026-12-15. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. No real frequency is given.'
+      url: ''
+      source: S2
+      passage: All of them answered that their terminals were silent at the times of the unknown signal.
+    - title: 'S1: Corvane Relay, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. No real frequency is given: each position is a distance from the center of a channel.'
+      url: ''
+      source: S1
+      passage: It also keeps the open questions of an incident and looks for the answers.
+    target_refs:
+    - AST:SI:Signal:02
+    target_type: TOE
+    source: synthetic

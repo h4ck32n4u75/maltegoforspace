@@ -34,15 +34,16 @@ exec {sys.executable} "$@"
         used.kill()
     assert r.returncode == 0, r.stdout + r.stderr
     # each report has the name of its own company, and its text (error 172)
-    reports = {f"{c}, report {n}.txt": (c, n) for c in ("harrowmere shipping", "kestrel orbital", "tarnfell aerial") for n in ("1 platform", "2 incident")}
+    reports = {f"{c}, report {n}.txt": (c, n) for c in ("corvane relay", "harrowmere shipping", "kestrel orbital", "tarnfell aerial") for n in ("1 platform", "2 incident")}
     assert {p.name for p in (home / "graphs").glob("*.txt")} == set(reports) | {"noaa daily geomagnetic data, 2026-12-30.txt", "kestrel orbital platform, address sheet.txt"}
     for f, (c, n) in reports.items():
         assert (home / "graphs" / f).read_text() == (ROOT / "scenarios" / c.replace(" ", "-") / "sources" / f"{n.replace(' ', '-')}.md").read_text()
-    assert {"harrowmere shipping, 1 navigation network.pcap", "harrowmere shipping, 2 satellite link.pcap", "kestrel orbital platform, practice scan.pcap", "kestrel orbital platform, site traffic.pcap", "kestrel orbital, attack path.pcap", "kestrel orbital, normal pass.pcap", "kestrel orbital, station telemetry 1.pcap", "kestrel orbital, station telemetry 2.pcap", "kestrel orbital, telecommands.pcap", "tarnfell aerial, 1 field network.pcap", "tarnfell aerial, 2 field wi-fi.pcap"} == {p.name for p in (home / "graphs").glob("*.pcap")}
+    assert {"corvane relay, 1 monitoring network.pcap", "corvane relay, 2 operations network.pcap", "harrowmere shipping, 1 navigation network.pcap", "harrowmere shipping, 2 satellite link.pcap", "kestrel orbital platform, practice scan.pcap", "kestrel orbital platform, site traffic.pcap", "kestrel orbital, attack path.pcap", "kestrel orbital, normal pass.pcap", "kestrel orbital, station telemetry 1.pcap", "kestrel orbital, station telemetry 2.pcap", "kestrel orbital, telecommands.pcap", "tarnfell aerial, 1 field network.pcap", "tarnfell aerial, 2 field wi-fi.pcap"} == {p.name for p in (home / "graphs").glob("*.pcap")}
     assert (home / "graphs/mavlink_2_common.lua").is_file()
     assert os.access(home / "graphs/practice network/practice-network.sh", os.X_OK) and (home / "graphs/practice network/gateway.py").is_file()
     assert (home / "graphs/orbit data/kestrel-1.tle").read_bytes() == (ROOT / "scenarios/kestrel-passes/orbit data/kestrel-1.tle").read_bytes()
     assert (home / "graphs/kestrel orbital passes, start.mtgx").is_file() and (home / "graphs/kestrel orbital incident, start.mtgx").is_file()
+    assert all((home / "graphs" / f"corvane relay, {x}").is_file() for x in ("start.mtgx", "result.mtgx", "channel 3.sigmf-meta", "channel 3.sigmf-data"))
     left = {p.name for p in (app / "releases").iterdir()}
     assert {"1", "3"} < left and "2" not in left and len(left) == 3
 
