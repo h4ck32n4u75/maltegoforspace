@@ -1,0 +1,414 @@
+# Fennimoor Deep Space, a hypothetical company for training. SYNTHETIC: nothing here is real.
+# Two examples for training.
+# Why these types (taxonomy, version 3):
+# - SVC:DP:Data Plane:00: "Services for managing and orchestrating mission product functions." Reason: it gives the files of the missions, the product, to partners; it does not control the platform.
+# - SVC:DP:Data Plane:01: "Services for managing and orchestrating mission product functions." Reason: it tests the receivers and the cables that bring the data of the missions; it does not control a spacecraft or an antenna. The nearest service is the one that is not the Control Plane.
+# - AST:HW:Hardware:00: "Physical components supporting platform operations." Reason: the report describes a device with an address. It also runs programs, but it names none of them as an own thing.
+# - AST:DA:Data:00: "Information generated, processed, or consumed by the platform." Reason: the account is a stored record that the gateway reads to permit a login; it runs nothing.
+# - AST:HW:Hardware:01: "Physical components supporting platform operations." Reason: report 2 calls it "a small computer".
+
+scenarios:
+- name: Fennimoor Deep Space before the incident (training)
+  tlp: tlp:clear
+  pces:
+  - eten: PCE:TE:Terrestrial:00
+    short_name: Terrestrial Environment
+    description: The land zone of the one site with the antennas, the mission network and the laboratory; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Fennimoor Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the company before 2026-12-12.'
+      url: ''
+      source: S1
+      passage: The antennas, the mission network and the laboratory are on land, at one site.
+    segments:
+    - eten: SEG:GR:Ground:00
+      short_name: Ground segment
+      description: The enclave of services and assets on land, at the one site of the company.
+      sources:
+      - title: 'S1: Fennimoor Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the company before 2026-12-12.'
+        url: ''
+        source: S1
+        passage: The antennas, the mission network and the laboratory are on land, at one site.
+      services:
+      - eten: SVC:DP:Data Plane:00
+        short_name: Partner access service
+        description: The service that lets partners read files of the mission archive through the partner gateway.
+        sources:
+        - title: 'S1: Fennimoor Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the company before 2026-12-12.'
+          url: ''
+          source: S1
+          passage: The partner access service lets partners read files of the mission archive through the partner gateway.
+        assets:
+        - eten: AST:HW:Hardware:00
+          short_name: Partner gateway
+          description: The physical partner gateway, address 203.0.113.10, that a partner must use to come into the mission network.
+          sources:
+          - title: 'S1: Fennimoor Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the company before 2026-12-12.'
+            url: ''
+            source: S1
+            passage: The partner gateway (203.0.113.10) is the only way for a partner into the mission network.
+        - eten: AST:DA:Data:00
+          short_name: Partner account
+          description: The stored account partner-07 of the university, with its secret.
+          sources:
+          - title: 'S1: Fennimoor Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the company before 2026-12-12.'
+            url: ''
+            source: S1
+            passage: The account partner-07 belongs to a university that is a partner of many years.
+        - eten: AST:DA:Data:01
+          short_name: Mission archive files
+          description: The stored weather data, schedules and navigation files of the missions.
+          sources:
+          - title: 'S1: Fennimoor Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the company before 2026-12-12.'
+            url: ''
+            source: S1
+            passage: The archive has weather data of the antennas, schedules and navigation files.
+  analytics: []
+- name: Fennimoor Deep Space incident (training)
+  tlp: tlp:clear
+  pces:
+  - eten: PCE:TE:Terrestrial:00
+    short_name: Terrestrial Environment
+    description: The land zone of the one site with the antennas, the mission network and the laboratory; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Fennimoor Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the company before 2026-12-12.'
+      url: ''
+      source: S1
+      passage: The antennas, the mission network and the laboratory are on land, at one site.
+    segments:
+    - eten: SEG:GR:Ground:00
+      short_name: Ground segment
+      description: The enclave of services and assets on land, at the one site of the company.
+      sources:
+      - title: 'S1: Fennimoor Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the company before 2026-12-12.'
+        url: ''
+        source: S1
+        passage: The antennas, the mission network and the laboratory are on land, at one site.
+      services:
+      - eten: SVC:DP:Data Plane:00
+        short_name: Partner access service
+        description: The service that lets partners read files of the mission archive through the partner gateway.
+        sources:
+        - title: 'S1: Fennimoor Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the company before 2026-12-12.'
+          url: ''
+          source: S1
+          passage: The partner access service lets partners read files of the mission archive through the partner gateway.
+        assets:
+        - eten: AST:HW:Hardware:00
+          short_name: Partner gateway
+          description: The physical partner gateway, address 203.0.113.10, that a partner must use to come into the mission network.
+          sources:
+          - title: 'S1: Fennimoor Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the company before 2026-12-12.'
+            url: ''
+            source: S1
+            passage: The partner gateway (203.0.113.10) is the only way for a partner into the mission network.
+        - eten: AST:DA:Data:00
+          short_name: Partner account
+          description: The stored account partner-07 of the university, with its secret.
+          sources:
+          - title: 'S1: Fennimoor Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the company before 2026-12-12.'
+            url: ''
+            source: S1
+            passage: The account partner-07 belongs to a university that is a partner of many years.
+        - eten: AST:DA:Data:01
+          short_name: Mission archive files
+          description: The stored weather data, schedules and navigation files of the missions.
+          sources:
+          - title: 'S1: Fennimoor Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the company before 2026-12-12.'
+            url: ''
+            source: S1
+            passage: The archive has weather data of the antennas, schedules and navigation files.
+      - eten: SVC:DP:Data Plane:01
+        short_name: Laboratory test service
+        description: The service that tests the receivers and the cables of the antennas, with computers in the laboratory.
+        sources:
+        - title: 'S1: Fennimoor Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the company before 2026-12-12.'
+          url: ''
+          source: S1
+          passage: The laboratory test service tests the receivers and the cables of the antennas, with computers in the laboratory.
+        assets:
+        - eten: AST:HW:Hardware:01
+          short_name: Laboratory test computer
+          description: The physical small computer bench-tester in the laboratory, address 192.0.2.77, on port 14 of the switch; it was connected to test cables, and it was never registered.
+          sources:
+          - title: 'S2: Fennimoor Deep Space, incident report of 2026-12-18. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S2
+            passage: An engineer had connected a small computer to test cables for two days. It stayed there, it was never registered, and nobody gave it updates.
+  analytics:
+  - eten: AN:THR:Threat:00
+    short_name: Archive files taken
+    description: 'An unknown adversary read and took 14 navigation files of the mission archive at night, with the account of a partner. Assessed capability: orders to a computer in the laboratory from outside, and the secret of the account partner-07. Effect: 1,385,300 bytes left the archive on 2026-12-12 from 01:14, and the same amount went from the small computer to the internet. Confidence: high for the adversary activity, because the address, the program and the fingerprint of the night are different from both visits of the day, and the amounts in and out are the same. Low for the person and the purpose, because no source states them. Excluded: the partner took the files. Gate: the packets do not support it, because the session came from the laboratory. Excluded: an engineer of the laboratory. Gate: the engineer did not use the computer after March, and the times fit orders from outside; the packets do not prove it. The unregistered computer is not the threat, because a missing record
+      is not adversary activity. Coverage: Ground segment, the one segment in scope. Source: S2, incident report of 2026-12-18, and S1, platform description. Both are synthetic.'
+    sources:
+    - title: 'S2: Fennimoor Deep Space, incident report of 2026-12-18. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: an unknown adversary read 14 navigation files of the mission archive with the account of a partner. The files were taken.
+    - title: 'S2: Fennimoor Deep Space, incident report of 2026-12-18. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The session did not come from the partner.
+    - title: 'S2: Fennimoor Deep Space, incident report of 2026-12-18. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: the same amount of data went from this computer to an address on the internet
+    - title: 'S1: Fennimoor Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the company before 2026-12-12.'
+      url: ''
+      source: S1
+      passage: The gateway does not check if the address of a login belongs to the partner.
+    target_refs:
+    - AST:DA:Data:01
+    target_type: TOE
+    source: synthetic
+  - eten: AN:ATT:Attack Path:00
+    short_name: Laboratory to archive path
+    description: |-
+      Waypoints: AST:HW:Hardware:01 Laboratory test computer, then AST:HW:Hardware:00 Partner gateway, then AST:DA:Data:01 Mission archive files. Entry: the adversary must have a computer that can reach the gateway. This one takes orders from outside and opens the session, 2026-12-12 at 01:12:04. RDS:00 observes it. Next: the adversary must log in with the account of the partner, session 3312. RDS:01 observes it. Objective: the adversary must read the files, 14 files read from 01:14:00. RDS:02 observes it. The gateway cannot be reached from the internet, so the entry is in the network of the university or in the laboratory. The 30 questions to the neighbors are not a waypoint, because the path does not need them. RDS:00 | Recording of the packets of the laboratory network | observed on Laboratory test computer | Partial: it is kept for a short time only, and nobody looks at it. Owner: Security Operations.
+      RDS:01 | Login record of the gateway, with account, address and session | observed on Partner gateway | Available: Security Operations receives it.
+      RDS:02 | Read record of the archive, with file, size, account and session | observed on Mission archive files | Available: Security Operations receives it.
+      RSS: empty list. Nothing in this path is measured in the physical layer. Confidence: high for each waypoint, because a recording or a record shows it. Source: S2, incident report of 2026-12-18, and S1, platform description. Both are synthetic.
+    sources:
+    - title: 'S2: Fennimoor Deep Space, incident report of 2026-12-18. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The gateway cannot be reached from the internet, so the adversary needed a computer in the network of the university or in the laboratory.
+    - title: 'S2: Fennimoor Deep Space, incident report of 2026-12-18. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The small computer opened a session to the partner gateway, and the account partner-07 logged in from 192.0.2.77, session 3312.
+    - title: 'S2: Fennimoor Deep Space, incident report of 2026-12-18. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: It read 14 files with 1,385,300 bytes.
+    - title: 'S1: Fennimoor Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the company before 2026-12-12.'
+      url: ''
+      source: S1
+      passage: A recording of the packets of the laboratory network is kept for a short time only, and nobody looks at it.
+    - title: 'S1: Fennimoor Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the company before 2026-12-12.'
+      url: ''
+      source: S1
+      passage: Security Operations operates the accounts, the gateway and the logs.
+    target_refs:
+    - AST:DA:Data:01
+    target_type: TOE
+    source: synthetic
+  - eten: AN:DET:Detection Signature:00
+    short_name: Login not from the partner
+    description: 'A partner account reads files, and the login of the same session is not from the address of the partner. The rule needs two records, of the gateway and of the archive, and the number of the session connects them. In this incident, it gives the alert at 01:14, with the first file. The company has such a rule since 2026-12-18; the text of the rule here is a proposal and not operational. It covers AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S2, incident report, and S1, platform description. Both are synthetic.'
+    sources:
+    - title: 'S2: Fennimoor Deep Space, incident report of 2026-12-18. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: a rule gives an alarm when a partner account reads a file and the login of the same session did not come from an address of this partner
+    - title: 'S1: Fennimoor Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the company before 2026-12-12.'
+      url: ''
+      source: S1
+      passage: Nobody compares the two records.
+    target_refs:
+    - AST:DA:Data:01
+    target_type: TDM
+    source: synthetic
+    rule:
+      name: Login not from the partner
+      format: RootA with Elastic ES|QL
+      severity: high
+      text: |
+        name: Login not from the partner
+        details: 'Possible benign causes: a partner who visits the laboratory, a partner with a new address, or a partner whose address is not in the query. Known limits: the rule does not see an adversary at the partner''s own computer, and it is silent if the login record is missing. Required sources: RDS:01 and RDS:02, both Available. Index and field names are proposals. The query ran in a test Elasticsearch 9.5.9 on test records, and the rule was not made in Elastic.'
+        author: Proposed, not reviewed
+        severity: high
+        type: alert
+        class: behavioral
+        date: '2026-12-30'
+        detection:
+          language: elastic-esql-query
+          body: |-
+            FROM fennimoor-partner-access
+            | WHERE user.name LIKE "partner-*" AND event.action IN ("login", "read")
+            | EVAL own_address = COALESCE(user.name == "partner-07" AND source.ip == "198.51.100.20", false)
+            | EVAL other_login = CASE(event.action == "login" AND NOT own_address, 1, 0), read_time = CASE(event.action == "read", @timestamp, null)
+            | STATS other_logins = SUM(other_login), files = COUNT(read_time), first_file = MIN(read_time) BY user.name, session.id
+            | WHERE other_logins > 0 AND files > 0
+        logsource:
+          product: elastic
+          service: partner-access
+        references:
+        - AN:THR:Threat:00
+        - AN:ATT:Attack Path:00
+        - 'S2: Fennimoor Deep Space, incident report of 2026-12-18. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+        - 'S1: Fennimoor Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the company before 2026-12-12.'
+        tags: meteorstorm
+        version: '1.0'
+        meteorstorm:
+          pce: PCE:TE:Terrestrial:00
+          seg: SEG:GR:Ground:00
+          svc: SVC:DP:Data Plane:00
+          ast: AST:DA:Data:01
+          playbook: PB-00
+          an:
+            eten: AN:DET:Detection Signature:00
+            tdm: AST:DA:Data:01
+    playbook:
+      name: Login not from the partner
+      owner: Security Operations
+      steps:
+      - Compare the address and the program of the login with the last visits of the partner.
+      - Call the partner on a telephone number that the company already has.
+      - Close the session and the account.
+      - Block the port of the unknown computer, and keep its memory and its disk as evidence.
+      - Give the partner a new secret.
+      - Check that the files in the archive were not changed.
+      - Test the other eight devices that the stranger found.
+      - Security Operations starts the clock with the alarm, and tells the partner on the same day.
+      text: |
+        playbook: PB-00
+        name: Login not from the partner
+        covers: AN:DET:Detection Signature:00
+        tdm: AST:DA:Data:01
+        trigger: 'AN:DET:Detection Signature:00 on AST:DA:Data:01. Confidence: medium. One alert can be a partner on a visit, so it is one sign beside others. High confidence needs the answer of the partner. The first actions change nothing in the archive.'
+        roles:
+          accountable: Mission Lead
+          cyber: Security Operations
+          space: Satellite Operations
+        actions:
+        - id: ACT:00
+          stage: assess
+          domain: cyber
+          action: Compare the address and the program of the login with the last visits of the partner.
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:01
+          stage: assess
+          domain: cyber
+          action: Call the partner on a telephone number that the company already has.
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:02
+          stage: contain
+          domain: cyber
+          action: Close the session and the account.
+          element: AST:HW:Hardware:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:03
+          stage: contain
+          domain: cyber
+          action: Block the port of the unknown computer, and keep its memory and its disk as evidence.
+          element: AST:HW:Hardware:01
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:04
+          stage: recover
+          domain: cyber
+          action: Give the partner a new secret.
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:05
+          stage: recover
+          domain: cyber
+          action: Check that the files in the archive were not changed.
+          element: AST:DA:Data:01
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:06
+          stage: recover
+          domain: cyber
+          action: Test the other eight devices that the stranger found.
+          element: SVC:DP:Data Plane:01
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:07
+          stage: report
+          domain: cyber
+          action: Security Operations starts the clock with the alarm, and tells the partner on the same day.
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+  - eten: AN:RES:Resilience Measure:00
+    short_name: Only the partner's own files
+    description: 'Goal: Adapt, because the measure changes the platform so that the same path does not work twice. 1. A partner reaches only the partner''s own files. 2. Only a registered computer gets a connection in the laboratory. Withstand is rejected: the archive worked during the whole night, and the files still left. Recover is rejected: files that were taken do not come back. Anticipate is rejected as the goal, because a computer of the partner still has the opportunity. Recurrence, counted in threat, path and signature as target, as waypoint and as place of observation: Mission archive files 5, Partner gateway 2, Laboratory test computer 2. Lifecycle: reachable. Everything is on the ground and can be changed now. Cadence: phased. Now: part 1 is in operation since 2026-12-14, and part 2 since 2026-12-18 with a list of hardware addresses, which is a first step. Open: a check that a copied address does not pass. The report gives no date for it. Compensating control: each week, Security
+      Operations compares the laboratory network with the inventory, applied to Laboratory test service. Residual risk: a hardware address can be copied. Owner: Security Operations. Closed when a copied address gets no connection. Satellite Operations: the head of operations decides which files a partner needs. Satellite Design and Engineering: the engineers of the laboratory register each computer that they connect. The reports do not use these two names; the roles stand for them. It counters AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S2, lessons and decisions of the company, and S1, platform description. Both are synthetic.'
+    sources:
+    - title: 'S2: Fennimoor Deep Space, incident report of 2026-12-18. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: Since 2026-12-14 the gateway lets each partner reach only the partner's own files.
+    - title: 'S2: Fennimoor Deep Space, incident report of 2026-12-18. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: A list of hardware addresses is a first step, because a hardware address can be copied. Security Operations owns this risk.
+    - title: 'S2: Fennimoor Deep Space, incident report of 2026-12-18. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: Each week, Security Operations compares the laboratory network with the inventory, and each device has a person as its owner.
+    - title: 'S1: Fennimoor Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the company before 2026-12-12.'
+      url: ''
+      source: S1
+      passage: The head of operations decides about the antennas and the archive.
+    - title: 'S1: Fennimoor Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the company before 2026-12-12.'
+      url: ''
+      source: S1
+      passage: The account can also read the navigation files, because the gateway makes no difference between the files.
+    target_refs:
+    - AST:DA:Data:01
+    target_type: TRE
+    source: synthetic

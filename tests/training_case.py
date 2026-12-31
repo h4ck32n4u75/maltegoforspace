@@ -1,17 +1,34 @@
 """What the tests of the training companies share: the chain, the graphs, and what may not be in a folder."""
+import asyncio
 import importlib.util
 import struct
 import zipfile
 from pathlib import Path
 
-from mfs import chain as ch, harness
+from maltego.server import MaltegoGraph
+
+from mfs import chain as ch, harness, transforms as tf
 
 ALL = Path(__file__).resolve().parents[1] / "scenarios"
 EXAMPLES = ("192.0.2.", "198.51.100.", "203.0.113.")
 dot = lambda x: ".".join(map(str, x))
 
 
-def chain(folder, name, count, upto, graphs):
+class Context:
+    def __init__(self):
+        self.said = []
+        self.log = type("Log", (), {"inform": lambda _, x: self.said.append(x)})()
+
+
+def run(action, node):
+    """An action on one element, as it stands in the graph."""
+    graph, context = MaltegoGraph(), Context()
+    graph.add_entity(tf.entity_of(node))
+    asyncio.run(getattr(action, "__wrapped__", action)(graph, context))
+    return " ".join(context.said)
+
+
+def chain(folder, name, count, upto, graphs, detection=None):
     """0 faults, all elements, and the functions 01 to upto + 1. graphs: file, number of elements of this chain. The last one is the finished graph."""
     whole = {n.key: n for n in ch.find(name).nodes}
     assert len(whole) == count and not [f.text for f in ch.check(list(whole.values())) if f.fault] and not harness.check_chain(list(whole.values()), upto)
@@ -23,7 +40,12 @@ def chain(folder, name, count, upto, graphs):
             w = whole[n.key]
             assert (n.short_name, n.description, n.parents, n.targets) == (w.short_name, w.description, w.parents, w.targets)
     assert number == count
-    assert not [n for n in whole.values() if n.rule or n.playbook]
+    if detection:
+        node = next(n for n in chains[0].nodes if n.short_name == detection)
+        assert run(tf.show_rule, node).endswith(f"detection rule '{detection}'.")
+        assert f"playbook '{detection}'." in run(tf.show_playbook, node)
+    else:
+        assert not [n for n in whole.values() if n.rule or n.playbook]
 
 
 def graphs_are_what_the_program_makes(folder, out):
@@ -56,5 +78,5 @@ def clean(folder):
     assert captures
     for p in captures:
         found = {dot(x) for f in frames(p) if f[12:14] == b"\x08\x00" for x in (f[26:30], f[30:34])}
-        assert found and all(x.startswith(EXAMPLES) for x in found), (p.name, found)
+        assert found and all(x.startswith(EXAMPLES) or x in ("0.0.0.0", "255.255.255.255") for x in found), (p.name, found)
         assert all(f[6] & 2 and f[0] & 2 for f in frames(p)), p.name

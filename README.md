@@ -182,6 +182,9 @@ reports, two graphs, two packet captures, and a recording of the channel for ins
 The folder `scenarios/aldermoor-earth/` has one more hypothetical company: a satellite that heard a transmitter when no contact was planned. It has two
 simulated reports, two graphs, three packet captures, a pass plan, and two invented orbits for Gpredict.
 
+The folder `scenarios/fennimoor-deep-space/` has a hypothetical company with an unknown computer in its laboratory. It has two simulated
+reports, two graphs, two packet captures, an inventory, and the record of a switch.
+
 To make a chain of your own, copy the folder `aa22-076-satcom`, edit `scenarios.yaml`, and run:
 
 ```bash
