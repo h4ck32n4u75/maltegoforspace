@@ -1,0 +1,14 @@
+CALDERBECK SATELLITE NETWORKS, HYPOTHETICAL. ADDRESS SHEET, SIMULATED
+Management network of the provider
+  192.0.2.10      monitoring station (SNMP)
+  192.0.2.21      computer of the technicians
+Terminals
+  198.51.100.17   terminal 17, at the pumping station of Fellmere Water
+  198.51.100.42   terminal 42, at the site of another customer
+Fellmere Water, the customer
+  203.0.113.1     terminal 17, inside address, on the network of the pumping station
+  203.0.113.10    pump station computer
+  203.0.113.20    file server of the pumping station
+  203.0.113.200   office of the customer
+Rules: Terminals do not talk to each other. A person logs in to a terminal only from 192.0.2.0/24.
+SNMP, private part 32473 (reserved for examples): 17.1 is the signal quality, in tenths of a decibel. Below 60 the link starts to lose data.

@@ -185,6 +185,9 @@ simulated reports, two graphs, three packet captures, a pass plan, and two inven
 The folder `scenarios/fennimoor-deep-space/` has a hypothetical company with an unknown computer in its laboratory. It has two simulated
 reports, two graphs, two packet captures, an inventory, and the record of a switch.
 
+The folder `scenarios/calderbeck/` has a hypothetical company that connects its customers through satellite terminals. It has two simulated
+reports, one graph, two packet captures, a login log, an address sheet, and three rules for Suricata.
+
 To make a chain of your own, copy the folder `aa22-076-satcom`, edit `scenarios.yaml`, and run:
 
 ```bash

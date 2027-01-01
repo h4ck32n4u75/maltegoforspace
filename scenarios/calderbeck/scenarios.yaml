@@ -1,0 +1,359 @@
+# Calderbeck Satellite Networks, a hypothetical company for training. SYNTHETIC: nothing here is real.
+# An example for training.
+# Why these types (taxonomy, version 3):
+# - AST:DA:Data:00: "Information generated, processed, or consumed by the platform." Reason: the account is a stored record that the terminal reads to permit a login; it runs nothing.
+# - SVC:CP:Control Plane:00: "Services for managing and orchestrating platform control functions." Reason: it lets technicians change the settings of a terminal.
+# - SVC:DP:Data Plane:01: "Services for managing and orchestrating mission product functions." Reason: it keeps files and gives them out; it does not control the platform.
+# - AST:HW:Hardware:00: "Physical components supporting platform operations." Reason: "A terminal is a satellite antenna with its equipment".
+# - SEG:LI:Link:00: "Services and assets enabling platform communications across signal paths." Reason: the satellite belongs to another company and is not in scope; the terminals are the ends of the link.
+
+scenarios:
+- name: Calderbeck terminal 17 (training)
+  tlp: tlp:clear
+  pces:
+  - eten: PCE:TE:Terrestrial:00
+    short_name: Calderbeck sites on land
+    description: The zone on land where Calderbeck Satellite Networks runs its hub and where the terminals of its customers stand; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Calderbeck Satellite Networks, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: The hub is on land. The terminals stand on land at the sites of the customers.
+    segments:
+    - eten: SEG:GR:Ground:00
+      short_name: Hub
+      description: The enclave of services and assets for the management of all terminals.
+      sources:
+      - title: 'S1: Calderbeck Satellite Networks, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+        url: ''
+        source: S1
+        passage: The hub is the central station. All traffic of the terminals goes through it.
+      services:
+      - eten: SVC:CP:Control Plane:00
+        short_name: Terminal management
+        description: The service that lets technicians log in to a terminal and change its settings.
+        sources:
+        - title: 'S1: Calderbeck Satellite Networks, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+          url: ''
+          source: S1
+          passage: Terminal management lets technicians log in to a terminal with Telnet and change its settings.
+        assets:
+        - eten: AST:DA:Data:00
+          short_name: Backup account
+          description: The stored account named backup on terminal 17, left from the installation.
+          sources:
+          - title: 'S1: Calderbeck Satellite Networks, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: Each terminal also has an account with the name backup from the day of its installation.
+          - title: 'S2: Calderbeck Satellite Networks, incident report of 2026-11-18. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S2
+            passage: Terminal 17 accepted a login with the account backup from 198.51.100.42.
+    - eten: SEG:LI:Link:00
+      short_name: Customer links
+      description: The enclave of services and assets that connects the hub with the sites of the customers.
+      sources:
+      - title: 'S1: Calderbeck Satellite Networks, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+        url: ''
+        source: S1
+        passage: Calderbeck Satellite Networks connects customers in remote places with their offices by satellite.
+      services:
+      - eten: SVC:DP:Data Plane:00
+        short_name: Customer connection
+        description: The service that carries the data of a customer between its site and its office.
+        sources:
+        - title: 'S1: Calderbeck Satellite Networks, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+          url: ''
+          source: S1
+          passage: The customer connection carries the data of a customer between its site and its office.
+        assets:
+        - eten: AST:HW:Hardware:00
+          short_name: Terminal 17
+          description: The physical satellite terminal at the pumping station of Fellmere Water, 198.51.100.17.
+          sources:
+          - title: 'S1: Calderbeck Satellite Networks, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: A terminal is a satellite antenna with its equipment.
+          - title: 'S1: Calderbeck Satellite Networks, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: Terminal 17 (198.51.100.17) stands at the pumping station of Fellmere Water.
+    - eten: SEG:US:User:00
+      short_name: Pumping station network
+      description: The enclave of the customer behind terminal 17.
+      sources:
+      - title: 'S1: Calderbeck Satellite Networks, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+        url: ''
+        source: S1
+        passage: User segment. The pumping station of Fellmere Water, hypothetical, has a pump station computer (203.0.113.10)
+      services:
+      - eten: SVC:DP:Data Plane:01
+        short_name: Station file service
+        description: The service that keeps the files of the pumping station and gives them to users and to the maintenance access.
+        sources:
+        - title: 'S1: Calderbeck Satellite Networks, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+          url: ''
+          source: S1
+          passage: The station file service keeps the files of the pumping station and gives them out with FTP.
+        assets:
+        - eten: AST:HW:Hardware:01
+          short_name: File server
+          description: The physical server of the customer, 203.0.113.20, which accepts the maintenance access of the provider.
+          sources:
+          - title: 'S1: Calderbeck Satellite Networks, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: It also has a file server (203.0.113.20) with drawings, maintenance plans and photos of the station.
+          - title: 'S1: Calderbeck Satellite Networks, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: terminal 17 stores a password for the file server, for the account calderbeck-maint
+        - eten: AST:DA:Data:01
+          short_name: Station files
+          description: The stored drawings, maintenance plan and photos of the pumping station.
+          sources:
+          - title: 'S2: Calderbeck Satellite Networks, incident report of 2026-11-18. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S2
+            passage: pump-drawings.zip (352000 bytes), maintenance-plan.pdf (338000 bytes) and site-photos.zip (346000 bytes)
+  analytics:
+  - eten: AN:THR:Threat:00
+    short_name: Use of the backup account
+    description: 'An unknown adversary used the backup account of terminal 17 from the address of terminal 42 and copied three files. Assessed capability: can guess or obtain a password, and use the commands of the terminal. Confidence: high for the login, because the hub recording, packets 243 to 1226, and the log of terminal 17 agree. Who the adversary is stays unknown. Excluded: a broken terminal that repeats its data. Gate: it is not adversary activity, and the recording shows two repeats in the whole day. Excluded: a technician. Gate: it is not adversary activity, and the work plan has no visit in the night. Coverage: Hub; thin for Customer links and Pumping station network, which have no threat of their own. Source: S2, incident report of 2026-11-18, with the hub recording, the site recording and the log of terminal 17, and S1, platform description. All are synthetic.'
+    sources:
+    - title: 'S2: Calderbeck Satellite Networks, incident report of 2026-11-18. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: An unknown adversary logged in to terminal 17 with the backup account from the address of terminal 42.
+    - title: 'S2: Calderbeck Satellite Networks, incident report of 2026-11-18. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The adversary had the correct password of the account backup.
+    - title: 'S2: Calderbeck Satellite Networks, incident report of 2026-11-18. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: TCP repeated two packets in the whole day
+    - title: 'S2: Calderbeck Satellite Networks, incident report of 2026-11-18. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The work plan has no visit in the night, and the login did not come from the management network.
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:ATT:Attack Path:00
+    short_name: Terminal to file server
+    description: |-
+      Waypoints: AST:HW:Hardware:00 Terminal 17, then AST:HW:Hardware:01 File server, then AST:DA:Data:01 Station files. Entry: the adversary must log in to the terminal from the address of another terminal. RDS:00 and RDS:01 observe it. Next: the adversary must open the file service with the maintenance access that is stored in the terminal. RDS:02 observes it. Objective: the adversary must send the three files out through the terminal. RDS:01 observes it.
+      RDS:00 | Login record of the terminal with account and source address | observed on Backup account | Partial: it stays on the terminal, and nobody collects it.
+      RDS:01 | Connection record at the hub | observed on Terminal 17 | Available.
+      RDS:02 | Login record of the file server | observed on File server | unassessed: the customer has not answered. Owner: Fellmere Water.
+      RSS: empty list, no step changes the radio signal. Confidence: high for each waypoint, because the recordings and the log agree. Source: S2, incident report of 2026-11-18, with the hub recording, the site recording and the log of terminal 17, and S1, platform description. All are synthetic.
+    sources:
+    - title: 'S2: Calderbeck Satellite Networks, incident report of 2026-11-18. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: Three files went from the file server to terminal 17, and from there to 198.51.100.42
+    - title: 'S1: Calderbeck Satellite Networks, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: The hub keeps a record of each connection, and the Security Operations Center receives it.
+    - title: 'S1: Calderbeck Satellite Networks, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: 'Each terminal writes a login log, which stays on the terminal: nobody collects it.'
+    - title: 'S1: Calderbeck Satellite Networks, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: The customer has not said if the server keeps a login record.
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:DET:Detection Signature:00
+    short_name: Login not from management
+    description: 'An accepted login on a terminal with the backup account, or from an address outside the management network, or without an address. Not operational: a proposal. It covers AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S2, incident report of 2026-11-18, with the hub recording, the site recording and the log of terminal 17, and S1, platform description. All are synthetic.'
+    sources:
+    - title: 'S1: Calderbeck Satellite Networks, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: A person logs in to a terminal only from the management network.
+    - title: 'S1: Calderbeck Satellite Networks, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: 'Each terminal writes a login log, which stays on the terminal: nobody collects it.'
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TDM
+    source: synthetic
+    rule:
+      name: Login not from management
+      format: RootA with Elastic ES|QL
+      severity: high
+      text: |
+        name: Login not from management
+        details: 'Possible benign cause: a technician who works at the site of a customer. A record without a source address gives an alert too, so that it is not missed. State of the source: Partial. The login record stays on the terminal and must first be sent to Security Operations. What the rule cannot see: the file server, which files were copied, how the password was found, and a login on a terminal that sends no record. Index and field names are proposals. Each correction of the query was run in a test Elasticsearch with synthetic records, but not this full text. The rule was not installed and not run on real logs.'
+        author: Proposed, not reviewed
+        severity: high
+        type: alert
+        class: behavioral
+        date: '2026-12-30'
+        detection:
+          language: elastic-esql-query
+          body: FROM calderbeck-terminal-login METADATA _id | WHERE event.outcome == "success" AND (user.name == "backup" OR NOT CIDR_MATCH(source.ip, "192.0.2.0/24") OR source.ip IS NULL) | KEEP @timestamp, user.name, source.ip, host.name, _id
+        logsource:
+          product: elastic
+          service: terminal-login
+        references:
+        - AN:THR:Threat:00
+        - AN:ATT:Attack Path:00
+        - 'S2: Calderbeck Satellite Networks, incident report of 2026-11-18. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+        - 'S1: Calderbeck Satellite Networks, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        tags: meteorstorm
+        version: '1.0'
+        meteorstorm:
+          pce: PCE:TE:Terrestrial:00
+          seg: SEG:GR:Ground:00
+          svc: SVC:CP:Control Plane:00
+          ast: AST:DA:Data:00
+          playbook: PB-00
+          an:
+            eten: AN:DET:Detection Signature:00
+            tdm: AST:DA:Data:00
+    playbook:
+      name: Login not from management
+      owner: Security Operations
+      steps:
+      - Save the hub recording and the log of the terminal in a safe place. Do not restart the terminal first.
+      - Compare account, time and source address with the work plan of the technicians.
+      - Disable the backup account on the terminal and end its session.
+      - Delete the stored password for the file server from the terminal.
+      - Call the customer at once, and ask the customer to close the maintenance access on the file server.
+      - Compare the settings of the terminal with the approved copy, and load the approved copy if they differ.
+      - Security Operations tells the customer which files were copied. Security Operations starts the clock when the company becomes aware, and sends the report within 24 hours.
+      text: |
+        playbook: PB-00
+        name: Login not from management
+        covers: AN:DET:Detection Signature:00
+        tdm: AST:DA:Data:00
+        trigger: 'AN:DET:Detection Signature:00 on AST:DA:Data:00. Confidence: medium. The login is outside the rules of the address sheet, but a technician can work at the site of a customer. High confidence needs the work plan and the hub recording. The files left in less than two minutes, so the first actions do not wait for a complaint.'
+        roles:
+          accountable: Mission Lead
+          cyber: Security Operations
+          space: Satellite Operations
+        actions:
+        - id: ACT:00
+          stage: assess
+          domain: cyber
+          action: Save the hub recording and the log of the terminal in a safe place. Do not restart the terminal first.
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:01
+          stage: assess
+          domain: cyber
+          action: Compare account, time and source address with the work plan of the technicians.
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:02
+          stage: contain
+          domain: cyber
+          action: Disable the backup account on the terminal and end its session.
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:03
+          stage: contain
+          domain: cyber
+          action: Delete the stored password for the file server from the terminal.
+          element: AST:HW:Hardware:00
+          why: 'Cyber: it removes a password, and the connection of the customer stays as it is.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:04
+          stage: contain
+          domain: cyber
+          action: Call the customer at once, and ask the customer to close the maintenance access on the file server.
+          element: AST:HW:Hardware:01
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:05
+          stage: recover
+          domain: space
+          action: Compare the settings of the terminal with the approved copy, and load the approved copy if they differ.
+          element: AST:HW:Hardware:00
+          why: 'Space: it interrupts the satellite connection of the customer.'
+          reversibility: disruptive
+          level: collaborative
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c:
+            - Security Operations
+            i:
+            - Mission Lead
+        - id: ACT:06
+          stage: report
+          domain: cyber
+          action: Security Operations tells the customer which files were copied. Security Operations starts the clock when the company becomes aware, and sends the report within 24 hours.
+          element: AST:DA:Data:01
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+  - eten: AN:RES:Resilience Measure:00
+    short_name: Remove the backup accounts
+    description: 'Goal: Anticipate, because the measure removes the opportunity before the adversary acts. Remove the backup account from every terminal, and accept a login only from the management network. Withstand is rejected: nothing has to continue under this attack. Recover is rejected: it acts only afterwards. Adapt is rejected: the way in is known and can be removed now. Recurrence, counted in threat, path and signature as target, as waypoint and as place of observation: Backup account 4, Terminal 17 2, File server 2, Station files 1. Lifecycle: reachable. Cadence: in-force, it can be installed this quarter. Satellite Operations: remove the account from every terminal and set the rule for the source address. Satellite Design and Engineering: a new terminal leaves the installation without this account. It counters AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source also: AA22-076A, remove terminated or unnecessary accounts. Source: S2, incident report of 2026-11-18, with the hub recording,
+      the site recording and the log of terminal 17, and S1, platform description. All are synthetic.'
+    sources:
+    - title: 'S2: Calderbeck Satellite Networks, incident report of 2026-11-18. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The account backup is removed from every terminal. The terminals accept a login only from the management network.
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TRE
+    source: synthetic

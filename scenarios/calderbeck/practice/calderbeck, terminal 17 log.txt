@@ -1,0 +1,20 @@
+CALDERBECK SATELLITE NETWORKS, HYPOTHETICAL. SIMULATED LOG OF TERMINAL 17, 2026-11-18
+2026-11-18 01:58:05 UTC  login refused   account admin     from 198.51.100.42
+2026-11-18 01:58:11 UTC  login refused   account admin     from 198.51.100.42
+2026-11-18 01:58:16 UTC  login refused   account operator  from 198.51.100.42
+2026-11-18 01:58:55 UTC  login refused   account operator  from 198.51.100.42
+2026-11-18 01:59:01 UTC  login refused   account service   from 198.51.100.42
+2026-11-18 01:59:06 UTC  login refused   account service   from 198.51.100.42
+2026-11-18 01:59:45 UTC  login refused   account backup    from 198.51.100.42
+2026-11-18 01:59:51 UTC  login refused   account backup    from 198.51.100.42
+2026-11-18 01:59:56 UTC  login refused   account backup    from 198.51.100.42
+2026-11-18 02:02:35 UTC  login accepted  account backup    from 198.51.100.42
+2026-11-18 02:02:42 UTC  command get 203.0.113.20 pump-drawings.zip  account backup
+2026-11-18 02:02:47 UTC  command put 198.51.100.42 pump-drawings.zip  account backup
+2026-11-18 02:03:18 UTC  command get 203.0.113.20 maintenance-plan.pdf  account backup
+2026-11-18 02:03:23 UTC  command put 198.51.100.42 maintenance-plan.pdf  account backup
+2026-11-18 02:03:54 UTC  command get 203.0.113.20 site-photos.zip  account backup
+2026-11-18 02:03:59 UTC  command put 198.51.100.42 site-photos.zip  account backup
+2026-11-18 02:04:30 UTC  logout          account backup    from 198.51.100.42
+2026-11-18 09:30:04 UTC  login accepted  account tech-07   from 192.0.2.21
+2026-11-18 09:30:09 UTC  logout          account tech-07   from 192.0.2.21

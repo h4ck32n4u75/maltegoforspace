@@ -1,0 +1,6 @@
+# Practice rules for video 11. Simulated data. Run with Suricata 8.0.8 on 2026-12-30 on the file below (read from a file, -k none).
+# Result on 'calderbeck, hub, terminal 17.pcap': rule 1 ten alerts, rule 2 four alerts, rule 3 one alert.
+# Rule 3 needs no_stream: without it, Suricata looks at the joined text of a conversation and not at each packet, and the count stays below 5.
+alert tcp 198.51.100.0/24 any -> 198.51.100.0/24 any (msg:"Terminal to terminal traffic"; flow:to_server; flags:S; sid:1100001; rev:2;)
+alert tcp !192.0.2.0/24 any -> 198.51.100.0/24 23 (msg:"Telnet to a terminal, not from management"; flow:to_server; flags:S; sid:1100002; rev:2;)
+alert tcp 198.51.100.0/24 23 -> any any (msg:"Many refused logins on a terminal"; flow:to_client,no_stream; content:"Login incorrect"; threshold:type both, track by_dst, count 5, seconds 120; sid:1100003; rev:2;)
