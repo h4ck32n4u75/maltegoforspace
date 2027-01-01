@@ -225,6 +225,9 @@ The folder `scenarios/ostlemere-orbital/` has a hypothetical satellite operator.
 error, and it is not the file that was released. It has two simulated reports, three graphs, two packet captures, and a small program
 that puts the sent file together.
 
+The folder `scenarios/corrieshaw/` has a hypothetical company with a balloon in near space that carries a phone network. The phones lose
+their connection every ten minutes. It has two simulated reports, three graphs, and three packet captures.
+
 To make a chain of your own, copy the folder `aa22-076-satcom`, edit `scenarios.yaml`, and run:
 
 ```bash

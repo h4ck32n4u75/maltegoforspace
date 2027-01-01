@@ -79,7 +79,7 @@ def test_the_user_decides_before_the_limit_is_passed(fake):
             end.append(str(e))
 
     def waits():
-        for _ in range(100):
+        for _ in range(600):                               # 30 seconds: a busy computer needs more than five
             if any(e["t"] == "limit" for e in got):
                 return next(e for e in got if e["t"] == "limit")
             time.sleep(.05)

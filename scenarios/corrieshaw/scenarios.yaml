@@ -1,0 +1,491 @@
+# Corrieshaw Stratospheric lost phone connections (training). SYNTHETIC: a hypothetical company for training. No fact here is real.
+# An example for training.
+# One root is one chain.
+# Why these types (taxonomy, version 3):
+# - PCE:AE:Aerial:00: "Atmospheric operational zones spanning low-altitude, high-altitude, and near-space regions." Reason: the balloon "floats at a height of 24 kilometers" on air, "below every orbit", and the published definition names near space.
+# - SEG:NE:Near Space:00: "Aerial services and assets above high altitude and below orbital regions." Reason: 24 kilometers is "far above the height of airliners and below every orbit".
+# - SVC:DP:Data Plane:01: "Services for managing and orchestrating mission product functions." Reason: it "calculates the quality of the network"; it does not control the balloon or the base station.
+# - AST:DA:Data:00: "Information generated, processed, or consumed by the platform." Reason: it is "one table with the tunnel numbers of each connected phone": stored information.
+# - AST:HW:Hardware:00: "Physical components supporting platform operations." Reason: the radio equipment; its software has an element of its own, because the report names both.
+# Left out, with the reason:
+# - the network sensor and the management computer: report 1 names no service for them. The sensor stands in the path as the origin of a record.
+# - the support relay: the maker of the server operates it.
+# - the navigation satellites: "Corrieshaw does not operate these satellites."
+# - the session at 17:52:40: a candidate for a second threat, not confirmed. It would need a chain of its own.
+
+scenarios:
+- name: Corrieshaw Stratospheric lost phone connections (training)
+  tlp: tlp:clear
+  pces:
+  - eten: PCE:AE:Aerial:00
+    short_name: Near-space zone above the valley
+    description: The atmospheric zone at a height of 24 kilometers above the valley, below every orbit, where the balloon floats; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+      url: ''
+      source: S1
+      passage: The balloon floats at a height of 24 kilometers, far above the height of airliners and below every orbit.
+      standing: Confirmed
+    segments:
+    - eten: SEG:NE:Near Space:00
+      short_name: Balloon enclave
+      description: The enclave of services and assets on the balloon in near space, with the base station.
+      sources:
+      - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+        url: ''
+        source: S1
+        passage: The balloon carries the base station with its software and the balloon end of the backhaul radio link.
+        standing: Confirmed
+      services:
+      - eten: SVC:DP:Data Plane:00
+        short_name: Mobile data
+        description: The service that carries the data of the phones between the valley and the core gateway.
+        sources:
+        - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+          url: ''
+          source: S1
+          passage: The mobile data service carries the data of the phones between the valley and the core gateway.
+          standing: Confirmed
+        additional_parents:
+        - SEG:LI:Link:00
+        - SEG:GR:Ground:00
+        - SEG:GR:Ground:01
+        - SEG:US:User:00
+        assets:
+        - eten: AST:DA:Data:00
+          short_name: Tunnel records
+          description: The stored table on the base station with the tunnel numbers of each connected phone; without its record, a phone has no connection.
+          sources:
+          - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+            url: ''
+            source: S1
+            passage: 'It keeps the tunnel records: one table with the tunnel numbers of each connected phone.'
+            standing: Confirmed
+          - title: 'S2: Corrieshaw Stratospheric, incident report of 2026-11-18. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S2
+            passage: The base station deleted the record of this tunnel.
+            standing: Confirmed
+        - eten: AST:HW:Hardware:00
+          short_name: Base station
+          description: The physical base station of the mobile network (LTE) on the balloon, address 198.51.100.20.
+          sources:
+          - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+            url: ''
+            source: S1
+            passage: The base station speaks to the phones over the LTE radio signal.
+            standing: Confirmed
+          - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+            url: ''
+            source: S1
+            passage: 'Base station: 198.51.100.20.'
+            standing: Confirmed
+        - eten: AST:HW:Hardware:02
+          short_name: Security gateway
+          description: The physical gateway in the ground station, address 192.0.2.2, that encrypts what goes up to the balloon and decrypts what comes down.
+          sources:
+          - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+            url: ''
+            source: S1
+            passage: In the other direction, the security gateway encrypts and the base station decrypts.
+            standing: Confirmed
+          - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+            url: ''
+            source: S1
+            passage: 'Security gateway: 192.0.2.2, hardware address 02:00:00:00:00:02.'
+            standing: Confirmed
+        - eten: AST:HW:Hardware:03
+          short_name: Switch
+          description: The physical switch that connects the devices of the room.
+          sources:
+          - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+            url: ''
+            source: S1
+            passage: The switch connects the devices of the room.
+            standing: Confirmed
+          additional_parents:
+          - SVC:DP:Data Plane:01
+        - eten: AST:HW:Hardware:04
+          short_name: Station router
+          description: The physical router, address 192.0.2.1, hardware address 02:00:00:00:00:01, the only way from the room to the core gateway and to the internet.
+          sources:
+          - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+            url: ''
+            source: S1
+            passage: The station router is the only way from the room to the core gateway and to the internet.
+            standing: Confirmed
+          - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+            url: ''
+            source: S1
+            passage: 'Station router: 192.0.2.1, hardware address 02:00:00:00:00:01.'
+            standing: Confirmed
+        - eten: AST:HW:Hardware:06
+          short_name: Core gateway
+          description: The physical core gateway of the mobile operator, address 203.0.113.10, at the other end of the tunnels.
+          sources:
+          - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+            url: ''
+            source: S1
+            passage: 'Core gateway of the mobile operator: 203.0.113.10.'
+            standing: Confirmed
+        - eten: AST:SW:Software:00
+          short_name: Base station software
+          description: The software of the base station, which deletes the record of a tunnel at once when a message says that the tunnel does not exist at the other end.
+          sources:
+          - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+            url: ''
+            source: S1
+            passage: When a message says that a tunnel does not exist at the other end, the base station deletes the record of this tunnel at once.
+            standing: Confirmed
+        - eten: AST:SI:Signal:00
+          short_name: Backhaul radio signal
+          description: The transmitted radio signal between the balloon and the ground station, encrypted with IPsec.
+          sources:
+          - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+            url: ''
+            source: S1
+            passage: Its first part is the backhaul radio link, from the balloon to the ground station.
+            standing: Confirmed
+        - eten: AST:SI:Signal:01
+          short_name: LTE radio signal
+          description: The transmitted radio signal between the base station and the phones.
+          sources:
+          - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+            url: ''
+            source: S1
+            passage: The base station speaks to the phones over the LTE radio signal.
+            standing: Confirmed
+      - eten: SVC:CP:Control Plane:00
+        short_name: Flight control
+        description: The service that keeps the balloon near its planned place.
+        sources:
+        - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+          url: ''
+          source: S1
+          passage: The flight control service keeps the balloon near its planned place.
+          standing: Confirmed
+        assets:
+        - eten: AST:HW:Hardware:01
+          short_name: Balloon
+          description: The physical balloon that carries the base station and has a planned place above the valley.
+          sources:
+          - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+            url: ''
+            source: S1
+            passage: It has a planned place above the valley.
+            standing: Confirmed
+    - eten: SEG:LI:Link:00
+      short_name: Backhaul
+      description: 'The enclave of the path between the base station and the core gateway: first a radio link, then the ground station, then a cable.'
+      sources:
+      - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+        url: ''
+        source: S1
+        passage: The path between the base station and the core gateway is called the backhaul.
+        standing: Confirmed
+      additional_parents:
+      - PCE:TE:Terrestrial:00
+      - PCE:TE:Terrestrial:01
+  - eten: PCE:TE:Terrestrial:00
+    short_name: Land of valley and station
+    description: The land zone of the valley and of the ground station near it; the place is invented and is not given, and the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+      url: ''
+      source: S1
+      passage: The ground station of Corrieshaw is on land, near the valley.
+      standing: Confirmed
+    segments:
+    - eten: SEG:GR:Ground:00
+      short_name: Ground station enclave
+      description: The enclave of services and assets in the one locked room of the ground station.
+      sources:
+      - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+        url: ''
+        source: S1
+        passage: The equipment is in one locked room.
+        standing: Confirmed
+      services:
+      - eten: SVC:DP:Data Plane:01
+        short_name: Network measuring
+        description: The service that calculates the quality of the network.
+        sources:
+        - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+          url: ''
+          source: S1
+          passage: The network measuring service calculates the quality of the network.
+          standing: Confirmed
+        assets:
+        - eten: AST:HW:Hardware:05
+          short_name: Measuring server
+          description: The physical server, address 192.0.2.50, hardware address 02:00:00:00:00:50, that gets a copy of all traffic and calculates how good the network is. Its management connection can send.
+          sources:
+          - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+            url: ''
+            source: S1
+            passage: The measuring server gets a copy of all traffic between the security gateway and the station router, and calculates how good the network is.
+            standing: Confirmed
+          - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+            url: ''
+            source: S1
+            passage: 'Measuring server: 192.0.2.50, hardware address 02:00:00:00:00:50.'
+            standing: Confirmed
+    - eten: SEG:US:User:00
+      short_name: Phones of the valley
+      description: The enclave of the phones in the valley, which have no other network.
+      sources:
+      - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+        url: ''
+        source: S1
+        passage: The phones of the valley have no other network.
+        standing: Confirmed
+  - eten: PCE:TE:Terrestrial:01
+    short_name: Land of the mobile operator
+    description: The land zone with the building of the mobile operator, where the core gateway is; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+      url: ''
+      source: S1
+      passage: The core gateway is on land, in a building of the mobile operator.
+      standing: Confirmed
+    segments:
+    - eten: SEG:GR:Ground:01
+      short_name: Core gateway enclave
+      description: The external enclave of the mobile operator with the core gateway. Corrieshaw does not operate it, and the inside of the core network is not described.
+      sources:
+      - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+        url: ''
+        source: S1
+        passage: A true packet of the core gateway arrives in the room through the station router.
+        standing: Confirmed
+  analytics:
+  - eten: AN:THR:Threat:00
+    short_name: False tunnel errors
+    description: 'An unknown adversary, on the measuring server, tells the base station in the name of the core gateway that its tunnels do not exist. Target: AST:DA:Data:00 Tunnel records, because each false message names one of these records and the base station deletes it. Assessed capability: use of the measuring server in the locked room, and sending of GTP Error Indications with the address of the core gateway. Effect: from 19:30 to 20:50 on 2026-11-18, every ten minutes, all phones in the valley lost their data connection for some seconds. Confidence: High for the event and for the target, because the recording shows the messages and the counter of the mobile operator, a second company, shows that the core gateway sent none. No confidence is given for the identity or the purpose of the adversary: they are not known. Excluded: the wind. Gate: it has no actor, and the balloon link lost no packet. Excluded: a fault of the core gateway. Gate: it is not adversary activity, the gateway
+      continued to use the tunnels, and its counter shows no error. Excluded: a fault of the measuring server. Gate: it is not adversary activity, and its software has no function that sends tunnel messages. Excluded: a mistake or a test. Gate: none was planned, and nobody was in the room. Second candidate, not confirmed: the unexplained session on the measuring server at 17:52:40. If it is confirmed, it needs a chain of its own, because it is directed against a different element. Coverage: Balloon enclave, Backhaul, Ground station enclave; thin for Phones of the valley and Core gateway enclave, where the reports show only the effect and the counter. Source: S2, incident report of 2026-11-18, and S1, platform description. Both are synthetic.'
+    sources:
+    - title: 'S2: Corrieshaw Stratospheric, incident report of 2026-11-18. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The measuring server in the ground station sent them to the base station in the name of the core gateway.
+      standing: Confirmed
+    - title: 'S2: Corrieshaw Stratospheric, incident report of 2026-11-18. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The base station believed them and deleted its tunnel records.
+      standing: Confirmed
+    - title: 'S2: Corrieshaw Stratospheric, incident report of 2026-11-18. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The core gateway had sent no tunnel error (Error Indication) on that evening.
+      standing: Confirmed
+    - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+      url: ''
+      source: S1
+      passage: Without its record, a phone has no connection.
+      standing: Confirmed
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:ATT:Attack Path:00
+    short_name: Server to tunnel records path
+    description: |-
+      Waypoints: AST:HW:Hardware:05 Measuring server, then AST:HW:Hardware:02 Security gateway, then AST:DA:Data:00 Tunnel records. Entry: at the measuring server, the adversary must send in the name of another device. RDS:02 can show who used the server. Next: at the security gateway, the adversary must hand over the false message from the room, with the wrong hardware address. RDS:01 observes it. Objective: at the tunnel records, the adversary must make the base station delete them, while the core gateway still uses the tunnels. RDS:00 observes it. RDS:00 | Counters of the base station: lost packets, signal of the phones, received messages | observed on Base station | Available: Security Operations receives these counters.
+      RDS:01 | Recording of the network sensor, clear side | observed on Security gateway | Partial: the sensor records all packets, but the message type, the internet address and the hardware address do not arrive as a record.
+      RDS:02 | Login record of the support relay | observed on Measuring server | unassessed. Owner: the maker of the measuring server. Next step: ask.
+      RSS: empty list. Nothing that this adversary did changed a radio signal. Confidence: High for the first and the second waypoint, because the recording shows them. Medium for the third, because the deleted records are seen only through their effect, the true error messages of the base station. Source: S2, incident report of 2026-11-18, and S1, platform description. Both are synthetic.
+    sources:
+    - title: 'S2: Corrieshaw Stratospheric, incident report of 2026-11-18. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The security gateway had encrypted the false messages together with the true ones, because they came from the clear side.
+      standing: Confirmed
+    - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+      url: ''
+      source: S1
+      passage: The record of the network sensor is Partial, because the three fields are missing.
+      standing: Confirmed
+    - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+      url: ''
+      source: S1
+      passage: For the login record of the relay, no state was given.
+      standing: Confirmed
+    - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+      url: ''
+      source: S1
+      passage: the counters of the base station are Available
+      standing: Confirmed
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:DET:Detection Signature:00
+    short_name: Core gateway error, wrong sender
+    description: 'The rule looks for every Error Indication that carries the address of the core gateway, but does not come from the hardware address of the station router. Not operational: a proposal. It needs three fields that Security Operations does not receive yet, so today it cannot raise an alert. It covers AN:THR:Threat:00 False tunnel errors and AN:ATT:Attack Path:00 Server to tunnel records path. Source: S2, incident report of 2026-11-18, and S1, platform description. Both are synthetic.'
+    sources:
+    - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+      url: ''
+      source: S1
+      passage: The network sensor records all packets on the clear side of the security gateway and on the management connection of the measuring server.
+      standing: Confirmed
+    - title: 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+      url: ''
+      source: S1
+      passage: A true packet of the core gateway arrives in the room through the station router.
+      standing: Confirmed
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TDM
+    source: synthetic
+    rule:
+      name: Core gateway error, wrong sender
+      format: RootA with Elastic ES|QL
+      severity: high
+      text: |
+        name: Core gateway error, wrong sender
+        details: 'Possible benign causes: a replaced station router. Then the rule needs the new hardware address, or it raises an alert for a true message. Known limits: 1. The place of the sensor: on the radio side every packet is encrypted, and there the rule sees nothing. 2. The hardware address: an adversary who also forges that address does not raise this alert. For these cases, compare by hand: an error for a tunnel, and in the next second more traffic of the same gateway to the same phone. 3. Time: the rule cannot save the first failure. The rule does not count errors, because a true gateway also sends many of them after a restart. Required source: RDS:01, Partial: the message type, the address and the hardware address must first be sent as a record. Index and field names are proposals. The query ran in a test Elasticsearch 9.5.9 on test records, and the rule was not made in Elastic.'
+        author: Proposed, not reviewed
+        severity: high
+        type: alert
+        class: behavioral
+        date: '2026-12-30'
+        detection:
+          language: elastic-esql-query
+          body: |-
+            FROM logs-sensor.gtp-*
+            | WHERE gtp.message_type == 26 AND source.ip == "203.0.113.10" AND (source.mac != "02-00-00-00-00-01" OR source.mac IS NULL)
+        logsource:
+          product: elastic
+          service: network-sensor
+        references:
+        - AN:THR:Threat:00
+        - AN:ATT:Attack Path:00
+        - 'S2: Corrieshaw Stratospheric, incident report of 2026-11-18. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+        - 'S1: Corrieshaw Stratospheric, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was on 2026-11-18 at 19:30.'
+        tags: meteorstorm
+        version: '1.0'
+        meteorstorm:
+          pce: PCE:AE:Aerial:00
+          seg: SEG:NE:Near Space:00
+          svc: SVC:DP:Data Plane:00
+          ast: AST:DA:Data:00
+          playbook: PB-00
+          an:
+            eten: AN:DET:Detection Signature:00
+            tdm: AST:DA:Data:00
+    playbook:
+      name: Core gateway error, wrong sender
+      owner: Security Operations
+      steps:
+      - Compare the hardware address of the errors with the hardware address of the station router.
+      - 'Ask the mobile operator for the counter of its core gateway: did it send an Error Indication?'
+      - Separate the measuring server from the network, but do not switch it off, because the memory of a running computer is evidence. The phones keep their connection, and only the quality reports stop.
+      - The network team checks at the next two times, ten minutes apart, that the failures do not come and that the tunnel records stay. Only then does it say that the network is back.
+      - Security Operations writes down the recordings, the counter and what is not known, and starts the 24-hour clock when the company becomes aware.
+      text: |
+        playbook: PB-00
+        name: Core gateway error, wrong sender
+        covers: AN:DET:Detection Signature:00
+        tdm: AST:DA:Data:00
+        trigger: 'AN:DET:Detection Signature:00 on AST:DA:Data:00. Confidence: medium. One message with the wrong hardware address is enough, because every true packet of the core gateway arrives through the station router. It is not high, because a replaced router looks the same. High confidence needs the counter of the mobile operator.'
+        roles:
+          accountable: Mission Lead
+          cyber: Security Operations
+          space: Satellite Operations
+        actions:
+        - id: ACT:00
+          stage: assess
+          domain: cyber
+          action: Compare the hardware address of the errors with the hardware address of the station router.
+          element: AST:HW:Hardware:04
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:01
+          stage: assess
+          domain: cyber
+          action: 'Ask the mobile operator for the counter of its core gateway: did it send an Error Indication?'
+          element: AST:HW:Hardware:06
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:02
+          stage: contain
+          domain: cyber
+          action: Separate the measuring server from the network, but do not switch it off, because the memory of a running computer is evidence. The phones keep their connection, and only the quality reports stop.
+          element: AST:HW:Hardware:05
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:03
+          stage: recover
+          domain: space
+          action: The network team checks at the next two times, ten minutes apart, that the failures do not come and that the tunnel records stay. Only then does it say that the network is back.
+          element: AST:DA:Data:00
+          why: 'Space: it checks the state of the base station on the balloon, which the network team operates.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:04
+          stage: report
+          domain: cyber
+          action: Security Operations writes down the recordings, the counter and what is not known, and starts the 24-hour clock when the company becomes aware.
+          element: AST:HW:Hardware:05
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+  - eten: AN:RES:Resilience Measure:00
+    short_name: Tunnel to the core gateway
+    description: 'Goal: Adapt, because the measure changes the platform so that the same path does not work twice. The base station accepts a GTP message only when it comes through an encrypted tunnel that ends at the core gateway itself. Then there is no room in the middle where somebody can add a message. Withstand is rejected: while the false messages arrive, the phones lose their connection. Recover is rejected: the phones come back alone, and the next message ends the connection again. Anticipate is rejected as the goal, because the closed support connection removes only this one way in. Recurrence, counted in threat, path and signature as target, as waypoint and as place of observation: Tunnel records 4, Measuring server 2, Security gateway 2, Base station 1. Lifecycle: through. The balloon is in the air, and the ground can be changed now. Cadence: phased. Now: the support connection opens only when a person of Corrieshaw opens it, and the switch accepts the address of the core gateway
+      only from the port of the station router. Next balloon: the encrypted tunnel to the core gateway. Compensating control: the port rule, applied to Switch, and the closed support connection, applied to Measuring server. Residual risk: a device that takes the place of the router can still send this message. Owner: the network team. Closed when the next balloon accepts a tunnel message only through the tunnel that ends at the core gateway. Residual risk: nobody knows how the session on the measuring server was possible, and other customers of the maker have the same server. Owner: Security Operations. Closed when the maker answers. Satellite Operations: the network team operates the port rule. Satellite Design and Engineering: the next balloon, with the mobile operator. It counters AN:THR:Threat:00 False tunnel errors and AN:ATT:Attack Path:00 Server to tunnel records path. Source: S2, incident report of 2026-11-18, and S1, platform description. Both are synthetic.'
+    sources:
+    - title: 'S2: Corrieshaw Stratospheric, incident report of 2026-11-18. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: the base station then accepts a tunnel message only through an encrypted tunnel that ends at the core gateway itself
+      standing: Confirmed
+    - title: 'S2: Corrieshaw Stratospheric, incident report of 2026-11-18. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: A device that takes the place of the router can still send this message.
+      standing: Confirmed
+    - title: 'S2: Corrieshaw Stratospheric, incident report of 2026-11-18. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: Since 2026-11-19 the switch accepts the internet address of the core gateway only from the port of the station router
+      standing: Confirmed
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TRE
+    source: synthetic
