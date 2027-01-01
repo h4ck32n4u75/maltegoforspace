@@ -1,0 +1,360 @@
+# Veldmark Orbital, a hypothetical company for training. SYNTHETIC: nothing here is real.
+# An example for training.
+# Why these types (taxonomy, version 3):
+# - AST:DA:Data:00: "Information generated, processed, or consumed by the platform." Reason: the account is a stored record that the console reads to permit a login; it runs nothing.
+# - AST:DA:Data:01: "Information generated, processed, or consumed by the platform." Reason: "A display file can contain a script": the file is stored and read, and the browser runs it.
+# - SVC:CP:Control Plane:01: "Services for managing and orchestrating platform control functions." Reason: it "shows the state of the satellite", which the operators need for control; it is not the product of the mission.
+
+scenarios:
+- name: Veldmark Orbital incident (training)
+  tlp: tlp:clear
+  pces:
+  - eten: PCE:TE:Terrestrial:00
+    short_name: Site in Denmark
+    description: The land zone at latitude 56.0 and longitude 9.0 in Denmark with the control room and the ground station.
+    sources:
+    - title: 'S1: Veldmark Orbital, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: The control room and the ground station are at one site on land in Denmark
+    segments:
+    - eten: SEG:GR:Ground:00
+      short_name: Control room enclave
+      description: The enclave of services and assets on land that operates one Earth observation satellite.
+      sources:
+      - title: 'S1: Veldmark Orbital, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+        url: ''
+        source: S1
+        passage: operates one Earth observation satellite from one control room
+      services:
+      - eten: SVC:CP:Control Plane:00
+        short_name: Command service
+        description: The service that sends commands to the satellite.
+        sources:
+        - title: 'S1: Veldmark Orbital, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+          url: ''
+          source: S1
+          passage: The command service sends commands to the satellite.
+        assets:
+        - eten: AST:SW:Software:00
+          short_name: Mission control software
+          description: The mission control software Veldmark Mission Console, an invented program on a server in the control room, address 192.0.2.10, which operators use with a web browser.
+          sources:
+          - title: 'S1: Veldmark Orbital, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The control program is the Veldmark Mission Console.
+          additional_parents:
+          - SVC:CP:Control Plane:01
+        - eten: AST:HW:Hardware:00
+          short_name: Computer of the operator
+          description: The physical computer on the desk of the operator, address 192.0.2.31, with the web browser.
+          sources:
+          - title: 'S1: Veldmark Orbital, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The computer on the desk of the operator has the address 192.0.2.31.
+          additional_parents:
+          - SVC:CP:Control Plane:01
+        - eten: AST:DA:Data:02
+          short_name: Log of the console
+          description: The stored log with each login, each display that is stored or opened, and each command, with the account and the address.
+          sources:
+          - title: 'S1: Veldmark Orbital, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The console writes a log with each login
+          additional_parents:
+          - SVC:CP:Control Plane:01
+        - eten: AST:DA:Data:03
+          short_name: Records of the web server
+          description: The stored records of the web server, one for each request, with the time, the fingerprint of the session, the method and the path.
+          sources:
+          - title: 'S1: Veldmark Orbital, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The web server of the console writes one record for each request
+          additional_parents:
+          - SVC:CP:Control Plane:01
+      - eten: SVC:CP:Control Plane:01
+        short_name: Telemetry service
+        description: The service that shows the state of the satellite and sends new values to the browser each ten seconds.
+        sources:
+        - title: 'S1: Veldmark Orbital, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+          url: ''
+          source: S1
+          passage: The telemetry service shows the state of the satellite and sends new values to the browser each ten seconds.
+        assets:
+        - eten: AST:DA:Data:00
+          short_name: Supplier account
+          description: The stored account supplier.display, which can store displays from outside the company.
+          sources:
+          - title: 'S1: Veldmark Orbital, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: It has one account, supplier.display. This account can store displays from outside the company.
+        - eten: AST:DA:Data:01
+          short_name: Stored display
+          description: The stored display file on the console that shows values of the satellite and can contain a script.
+          sources:
+          - title: 'S1: Veldmark Orbital, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: A display file can contain a script.
+  analytics:
+  - eten: AN:THR:Threat:00
+    short_name: Script in a stored display
+    description: 'An adversary stored a display with a script on the console, to send commands in the session of an operator. Assessed capability: use of the supplier account from outside the company, and a script that sends a command 0.2 seconds after the display file arrives. Effect: the command POINT_CAMERA, 90 degrees, on 2026-10-21 at 09:12:02. Confidence: high for the way, because the log, the packets, the examination of the computer and the answer of the supplier fit together. Low for the person and the purpose: no source states who used the account, how, and why. Excluded: the operator sent the command and forgot it. Gate: 0.2 seconds are too fast for a person. Excluded: a stolen password of the operator. Gate: there is one login and one connection. Excluded: a program on the computer of the operator. Gate: the examination found none. Excluded: the supplier. Gate: nobody of the supplier worked on that evening, and the address is not theirs. The fault in the software is not the threat,
+      because a fault is not adversary activity. Coverage: Control room enclave, the one segment in scope. Source: S3, answers of 2026-10-23, S2, incident report, and S1, platform description. All are synthetic.'
+    sources:
+    - title: 'S3: Veldmark Orbital, answers, 2026-10-23. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S3
+      passage: At 09:12 on 2026-10-21, only the browser had a connection to the console.
+    - title: 'S3: Veldmark Orbital, answers, 2026-10-23. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S3
+      passage: Somebody used our login.
+    - title: 'S2: Veldmark Orbital, report of the control room, 2026-10-21. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The command POINT_CAMERA was not planned.
+    - title: 'S1: Veldmark Orbital, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: A display file can contain a script.
+    target_refs:
+    - AST:SW:Software:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:ATT:Attack Path:00
+    short_name: Account to command path
+    description: |-
+      Waypoints: AST:DA:Data:00 Supplier account, then AST:DA:Data:01 Stored display, then AST:SW:Software:00 Mission control software. Entry: the adversary must log in with the supplier account, 2026-10-20 at 21:44:55. RDS:00 observes it. Next: the adversary must store the display with the script, at 21:47:12. RDS:01 observes it. Objective: the script must send the command in the session of the operator, 2026-10-21 at 09:12:02. RDS:02 observes it, because no request for the command page comes before it. The click of the operator is not a waypoint, because the operator is not the adversary. RDS:00 | Login line of the console log, with account and address | observed on Supplier account | unassessed. Owner: Security Operations.
+      RDS:01 | Line of the console log for a stored display, with account and work order | observed on Stored display | unassessed. Owner: Security Operations.
+      RDS:02 | Request records of the web server, with session fingerprint, method and path | observed on Mission control software | Available: Security Operations can search them in Elastic. The index name is a proposal.
+      RSS: empty list. Nothing in this path is measured in the physical layer. Confidence: high for each waypoint, because the log or a packet shows it. Source: S3, answers of 2026-10-23, S2, incident report, and S1, platform description. All are synthetic.
+    sources:
+    - title: 'S1: Veldmark Orbital, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: Security Operations can search the records of the web server in Elastic.
+    - title: 'S1: Veldmark Orbital, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: The console writes a log with each login, also a failed one
+    - title: 'S2: Veldmark Orbital, report of the control room, 2026-10-21. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: No work of the display supplier was ordered for 2026-10-20.
+    target_refs:
+    - AST:SW:Software:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:DET:Detection Signature:00
+    short_name: Command without the command page
+    description: 'The rule looks at one session for five minutes. It gives an alert if the session sent a command and did not open the command page. Not operational: a proposal. It covers AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S2, incident report, and S1, platform description. Both are synthetic.'
+    sources:
+    - title: 'S1: Veldmark Orbital, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: The web server of the console writes one record for each request
+    target_refs:
+    - AST:SW:Software:00
+    target_type: TDM
+    source: synthetic
+    rule:
+      name: Command without the command page
+      format: RootA with Elastic ES|QL
+      severity: high
+      text: |
+        name: Command without the command page
+        details: 'Possible benign causes: a command page that stays open for more than five minutes, a planned program that sends commands with its own account, a page that was opened just before the block changes, or a record without a session fingerprint. Known limits: the rule counts requests for a page, and not persons. It is silent if the person opened the command page in the same block, before the script sent its command. Required source: RDS:02, Available. Index and field names are proposals. The query ran in a test Elasticsearch 9.5.9 on test records, and the rule was not made in Elastic.'
+        author: Proposed, not reviewed
+        severity: high
+        type: alert
+        class: behavioral
+        date: '2026-12-30'
+        detection:
+          language: elastic-esql-query
+          body: |-
+            FROM veldmark-console-web
+            | STATS opened = SUM(CASE(http.request.method == "GET" AND url.path == "/commands", 1, 0)), sent = SUM(CASE(http.request.method == "POST" AND url.path == "/api/commands", 1, 0)) BY session.fingerprint, block = DATE_TRUNC(5 minutes, @timestamp)
+            | WHERE sent > 0 AND opened == 0
+        logsource:
+          product: elastic
+          service: web
+        references:
+        - AN:THR:Threat:00
+        - AN:ATT:Attack Path:00
+        - 'S2: Veldmark Orbital, report of the control room, 2026-10-21. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+        - 'S1: Veldmark Orbital, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+        tags: meteorstorm
+        version: '1.0'
+        meteorstorm:
+          pce: PCE:TE:Terrestrial:00
+          seg: SEG:GR:Ground:00
+          svc: SVC:CP:Control Plane:00
+          ast: AST:SW:Software:00
+          playbook: PB-00
+          an:
+            eten: AN:DET:Detection Signature:00
+            tdm: AST:SW:Software:00
+    playbook:
+      name: Command without the command page
+      owner: Security Operations
+      steps:
+      - 'Ask the operator: did you send this command? Take the answer seriously, also if the record says something else.'
+      - Compare the time of the last command page with the time of the command, in the records of the web server.
+      - End this session of the operator.
+      - Lock the account that stored the display.
+      - Take the display away from the console, and keep a copy as evidence.
+      - Turn the camera back, with two people in front of the screen.
+      - Search all stored displays for a script.
+      - Security Operations writes down the packets, the lines of the log, and what is not known, and starts the 24-hour clock when the company becomes aware.
+      text: |
+        playbook: PB-00
+        name: Command without the command page
+        covers: AN:DET:Detection Signature:00
+        tdm: AST:SW:Software:00
+        trigger: 'AN:DET:Detection Signature:00 on AST:SW:Software:00. Confidence: medium. One alert can be a page that stayed open, so it is one sign beside others. High confidence needs the answer of the operator. The first actions change nothing on the satellite.'
+        roles:
+          accountable: Mission Lead
+          cyber: Security Operations
+          space: Satellite Operations
+        actions:
+        - id: ACT:00
+          stage: assess
+          domain: space
+          action: 'Ask the operator: did you send this command? Take the answer seriously, also if the record says something else.'
+          element: AST:SW:Software:00
+          why: 'Space: it checks the commanding of the satellite, which is mission operational state.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:01
+          stage: assess
+          domain: cyber
+          action: Compare the time of the last command page with the time of the command, in the records of the web server.
+          element: AST:DA:Data:03
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:02
+          stage: contain
+          domain: cyber
+          action: End this session of the operator.
+          element: AST:SW:Software:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:03
+          stage: contain
+          domain: cyber
+          action: Lock the account that stored the display.
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:04
+          stage: contain
+          domain: cyber
+          action: Take the display away from the console, and keep a copy as evidence.
+          element: AST:DA:Data:01
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:05
+          stage: recover
+          domain: space
+          action: Turn the camera back, with two people in front of the screen.
+          element: SVC:CP:Control Plane:00
+          why: 'Space: it commands the satellite.'
+          reversibility: disruptive
+          level: collaborative
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c:
+            - Security Operations
+            i:
+            - Mission Lead
+        - id: ACT:06
+          stage: recover
+          domain: cyber
+          action: Search all stored displays for a script.
+          element: AST:DA:Data:01
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:07
+          stage: report
+          domain: cyber
+          action: Security Operations writes down the packets, the lines of the log, and what is not known, and starts the 24-hour clock when the company becomes aware.
+          element: AST:DA:Data:02
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+  - eten: AN:RES:Resilience Measure:00
+    short_name: Confirmation outside the console
+    description: 'Goal: Adapt, because the measure changes the console so that the same path does not work twice. 1. The console gets the newest version of its software. 2. Displays cannot contain a script. 3. A second person confirms each command that turns the satellite or uses its engines, on a computer that shows no displays, and touches a security key for each confirmation. Withstand is rejected: a script that runs can still send a command. Recover is rejected: it acts only afterwards. Anticipate is rejected as the goal, because the lock of one account removes only this one opportunity. Recurrence, counted in threat, path and signature as target, as waypoint and as place of observation: Mission control software 5, Supplier account 2, Stored display 2. Lifecycle: reachable. The software is on the ground and can be changed now. Cadence: phased. Now: the account supplier.display is locked, and the display thermal-summary is not in use. Planned: the three parts. None of them is in operation.
+      Compensating control: the lock, applied to Supplier account, and the removal, applied to Stored display. Residual risk: the fault is still in the software, and nobody has shown that this display was the only one of its kind. Owner: Mission Lead. Closed when the three parts are in operation. Satellite Operations: the second person confirms the commands. Satellite Design and Engineering: the new version of the software and the displays without a script. It counters AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S3, decisions of 2026-10-23, and S1, platform description. Both are synthetic.'
+    sources:
+    - title: 'S3: Veldmark Orbital, answers, 2026-10-23. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S3
+      passage: The account supplier.display is locked.
+    - title: 'S3: Veldmark Orbital, answers, 2026-10-23. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S3
+      passage: Displays cannot contain a script.
+    - title: 'S3: Veldmark Orbital, answers, 2026-10-23. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S3
+      passage: 'None of these four is in operation yet. Until then, the risk stays. Owner: the Mission Lead.'
+    target_refs:
+    - AST:SW:Software:00
+    target_type: TRE
+    source: synthetic

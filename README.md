@@ -206,6 +206,9 @@ simulated reports, two graphs, two packet captures, and a small Python program.
 The folder `scenarios/corrievale/` has a hypothetical company that inspects wind turbines with a drone. An airfield hears the serial number of this
 drone in a place where it is not. It has three simulated reports, two graphs, three packet captures, and a small Python program.
 
+The folder `scenarios/veldmark/` has a hypothetical satellite operator. Its satellite turns its camera away from the Earth, and the record names an
+operator who did not send the command. It has three simulated reports, two graphs, two packet captures, and a log.
+
 To make a chain of your own, copy the folder `aa22-076-satcom`, edit `scenarios.yaml`, and run:
 
 ```bash

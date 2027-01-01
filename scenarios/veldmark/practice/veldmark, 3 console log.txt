@@ -1,0 +1,7 @@
+2026-10-20T21:44:55Z login ok      account=supplier.display address=198.51.100.44 session_fingerprint=be65d982
+2026-10-20T21:47:12Z display saved account=supplier.display address=198.51.100.44 display=thermal-summary version=2 work_order=none
+2026-10-20T21:48:03Z logout        account=supplier.display address=198.51.100.44 session_fingerprint=be65d982
+2026-10-21T08:58:31Z login ok      account=operator.day address=192.0.2.31 session_fingerprint=1d6186a9
+2026-10-21T09:06:24Z command       account=operator.day address=192.0.2.31 id=41 command=CAMERA_HEATER_ON
+2026-10-21T09:12:02Z display open  account=operator.day address=192.0.2.31 display=thermal-summary version=2
+2026-10-21T09:12:02Z command       account=operator.day address=192.0.2.31 id=42 command=POINT_CAMERA angle_deg=90

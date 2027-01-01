@@ -166,7 +166,7 @@ def test_here_by_name_topic_tag_and_date(server, fake):
     ch.remember(big())
     r = find.here("Examplefield")
     assert [(x["kind"], x["title"]) for x in r["rows"]] == [("incident", "99 Examplefield outage"), ("event", EVENT["info"])] and r["misp"] == ""
-    assert [x["number"] for x in find.here("console station")["rows"]] == [number], "each word can be in another place of the event"
+    assert [x["number"] for x in find.here("console station")["rows"] if x["kind"] == "event"] == [number], "each word can be in another place of the event"
     assert [x["number"] for x in find.here("tlp:green")["rows"] if x["kind"] == "event"] == [number]
     assert not find.here("Examplefield", "2027-01-01")["rows"] and len(find.here("Examplefield", "2026-11-30", "2026-12-02")["rows"]) == 2
     assert find.here("zzqx") == {"rows": [], "misp": "", "dates": False}
