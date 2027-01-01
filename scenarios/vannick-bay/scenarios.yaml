@@ -1,0 +1,269 @@
+# Vannick Bay ships without water (training). A hypothetical company for training. SYNTHETIC: nothing here is real.
+
+scenarios:
+- name: Vannick Bay ships without water (training)
+  tlp: tlp:clear
+  title: Vannick Bay ships without water (training)
+  sources: &id001
+  - title: 'S1: Vannick Bay Vessel Traffic, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+  - title: 'S2: Vannick Bay Vessel Traffic, incident report of 2026-12-28. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+  pces:
+  - eten: PCE:AQ:Aquatic:00
+    short_name: Vannick Bay
+    description: The sea zone of the bay at latitude 33.0 and longitude -38.0 with the closed area beside the sea cable; the sources do not state the jurisdiction.
+    segments:
+    - eten: SEG:AQ:Aquatic:00
+      short_name: Ships in the bay
+      description: The external enclave of the ships in the bay that report their position and that the company does not operate.
+    - eten: SEG:LI:Link:00
+      short_name: AIS radio link
+      description: The enclave of the radio path from the ships to the receivers on shore.
+      additional_parents:
+      - PCE:TE:Terrestrial:00
+  - eten: PCE:TE:Terrestrial:00
+    short_name: Shore of the bay
+    description: The land zone around the bay with the watch room and the two receivers; the sources do not state the jurisdiction.
+    segments:
+    - eten: SEG:GR:Ground:00
+      short_name: Watch room enclave
+      description: The enclave of services and assets on land that receives ship messages, shows them and warns the port.
+      services:
+      - eten: SVC:DP:Data Plane:00
+        short_name: Ship traffic picture
+        description: The service that puts the ship messages from all sources into one picture for the duty officer.
+        additional_parents:
+        - SEG:LI:Link:00
+        - SEG:AQ:Aquatic:00
+        assets:
+        - eten: AST:DA:Data:00
+          short_name: Shared feed messages
+          description: The transmitted AIS messages of the shared feed, each with a station name and a time, and without a proof of origin.
+        - eten: AST:DA:Data:01
+          short_name: Own receiver messages
+          description: The transmitted AIS messages that the two receivers of the company hear by radio.
+        - eten: AST:HW:Hardware:00
+          short_name: Receiver VB1
+          description: The physical AIS receiver at the north point, address 192.0.2.21.
+        - eten: AST:HW:Hardware:01
+          short_name: Receiver VB2
+          description: The physical AIS receiver at the south point, address 192.0.2.22.
+        - eten: AST:HY:Hybrid:00
+          short_name: Feed gateway
+          description: The combined hardware and software computer, address 198.51.100.40, that opens the connection to the shared feed.
+        - eten: AST:SW:Software:00
+          short_name: Traffic display
+          description: The software in the watch room that shows every ship message in the same color, without its source.
+      - eten: SVC:DP:Data Plane:01
+        short_name: Satellite picture
+        description: The service that gives the watch room a radar picture of the bay.
+        additional_parents:
+        - SEG:SP:Space:00
+        assets:
+        - eten: AST:DA:Data:02
+          short_name: Radar picture
+          description: The stored radar picture of the bay of 2026-12-28, 02:41.
+  - eten: PCE:OR:Orbital:00
+    short_name: Low Earth orbit
+    description: The low Earth orbit zone from which the radar picture is taken; the sources do not state the jurisdiction.
+    segments:
+    - eten: SEG:SP:Space:00
+      short_name: Picture satellite enclave
+      description: The external enclave in orbit that takes radar pictures and that the company does not operate.
+  analytics:
+  - eten: AN:THR:Threat:00
+    short_name: Invented ships in the feed
+    description: 'An unknown adversary makes invented AIS messages, and they arrive in the shared feed under the station name ST-117. Open: the way. Somebody put them into the feed, or a transmitter near ST-117 sent them by radio with a false place, and the station heard them correctly. Assessed capability: one of these two ways, and knowledge of the message format and of the bay. Effect: the watch room sees three ships in the closed area, where no ship is. Confidence: high that no such ship is there, because the own receiver 8 nautical miles away hears every other ship in its range and none of the three, and the radar picture shows no ship in the whole closed area. Low for the way, for the person and the purpose: no source states who made the messages, or if the owner of the station knows. State of 08:30. Excluded: three real ships with a switched-off transmitter. Gate: the radar picture shows no ship, so there is no element. Excluded: a fault of the receiver of ST-117. Gate: it is not
+      adversary activity; it stays an open point, because only the owner of the station can check the receiver. Excluded: a test that went to the wrong place. Gate: it is not adversary activity, and the operator of the feed asked every station owner: nobody had a test running. Coverage: Watch room enclave; thin for AIS radio link, where nobody looked for a false radio signal, and for Ships in the bay. Source: S2, incident report of 2026-12-28, and S1, platform description. Both are synthetic.'
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TOE
+    source: synthetic
+    sources: *id001
+  - eten: AN:ATT:Attack Path:00
+    short_name: Feed to display path
+    description: |-
+      Waypoints: AST:DA:Data:00 Shared feed messages, then AST:HY:Hybrid:00 Feed gateway, then AST:SW:Software:00 Traffic display. Entry: the invented messages must carry a station name and a place, put into the feed or heard by radio. RDS:02 observes it, because the station and the place do not fit. Next: each line must have a correct form and checksum, so that the gateway takes it into the company. RDS:00 observes it. The gateway does not compare the station with the place of the ship. Objective: three ships must appear in the closed area of the display, in the same color as real ships, for some minutes. RDS:01 observes it, because the own receivers do not hear them. RDS:00 | Feed lines with station name and time | observed on Feed gateway | Partial: recorded, but nobody compares them.
+      RDS:01 | Lines of the own receivers | observed on Receiver VB1 | Available: Security Operations can search them.
+      RDS:02 | List of stations with their places | observed on Feed gateway | Partial: the operator of the feed wrote it, and nobody checked it.
+      RSS:00 | Received strength of each ship message at the own receivers | observed on Receiver VB1 | Gap: the receivers do not write it. Closed by: receivers that write the strength of each message. Owner: Satellite Design and Engineering. Confidence: high for the second and third waypoint, low for the way before the first, because nobody has seen how the messages came to the feed. Source: S2, incident report of 2026-12-28, and S1, platform description. Both are synthetic.
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TOE
+    source: synthetic
+    sources: *id001
+  - eten: AN:DET:Detection Signature:00
+    short_name: In the feed, not on our radio
+    description: 'The rule finds a ship that the shared feed reports for ten minutes or more, inside the range of an own receiver, and that no own receiver has heard. Not operational: a proposal. It covers AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S2, incident report of 2026-12-28, and S1, platform description. Both are synthetic.'
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TDM
+    source: synthetic
+    sources: *id001
+    rule:
+      name: In the feed, not on our radio
+      format: RootA with Elastic ES|QL
+      severity: high
+      text: |
+        name: In the feed, not on our radio
+        details: 'Possible benign causes: an own receiver that is out of order, a hill between the ship and the receiver, a weak transmitter on a small boat, or a wrong place in the station list. Known limits: the rule does not see an invented ship outside the range of our receivers, and it does not see a false radio signal that our receivers also hear. The range of 40 nautical miles is a value of this exercise. Index and field names are proposals. The query ran in a test Elasticsearch 9.5.9 on test records, and the rule was not made in Elastic.'
+        author: Proposed, not reviewed
+        severity: high
+        type: alert
+        class: behavioral
+        date: '2026-12-30'
+        detection:
+          language: elastic-esql-query
+          body: |-
+            FROM vannick-ais
+            | EVAL feed_time = CASE(ais.path == "feed", @timestamp), own_time = CASE(ais.path == "own", @timestamp)
+            | STATS first_feed = MIN(feed_time), last_feed = MAX(feed_time), own_messages = COUNT(own_time), miles = MIN(ais.miles_to_own_receiver) BY ais.ship_number
+            | WHERE own_messages == 0 AND miles <= 40 AND DATE_DIFF("minute", first_feed, last_feed) >= 10
+        logsource:
+          product: elastic
+          service: ais
+        references:
+        - AN:THR:Threat:00
+        - AN:ATT:Attack Path:00
+        - 'S2: Vannick Bay Vessel Traffic, incident report of 2026-12-28. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+        - 'S1: Vannick Bay Vessel Traffic, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        tags: meteorstorm
+        version: '1.0'
+        meteorstorm:
+          pce: PCE:TE:Terrestrial:00
+          seg: SEG:GR:Ground:00
+          svc: SVC:DP:Data Plane:00
+          ast: AST:DA:Data:00
+          playbook: PB-00
+          an:
+            eten: AN:DET:Detection Signature:00
+            tdm: AST:DA:Data:00
+    playbook:
+      name: In the feed, not on our radio
+      owner: Security Operations
+      steps:
+      - 'Check that both own receivers work: count the ships that they heard in the last ten minutes.'
+      - Read the station name of the messages, and compare its place with the place of the ship.
+      - Call the ship by voice radio. Ask for the newest radar picture of the area.
+      - Mark every message of this station on the display as not confirmed. Do not delete it.
+      - The duty officer holds the statement to the press until a second source confirms the ship.
+      - Accept the station again when its owner has explained the messages in writing and one day of data agrees with our receivers.
+      - Security Operations starts the clock when the company becomes aware, and tells the operator of the feed and the owner of the station within 24 hours.
+      text: |
+        playbook: PB-00
+        name: In the feed, not on our radio
+        covers: AN:DET:Detection Signature:00
+        tdm: AST:DA:Data:00
+        trigger: 'AN:DET:Detection Signature:00 on AST:DA:Data:00. Confidence: medium. Silence in our receivers has harmless reasons too, so the alert alone is not high confidence. High confidence needs a picture or a patrol. A distance to the named place that is too large does not say who is wrong: a transmitter near the station can send a false place. The first actions change nothing and need only minutes.'
+        roles:
+          accountable: Mission Lead
+          cyber: Security Operations
+          space: Satellite Operations
+        actions:
+        - id: ACT:00
+          stage: assess
+          domain: cyber
+          action: 'Check that both own receivers work: count the ships that they heard in the last ten minutes.'
+          element: AST:DA:Data:01
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:01
+          stage: assess
+          domain: cyber
+          action: Read the station name of the messages, and compare its place with the place of the ship.
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:02
+          stage: assess
+          domain: space
+          action: Call the ship by voice radio. Ask for the newest radar picture of the area.
+          element: AST:DA:Data:02
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:03
+          stage: contain
+          domain: cyber
+          action: Mark every message of this station on the display as not confirmed. Do not delete it.
+          element: AST:SW:Software:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:04
+          stage: contain
+          domain: space
+          action: The duty officer holds the statement to the press until a second source confirms the ship.
+          element: AST:SW:Software:00
+          why: 'Space: it holds a decision of the watch, which is mission operational state.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:05
+          stage: recover
+          domain: cyber
+          action: Accept the station again when its owner has explained the messages in writing and one day of data agrees with our receivers.
+          element: AST:DA:Data:00
+          reversibility: disruptive
+          level: collaborative
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c:
+            - Satellite Operations
+            i:
+            - Mission Lead
+        - id: ACT:06
+          stage: report
+          domain: cyber
+          action: Security Operations starts the clock when the company becomes aware, and tells the operator of the feed and the owner of the station within 24 hours.
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+  - eten: AN:RES:Resilience Measure:00
+    short_name: Two sources before an alarm
+    description: 'Goal: Withstand, because the watch goes on while the false messages still arrive. The display shows for each ship who heard it: own receiver, feed, or both. A ship that only the feed knows, inside our range, gets the mark not confirmed, and it cannot start an alarm alone. Anticipate is rejected: the company does not control the feed. Adapt is rejected: the way into the feed stays open. Recover is rejected: it acts only afterwards. Recurrence, counted in threat, path and signature as target, as waypoint and as place of observation: Shared feed messages 4, Feed gateway 3, Receiver VB1 2, Traffic display 1. Lifecycle: through. The feed belongs to others, but the display belongs to the company. Cadence: phased. Now: the duty officer asks for the station name before each alarm. Next version of the display: the mark appears by itself. Compensating control: the question by hand, applied to Traffic display. Residual risk: outside our range, only the feed speaks. Owner: Mission
+      Lead. Closed when the company has a second source for that water, for example satellite AIS. Satellite Operations: the duty officer follows the rule of two sources. Satellite Design and Engineering: the mark in the display. It counters AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S2, incident report of 2026-12-28, and S1, platform description. Both are synthetic.'
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TRE
+    source: synthetic
+    sources: *id001

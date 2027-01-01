@@ -1,0 +1,12 @@
+TLP:CLEAR
+Vannick Bay Vessel Traffic, platform and incident. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.
+WATCH ROOM   192.0.2.40. The display shows each ship message in the same color. It does not show who heard it.
+RECEIVERS    VB1 192.0.2.21, north point. VB2 192.0.2.22, south point. Usual range in this exercise: 40 nautical miles.
+SHARED FEED  Messages of other stations. Feed gateway 198.51.100.40, server 203.0.113.50. List of stations: vannick bay, stations.csv.
+CLOSED AREA  Beside the sea cable, about 8 nautical miles from VB1. No ship may enter. Only water between it and VB1.
+EVENT        2026-12-28 02:40. Three ships in the closed area: 200217041, 200217042, 200217043.
+             The duty officer prepares the patrol boat, which can leave at 02:50, and a statement to the press.
+PICTURE      A radar satellite passed at 02:41:00. Picture received in the watch room at 03:52.
+TEST         2026-12-28 08:30. The operator of the feed writes: test messages are forbidden in the feed. We asked every station owner,
+             and nobody had a test running in this night.
+ANSWER       2026-12-28 09:10. The owner of station ST-117 writes: our station has no record of these messages.
