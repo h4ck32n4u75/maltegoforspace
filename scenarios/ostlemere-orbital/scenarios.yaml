@@ -1,0 +1,872 @@
+# Ostlemere Orbital, a hypothetical company for training. SYNTHETIC: nothing here is real.
+# An example for training.
+# Scope, objective: The satellite runs only firmware that the company released, and a wrong update is found before it starts.
+# Scope, requirement: The SHA-256 of the firmware in storage B is the value of the release record before the activation command is sent.
+# In scope: The mission control center, the ground station, the two connections and the satellite, from the build of version 4.2.0 to the stopped activation.
+# Out of scope: The computer with the address 192.0.2.88. Why: it belongs to the adversary and not to the platform.
+# Out of scope: The changes that the company made after the incident. Why: they belong to Function 05.
+# Out of scope: The customers of the pictures. Why: no source states an effect on them.
+# Why these types (METEORSTORM taxonomy, version 3):
+# - AST:FW:Firmware:00: "Embedded control code governing hardware functions." Reason: it is the program inside the payload controller, which runs the camera, so it governs hardware.
+# - AST:FW:Firmware:01: "Embedded control code governing hardware functions." Reason: the same kind of program. It is an own element, because it is a separate version on its way to storage B.
+# - SVC:CP:Control Plane:00: "Services for managing and orchestrating platform control functions." Reason: it decides which program the payload controller runs.
+# - SVC:CP:Control Plane:01: "Services for managing and orchestrating platform control functions." Reason: it runs the camera; the pictures are the product and have their own service.
+# - SVC:HY:Hybrid:00: "Services integrating both control and data plane functionalities." Reason: it carries files that change the satellite and reports from the satellite.
+# - SVC:DP:Data Plane:00: "Services for managing and orchestrating mission product functions." Reason: the pictures are the product of the mission.
+# - SEG:LI:Link:01: "Services and assets enabling platform communications across signal paths." Reason: the report describes a line between two sites, and not the equipment at one of them.
+# - AST:DA:Data:01: "Information generated, processed, or consumed by the platform." Reason: the account is a stored record that the transfer server reads to permit a login.
+# - AST:DA:Data:03: "Information generated, processed, or consumed by the platform." Reason: the report is what the satellite calculates and sends, and not the radio signal that carries it.
+
+scenarios:
+- name: Ostlemere Orbital firmware update (training)
+  tlp: tlp:clear
+  pces:
+  - eten: PCE:TE:Terrestrial:00
+    short_name: Mission control center site
+    description: The land zone in Ireland, at latitude 53.2 and longitude -7.6, with the mission control center; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: The mission control center is on land in Ireland, at latitude 53.2 and longitude -7.6.
+      standing: Confirmed
+    segments:
+    - eten: SEG:GR:Ground:00
+      short_name: Mission control center
+      description: The enclave of services and assets on land that makes, keeps and sends the firmware and commands the satellite.
+      sources:
+      - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+        url: ''
+        source: S1
+        passage: The build server (192.0.2.21) makes the firmware and stores the finished file in the release folder of the transfer server, with the account svc-build.
+        standing: Confirmed
+      services:
+      - eten: SVC:CP:Control Plane:00
+        short_name: Firmware release and update
+        description: The service that makes, keeps, sends and activates the firmware.
+        sources:
+        - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+          url: ''
+          source: S1
+          passage: The firmware release and update service makes, keeps, sends and activates the firmware.
+          standing: Confirmed
+        assets:
+        - eten: AST:FW:Firmware:01
+          short_name: Payload firmware update 4.2.0
+          description: The embedded firmware version 4.2.0 for the payload controller, the update on its way from the build server to storage B.
+          sources:
+          - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: Storage B receives an update.
+            standing: Confirmed
+          - title: 'S2: Ostlemere Orbital, incident report of 2026-12-16. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S2
+            passage: The build server made version 4.2.0.
+            standing: Confirmed
+          additional_parents:
+          - SVC:CP:Control Plane:01
+        - eten: AST:HW:Hardware:00
+          short_name: Build server
+          description: The physical build server, 192.0.2.21, that makes the firmware and stores the finished file on the transfer server.
+          sources:
+          - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The build server (192.0.2.21) makes the firmware and stores the finished file in the release folder of the transfer server, with the account svc-build.
+            standing: Confirmed
+        - eten: AST:HW:Hardware:01
+          short_name: Transfer server
+          description: The physical transfer server, 192.0.2.30, that keeps the released files, sends an update to the command front end, and replaces a file with the same name without an alert.
+          sources:
+          - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The transfer server (192.0.2.30) keeps the released files and sends an update to the command front end.
+            standing: Confirmed
+          - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: It accepts a second file with the same name and replaces the first one, and it gives no alert.
+            standing: Confirmed
+          additional_parents:
+          - SVC:HY:Hybrid:00
+        - eten: AST:DA:Data:00
+          short_name: Release record
+          description: The stored record of a released version with its SHA-256 and two signatures, in a separate system on a separate network.
+          sources:
+          - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: When a version is ready, two people sign a release record with the version and the SHA-256 of the file.
+            standing: Confirmed
+          - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The record is in a separate system on a separate network, which has no connection to the transfer server.
+            standing: Confirmed
+        - eten: AST:DA:Data:01
+          short_name: Account svc-build
+          description: The stored account svc-build of the build server, with one access key and no second factor.
+          sources:
+          - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: This account has one access key and no second factor.
+            standing: Confirmed
+        - eten: AST:DA:Data:02
+          short_name: Log of the transfer server
+          description: The stored log of each login and each stored file, with the time, the source address, the account, the file name, the size and the result code.
+          sources:
+          - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The transfer server writes a log of each login and each stored file, with the time, the source address, the account, the file name, the size and the result code.
+            standing: Confirmed
+          additional_parents:
+          - SVC:HY:Hybrid:00
+        - eten: AST:DA:Data:04
+          short_name: Log of the build server
+          description: The stored log of each build on the build server.
+          sources:
+          - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The build server writes a log of each build.
+            standing: Confirmed
+        - eten: AST:DA:Data:05
+          short_name: Protected copy of the release
+          description: The stored copy of each released file that Design and Engineering keeps protected.
+          sources:
+          - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: Design and Engineering keeps a protected copy of each released file.
+            standing: Confirmed
+      - eten: SVC:HY:Hybrid:00
+        short_name: File transfer and telemetry
+        description: The service that carries files to the satellite and reports from the satellite.
+        sources:
+        - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+          url: ''
+          source: S1
+          passage: The file transfer and telemetry service carries files to the satellite and reports from the satellite.
+          standing: Confirmed
+        additional_parents:
+        - SEG:LI:Link:01
+        - SEG:GR:Ground:01
+        - SEG:LI:Link:00
+        - SEG:SP:Space:00
+        assets:
+        - eten: AST:HW:Hardware:02
+          short_name: Command front end
+          description: The physical command front end, 192.0.2.40, that encrypts all data for the satellite and decrypts its answers.
+          sources:
+          - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The command front end (192.0.2.40) encrypts all data for the satellite, and it receives and decrypts the answers of the satellite.
+            standing: Confirmed
+        - eten: AST:SW:Software:00
+          short_name: Mission control software
+          description: The software in the mission control center that keeps the telemetry of the satellite, with the reports about the storage areas.
+          sources:
+          - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The mission control software keeps the telemetry of the satellite, with the reports about the storage areas.
+            standing: Confirmed
+        - eten: AST:DA:Data:03
+          short_name: Hash report of storage B
+          description: The transmitted report of the payload controller with the SHA-256 that it calculates from the content of storage B.
+          sources:
+          - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: After an update, the payload controller reads storage B again, calculates the SHA-256 of the content and reports it in the telemetry, two times.
+            standing: Confirmed
+          additional_parents:
+          - SVC:CP:Control Plane:00
+    - eten: SEG:LI:Link:01
+      short_name: Private line to the station
+      description: The enclave of the private line between the mission control center and the ground station.
+      sources:
+      - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+        url: ''
+        source: S1
+        passage: A private line connects the mission control center and the ground station.
+        standing: Confirmed
+      additional_parents:
+      - PCE:TE:Terrestrial:01
+  - eten: PCE:TE:Terrestrial:01
+    short_name: Ground station site
+    description: The land zone in Ireland, at latitude 52.1 and longitude -9.9, with the ground station; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: The ground station is on land in Ireland, at latitude 52.1 and longitude -9.9.
+      standing: Confirmed
+    segments:
+    - eten: SEG:GR:Ground:01
+      short_name: Ground station
+      description: The enclave of services and assets on land that connects the mission control center with the satellite by radio.
+      sources:
+      - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+        url: ''
+        source: S1
+        passage: The command and telemetry radio link connects the ground station and the satellite.
+        standing: Confirmed
+    - eten: SEG:LI:Link:00
+      short_name: Command and telemetry link
+      description: The enclave of the radio link between the ground station and the satellite.
+      sources:
+      - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+        url: ''
+        source: S1
+        passage: The command and telemetry radio link connects the ground station and the satellite.
+        standing: Confirmed
+      additional_parents:
+      - PCE:OR:Orbital:00
+  - eten: PCE:OR:Orbital:00
+    short_name: Low Earth orbit
+    description: The orbital zone in low Earth orbit, 540 kilometres above the Earth, where the satellite operates; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: The satellite is in low Earth orbit, 540 kilometres above the Earth.
+      standing: Confirmed
+    segments:
+    - eten: SEG:SP:Space:00
+      short_name: Satellite OSTLEMERE WREN
+      description: The enclave of services and assets in orbit that takes pictures of the Earth for customers.
+      sources:
+      - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+        url: ''
+        source: S1
+        passage: Ostlemere Orbital operates one satellite, OSTLEMERE WREN.
+        standing: Confirmed
+      - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+        url: ''
+        source: S1
+        passage: The satellite takes pictures of the Earth for customers.
+        standing: Confirmed
+      services:
+      - eten: SVC:CP:Control Plane:01
+        short_name: Payload control
+        description: The service that runs the camera of the satellite.
+        sources:
+        - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+          url: ''
+          source: S1
+          passage: The payload control service runs the camera.
+          standing: Confirmed
+        assets:
+        - eten: AST:FW:Firmware:00
+          short_name: Payload firmware 4.1.3
+          description: The embedded firmware version 4.1.3 of the payload controller, which runs in storage A.
+          sources:
+          - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: Storage A holds version 4.1.3, which runs now.
+            standing: Confirmed
+        - eten: AST:HW:Hardware:03
+          short_name: Payload controller
+          description: The physical payload controller, a small computer on the satellite that runs the camera and has two storage areas for its firmware, A and B; it accepts each complete file and does not check a signature.
+          sources:
+          - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The payload controller is a small computer on the satellite that runs the camera.
+            standing: Confirmed
+          - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The payload controller accepts each complete file.
+            standing: Confirmed
+          additional_parents:
+          - SVC:HY:Hybrid:00
+        - eten: AST:HW:Hardware:04
+          short_name: Camera
+          description: The physical camera of the satellite, which the payload controller runs.
+          sources:
+          - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The payload controller is a small computer on the satellite that runs the camera.
+            standing: Confirmed
+          additional_parents:
+          - SVC:DP:Data Plane:00
+      - eten: SVC:DP:Data Plane:00
+        short_name: Pictures of the Earth
+        description: The service that gives the pictures to the customers.
+        sources:
+        - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+          url: ''
+          source: S1
+          passage: The picture service gives the pictures to the customers.
+          standing: Confirmed
+  analytics:
+  - eten: AN:THR:Threat:00
+    short_name: Firmware update replaced
+    description: |-
+      An unknown adversary used the account of the build server, svc-build, and replaced the firmware update 4.2.0 before it was sent. The changed file was stored on the transfer server under the name of the released one, on 2026-12-15 at 02:14:31, and the company sent it to storage B of the satellite on 2026-12-16. It never ran.
+
+      Actor: Unknown adversary. The identity, the purpose and the class are not known.
+
+      Capability: The access key of the account svc-build, a computer with the address 192.0.2.88 that was not registered in the network, and a changed file with the same name, the same size and correct checksums in its header. It is not known how the adversary got the access key, or if the adversary knew about the release record.
+
+      Lowest layer that the source resolves: S2 names the thing that was changed, the firmware update 4.2.0, with both SHA-256 values: 32b5...395b released, 476e...c9ff changed. It is a firmware asset. The transfer server is where it happened, and the satellite is where the effect would be.
+
+      Confidence: High for the event and the target, because the log of the transfer server, the recording of its network, the release record and the report of the satellite fit together. No confidence is given for the identity or the purpose of the adversary, because they are not known.
+
+      Excluded: Damage on the radio link or on the private line. Gate: It is not adversary activity, and the file that left the transfer server has the SHA-256 that the satellite reported.
+
+      Excluded: Damage in the memory of the satellite. Gate: It is not adversary activity, and both reports have the value of the file that was sent.
+
+      Excluded: A wrong release record. Gate: The first file has the SHA-256 of the release record.
+
+      Excluded: Damage on the disk of the transfer server. Gate: It is not adversary activity, and both checksums in the header are correct for the changed content.
+
+      Excluded: A second build. Gate: The log of the build server has only one build of version 4.2.0.
+
+      Excluded: A mistake of a colleague. Gate: No work order existed for that night, all four people who may use the account were asked, and nobody stored a file.
+
+      Other threat, not in this chain: Use of the account svc-build of the build server by somebody else, on AST:DA:Data:01. It needs its own ordinal.
+
+      Coverage: SEG:GR:Ground:00: covered; SEG:SP:Space:00: covered; SEG:GR:Ground:01: thin, no source states a threat against the ground station; SEG:LI:Link:00: thin, damage on the radio link was examined and excluded; SEG:LI:Link:01: thin, damage on the private line was examined and excluded
+
+      Standing in the sources: Confirmed
+
+      Source: S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.; S2: Ostlemere Orbital, incident report of 2026-12-16. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.
+    sources:
+    - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: Storage B receives an update.
+      standing: Confirmed
+    - title: 'S2: Ostlemere Orbital, incident report of 2026-12-16. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The address 192.0.2.88 stored a second file with the same name and the same size, with the account svc-build.
+      standing: Confirmed
+    - title: 'S2: Ostlemere Orbital, incident report of 2026-12-16. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The transfer server replaced the first file.
+      standing: Confirmed
+    - title: 'S2: Ostlemere Orbital, incident report of 2026-12-16. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The changed firmware never ran.
+      standing: Confirmed
+    - title: 'S2: Ostlemere Orbital, incident report of 2026-12-16. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The identity and the purpose are not known.
+      standing: Confirmed
+    - title: 'S2: Ostlemere Orbital, incident report of 2026-12-16. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: Two people signed the release record with the SHA-256 32b5c5301c7d7fda37210a2f4d54282b49fefab771ab6c68f1a24acc83b7395b.
+      standing: Confirmed
+    - title: 'S2: Ostlemere Orbital, incident report of 2026-12-16. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: 'The satellite reported the SHA-256 of storage B: 476e8ca4c96f374c7b57f5ec5849e4bead6da79c9a5b8ffff49246352be8c9ff.'
+      standing: Confirmed
+    target_refs:
+    - AST:FW:Firmware:01
+    target_type: TOE
+    source: synthetic
+  - eten: AN:ATT:Attack Path:00
+    short_name: Transfer server to storage B
+    description: |-
+      Entry: the adversary logs in to the transfer server with the account svc-build, from the address 192.0.2.88. Pivot: the adversary writes a file with the name of the update 4.2.0 a second time, on 2026-12-15 at 02:14:31, and the released file is replaced. Objective: the changed file gets into storage B of the payload controller, on 2026-12-16. The third waypoint is where the route lands. The company sends the file itself, but the adversary must get it into storage B, and the report about storage B carries its SHA-256.
+
+      Confidence: High, because the incident report states each step of the path with its time. The login is stated with the stored file, and not as a line of its own.
+
+      Waypoints: AST:HW:Hardware:01, then AST:FW:Firmware:01, then AST:HW:Hardware:03
+
+      Observable:
+      AST:HW:Hardware:01: The adversary must log in here. The login comes from an address that is not registered and has never stored a file before.
+      AST:FW:Firmware:01: A file with the name of the update must be written a second time. The result code says that a file was replaced.
+      AST:HW:Hardware:03: The changed file must get into storage B. The report about storage B then has a SHA-256 that is not the value of the release record.
+
+      Records and signals:
+      RDS:00 | Transfer server log of logins and stored files with address, account, file name and result code | element: AST:HW:Hardware:01 | unassessed | owner: Security Operations
+      RDS:01 | Hash report of the satellite about storage B | element: AST:HW:Hardware:03 | unassessed | owner: Satellite Operations
+      RSS: empty list
+
+      Standing in the sources: Confirmed
+
+      Source: S2: Ostlemere Orbital, incident report of 2026-12-16. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.
+    sources:
+    - title: 'S2: Ostlemere Orbital, incident report of 2026-12-16. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The address 192.0.2.88 stored a second file with the same name and the same size, with the account svc-build.
+      standing: Confirmed
+    - title: 'S2: Ostlemere Orbital, incident report of 2026-12-16. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The changed file was sent to storage B of the satellite OSTLEMERE WREN.
+      standing: Confirmed
+    - title: 'S2: Ostlemere Orbital, incident report of 2026-12-16. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The computer with the address 192.0.2.88 was not registered in the network of the company and had never stored a file before.
+      standing: Confirmed
+      about: AST:HW:Hardware:01
+    - title: 'S2: Ostlemere Orbital, incident report of 2026-12-16. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The address 192.0.2.88 stored a second file with the same name and the same size, with the account svc-build.
+      standing: Confirmed
+      about: AST:HW:Hardware:01
+    - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: It accepts a second file with the same name and replaces the first one, and it gives no alert.
+      standing: Confirmed
+      about: AST:FW:Firmware:01
+    - title: 'S2: Ostlemere Orbital, incident report of 2026-12-16. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The address 192.0.2.88 stored a second file with the same name and the same size, with the account svc-build.
+      standing: Confirmed
+      about: AST:FW:Firmware:01
+    - title: 'S2: Ostlemere Orbital, incident report of 2026-12-16. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The transfer server replaced the first file.
+      standing: Confirmed
+      about: AST:FW:Firmware:01
+    - title: 'S2: Ostlemere Orbital, incident report of 2026-12-16. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: 'The satellite reported the SHA-256 of storage B: 476e8ca4c96f374c7b57f5ec5849e4bead6da79c9a5b8ffff49246352be8c9ff.'
+      standing: Confirmed
+      about: AST:HW:Hardware:03
+    - title: 'S2: Ostlemere Orbital, incident report of 2026-12-16. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The flight software engineer found that this is not the value of the release record.
+      standing: Confirmed
+      about: AST:HW:Hardware:03
+    - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: The transfer server writes a log of each login and each stored file, with the time, the source address, the account, the file name, the size and the result code.
+      standing: Confirmed
+      about: AST:HW:Hardware:01
+    - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: Security Operations owns the log of the transfer server.
+      standing: Confirmed
+      about: AST:HW:Hardware:01
+    - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: After an update, the payload controller reads storage B again, calculates the SHA-256 of the content and reports it in the telemetry, two times.
+      standing: Confirmed
+      about: AST:HW:Hardware:03
+    - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: Satellite Operations owns the telemetry.
+      standing: Confirmed
+      about: AST:HW:Hardware:03
+    target_refs:
+    - AST:FW:Firmware:01
+    target_type: TOE
+    source: synthetic
+  - eten: AN:DET:Detection Signature:00
+    short_name: Release file from wrong address
+    description: |-
+      Gives an alert in two cases: when a file in the release folder is written from an address that is not the build server, and when a name that already exists is written a second time. The rule covers AN:THR:Threat:00 and AN:ATT:Attack Path:00. In the incident, both cases were true on 2026-12-15 at 02:14:31, thirty hours before the upload began. The rule is a proposal and not operational.
+
+      Details: The rule does not trust the account, because the adversary used the correct one. Known benign causes: an engineer stores a corrected release under the same name, or the build server gets a new address. The index name, the field names and the folder name are proposals: check the mapping on the real log before use. The rule expects the result code 201 for a new file, and every other code, for example 204 for a replaced file, gives an alert. Known limits: The rule watches the transfer server. If an adversary changes the firmware on the build server, before the release, the wrong file comes from the right address, one time, with a signed record. Then this rule stays silent, and the comparison of the two SHA-256 values finds nothing either. The rule does not read the content of a file, and it does not see a file that the log does not record. State of the source 'Transfer server log of logins and stored files with address, account, file name and result code' in Function 03: unassessed. Owner: Security Operations. Tested on synthetic logs in Elasticsearch 9.5.9: 5 result(s) on 5 log rows that must give an alert, none on 4 normal log rows. No real log was used.
+
+      Standing in the sources: Confirmed
+
+      Source: S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.; S2: Ostlemere Orbital, incident report of 2026-12-16. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.
+    sources:
+    - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: The transfer server writes a log of each login and each stored file, with the time, the source address, the account, the file name, the size and the result code.
+      standing: Confirmed
+    - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: Satellite Operations does not activate storage B.
+      standing: Confirmed
+    - title: 'S2: Ostlemere Orbital, incident report of 2026-12-16. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The address 192.0.2.88 stored a second file with the same name and the same size, with the account svc-build.
+      standing: Confirmed
+    - title: 'S2: Ostlemere Orbital, incident report of 2026-12-16. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: These controls do not find a change on the build server before the release, because the release record then has the SHA-256 of the changed file.
+      standing: Confirmed
+    target_refs:
+    - AST:FW:Firmware:01
+    target_type: TDM
+    source: synthetic
+    rule:
+      name: Release file from wrong address
+      format: RootA with Elastic ES|QL
+      severity: high
+      text: |
+        name: Release file from wrong address
+        details: 'The rule does not trust the account, because the adversary used the correct one. Known benign causes: an engineer stores a corrected release under the same name, or the build server gets a new address. The index name, the field names and the folder name are proposals: check the mapping on the real log before use. The rule expects the result code 201 for a new file, and every other code, for example 204 for a replaced file, gives an alert. Known limits: The rule watches the transfer server. If an adversary changes the firmware on the build server, before the release, the wrong file comes from the right address, one time, with a signed record. Then this rule stays silent, and the comparison of the two SHA-256 values finds nothing either. The rule does not read the content of a file, and it does not see a file that the log does not record. State of the source ''Transfer server log of logins and stored files with address, account, file name and result code'' in Function 03: unassessed. Owner: Security Operations. Tested on synthetic logs in Elasticsearch 9.5.9: 5 result(s) on 5 log rows that must give an alert, none on 4 normal log rows. No real log was used.'
+        author: Proposed, not reviewed
+        severity: high
+        type: alert
+        class: behavioral
+        date: '2026-12-31'
+        detection:
+          language: elastic-esql-query
+          body: FROM ostlemere-transfer-files | WHERE event.action == "file-stored" AND STARTS_WITH(file.path, "/release/") AND (source.ip IS NULL OR source.ip != "192.0.2.21" OR http.response.status_code IS NULL OR http.response.status_code != 201) | KEEP @timestamp, source.ip, user.name, file.path, file.size, http.response.status_code
+        logsource:
+          product: Transfer server
+          service: Log of logins and stored files
+          audit:
+            source: Transfer server log of logins and stored files with address, account, file name and result code
+        references:
+        - AN:THR:Threat:00
+        - AN:ATT:Attack Path:00
+        - 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+        - 'S2: Ostlemere Orbital, incident report of 2026-12-16. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+        tags: meteorstorm
+        version: '1.0'
+        meteorstorm:
+          pce: PCE:TE:Terrestrial:00
+          seg: SEG:GR:Ground:00
+          svc: SVC:CP:Control Plane:00
+          ast: AST:FW:Firmware:01
+          playbook: PB-00
+          an:
+            eten: AN:DET:Detection Signature:00
+            tdm: AST:FW:Firmware:01
+      test:
+        good: true
+        text: 'Tested on synthetic logs in Elasticsearch 9.5.9: 5 result(s) on 5 log rows that must give an alert, none on 4 normal log rows. No real log was used.'
+        synthetic: true
+        fields:
+        - name: '@timestamp'
+          type: date
+        - name: event.action
+          type: keyword
+        - name: source.ip
+          type: ip
+        - name: user.name
+          type: keyword
+        - name: file.path
+          type: keyword
+        - name: file.size
+          type: long
+        - name: http.response.status_code
+          type: long
+        alert:
+        - row: '{"@timestamp": "2026-12-15T02:14:31.031Z", "event.action": "file-stored", "source.ip": "192.0.2.88", "user.name": "svc-build", "file.path": "/release/payload-controller-4.2.0.img", "file.size": 98304, "http.response.status_code": 204}'
+          count: 1
+          step_seconds: 0
+        - row: '{"@timestamp": "2026-12-10T09:00:00Z", "event.action": "file-stored", "source.ip": "192.0.2.88", "user.name": "svc-build", "file.path": "/release/practice-new-name.img", "file.size": 98304, "http.response.status_code": 201}'
+          count: 1
+          step_seconds: 0
+        - row: '{"@timestamp": "2026-12-10T10:00:00Z", "event.action": "file-stored", "source.ip": "192.0.2.21", "user.name": "svc-build", "file.path": "/release/practice-corrected.img", "file.size": 98304, "http.response.status_code": 204}'
+          count: 1
+          step_seconds: 0
+        - row: '{"@timestamp": "2026-12-10T11:00:00Z", "event.action": "file-stored", "source.ip": null, "user.name": "svc-build", "file.path": "/release/practice-no-address.img", "file.size": 98304, "http.response.status_code": 201}'
+          count: 1
+          step_seconds: 0
+        - row: '{"@timestamp": "2026-12-10T12:00:00Z", "event.action": "file-stored", "source.ip": "192.0.2.21", "user.name": "svc-build", "file.path": "/release/practice-no-code.img", "file.size": 98304, "http.response.status_code": null}'
+          count: 1
+          step_seconds: 0
+        normal:
+        - row: '{"@timestamp": "2026-12-14T10:20:04.031Z", "event.action": "file-stored", "source.ip": "192.0.2.21", "user.name": "svc-build", "file.path": "/release/payload-controller-4.2.0.img", "file.size": 98304, "http.response.status_code": 201}'
+          count: 1
+          step_seconds: 0
+        - row: '{"@timestamp": "2026-12-10T08:00:00Z", "event.action": "file-stored", "source.ip": "192.0.2.21", "user.name": "svc-build", "file.path": "/release/practice-old.img", "file.size": 98304, "http.response.status_code": 201}'
+          count: 1
+          step_seconds: 0
+        - row: '{"@timestamp": "2026-12-10T08:30:00Z", "event.action": "file-stored", "source.ip": "192.0.2.50", "user.name": "shift", "file.path": "/notes/shift.txt", "file.size": 98304, "http.response.status_code": 204}'
+          count: 1
+          step_seconds: 0
+        - row: '{"@timestamp": "2026-12-14T10:20:03Z", "event.action": "login", "source.ip": "192.0.2.21", "user.name": "svc-build", "file.path": null, "file.size": 98304, "http.response.status_code": null}'
+          count: 1
+          step_seconds: 0
+    playbook:
+      name: Release file from wrong address
+      steps: |-
+        ACT:00. assess, Security Operations: Calculate the SHA-256 of the file on the transfer server, and compare it with the release record.
+        ACT:01. assess, Security Operations: Read the log of the transfer server: which address and which account stored the file, when, and is there a work order?
+        ACT:02. contain, Satellite Operations: Do not activate storage B, and do not send the file again. Storage A continues to run.
+        ACT:03. contain, Security Operations: Block the account of the build server, svc-build.
+        ACT:04. contain, Security Operations: Separate the computer that stored the file, in this incident 192.0.2.88, from the network. Do not switch it off, because it holds evidence.
+        ACT:05. recover, Security Operations: Copy the changed file and the log of the transfer server first, because they are evidence.
+        ACT:06. recover, Security Operations: Give the account of the build server a new access key.
+        ACT:07. recover, Security Operations: Let the build server store the released file again, under a new name. Design and Engineering has a protected copy.
+        ACT:08. recover, Security Operations: Compare the SHA-256 with the release record before the upload.
+        ACT:09. recover, Satellite Operations: Send the new file to storage B in one pass. Do not touch storage A in any step.
+        ACT:10. recover, Satellite Operations: Compare the SHA-256 in the telemetry with the release record after the upload, and once more before the activation. The mission director decides about the activation.
+        ACT:11. report, Security Operations: Security Operations starts the clock when the company becomes aware of a significant incident: an early warning within 24 hours, an incident notification within 72 hours and a final report within one month. The Mission Lead approves each text before it is sent.
+      owner: Mission Lead
+      text: |
+        playbook: PB-00
+        name: Release file from wrong address
+        covers: AN:DET:Detection Signature:00
+        tdm: AST:FW:Firmware:01
+        trigger: 'AN:DET:Detection Signature:00 on AST:FW:Firmware:01. It fires for each file in the release folder that comes from a wrong address or replaces a file. Confidence: medium. One alert can be a corrected release under the same name. High confidence needs the comparison with the release record, which is the first action. No first action changes the satellite.'
+        roles:
+          accountable: Mission Lead
+          cyber: Security Operations
+          space: Satellite Operations
+        actions:
+        - id: ACT:00
+          stage: assess
+          domain: cyber
+          action: Calculate the SHA-256 of the file on the transfer server, and compare it with the release record.
+          element: AST:FW:Firmware:01
+          why: 'Cyber: it changes or reads a file on the ground, and not the satellite.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:01
+          stage: assess
+          domain: cyber
+          action: 'Read the log of the transfer server: which address and which account stored the file, when, and is there a work order?'
+          element: AST:DA:Data:02
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:02
+          stage: contain
+          domain: space
+          action: Do not activate storage B, and do not send the file again. Storage A continues to run.
+          element: AST:HW:Hardware:03
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:03
+          stage: contain
+          domain: cyber
+          action: Block the account of the build server, svc-build.
+          element: AST:DA:Data:01
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:04
+          stage: contain
+          domain: cyber
+          action: Separate the computer that stored the file, in this incident 192.0.2.88, from the network. Do not switch it off, because it holds evidence.
+          element: AST:HW:Hardware:01
+          why: 'Cyber: it changes the network access of a computer.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:05
+          stage: recover
+          domain: cyber
+          action: Copy the changed file and the log of the transfer server first, because they are evidence.
+          element: AST:FW:Firmware:01
+          why: 'Cyber: it changes or reads a file on the ground, and not the satellite.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:06
+          stage: recover
+          domain: cyber
+          action: Give the account of the build server a new access key.
+          element: AST:DA:Data:01
+          reversibility: disruptive
+          level: collaborative
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c:
+            - Satellite Operations
+            i: []
+        - id: ACT:07
+          stage: recover
+          domain: cyber
+          action: Let the build server store the released file again, under a new name. Design and Engineering has a protected copy.
+          element: AST:FW:Firmware:01
+          why: 'Cyber: it changes or reads a file on the ground, and not the satellite.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:08
+          stage: recover
+          domain: cyber
+          action: Compare the SHA-256 with the release record before the upload.
+          element: AST:FW:Firmware:01
+          why: 'Cyber: it changes or reads a file on the ground, and not the satellite.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:09
+          stage: recover
+          domain: space
+          action: Send the new file to storage B in one pass. Do not touch storage A in any step.
+          element: AST:HW:Hardware:03
+          reversibility: disruptive
+          level: collaborative
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c:
+            - Security Operations
+            i: []
+        - id: ACT:10
+          stage: recover
+          domain: space
+          action: Compare the SHA-256 in the telemetry with the release record after the upload, and once more before the activation. The mission director decides about the activation.
+          element: AST:HW:Hardware:03
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:11
+          stage: report
+          domain: cyber
+          action: 'Security Operations starts the clock when the company becomes aware of a significant incident: an early warning within 24 hours, an incident notification within 72 hours and a final report within one month. The Mission Lead approves each text before it is sent.'
+          element: AST:FW:Firmware:01
+          why: 'Cyber: it is a report and changes no state of the satellite.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+  - eten: AN:RES:Resilience Measure:00
+    short_name: Compare now, signature next
+    description: |-
+      Now, on the ground: a separate computer compares each update with the release record, and only then releases it for sending. It can read the release record and cannot change it, so an adversary on the transfer server cannot use it to write a wrong value into the record. In the next build, in orbit: the payload controller accepts only firmware with a valid signature. It checks the signature with a public key, and the secret key stays on the ground.
+
+      Counters: AN:THR:Threat:00, AN:ATT:Attack Path:00
+
+      Recurrence: AST:FW:Firmware:01 4, AST:HW:Hardware:01 2, AST:HW:Hardware:03 2. Counted in this chain only: the targets of the threat, the path and the detection, the waypoints, and the elements of the RDS and RSS.
+
+      Goal: Adapt. The measure changes the platform so that the same path does not work twice. Anticipate is rejected as the goal, because a new access key removes only this one opportunity. Withstand is rejected, because the update stopped. Recover is rejected, because it acts only afterwards.
+
+      Lifecycle: reachable
+
+      Cadence: phased
+
+      Satellite Operations: Satellite Operations sends only an update that the separate computer released, and compares the SHA-256 after the upload and once more before the activation.
+
+      Satellite Design and Engineering: Design and Engineering adds the check of the signature to the next version of the payload controller, and protects the secret key and the build server.
+
+      Compensating control: on AST:HW:Hardware:01: a separate computer compares each update with the release record before it is sent, since 2026-12-17.
+
+      Compensating control: on AST:DA:Data:01: the account svc-build has a new access key, since 2026-12-17.
+
+      Residual risk: Until the next build, the satellite itself still accepts any complete file, and the comparison is made only on the ground. Owner: Mission Lead (proposed). Closed when: the payload controller that checks signatures is in operation.
+
+      Residual risk: With signatures, the secret key on the ground becomes the thing to protect, and so does the build server that uses it. Owner: Design and Engineering. Closed when: the protection of the secret key and of the build server is built and checked.
+
+      Residual risk: Nobody knows how the adversary got the access key, so nobody knows if the new key is safe. Owner: Security Operations (proposed). Closed when: the way is found, or the account has a second factor.
+
+      Standing in the sources: Confirmed
+
+      Source: S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.; S2: Ostlemere Orbital, incident report of 2026-12-16. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.
+    sources:
+    - title: 'S1: Ostlemere Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: It does not check a signature.
+      standing: Confirmed
+    - title: 'S2: Ostlemere Orbital, incident report of 2026-12-16. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: Since 2026-12-17 a separate computer compares each update with the release record, and only then releases it for sending.
+      standing: Confirmed
+    - title: 'S2: Ostlemere Orbital, incident report of 2026-12-16. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: This computer can read the release record and cannot write to it.
+      standing: Confirmed
+    - title: 'S2: Ostlemere Orbital, incident report of 2026-12-16. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The payload controller then accepts only firmware with a valid signature, and it checks the signature with a public key.
+      standing: Confirmed
+    - title: 'S2: Ostlemere Orbital, incident report of 2026-12-16. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The secret key stays on the ground, and Design and Engineering must protect it and the build server.
+      standing: Confirmed
+    - title: 'S2: Ostlemere Orbital, incident report of 2026-12-16. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: It is not known how the adversary got it.
+      standing: Confirmed
+    target_refs:
+    - AST:FW:Firmware:01
+    target_type: TRE
+    source: synthetic

@@ -221,6 +221,10 @@ The folder `scenarios/skerrowmouth-and-marrowstone/` has two incidents in one po
 hypothetical. It has six simulated reports and statements, three graphs, one packet capture, and ten seconds of a satellite link.
 Each company has its own chain.
 
+The folder `scenarios/ostlemere-orbital/` has a hypothetical satellite operator. A firmware update arrives in the satellite without an
+error, and it is not the file that was released. It has two simulated reports, three graphs, two packet captures, and a small program
+that puts the sent file together.
+
 To make a chain of your own, copy the folder `aa22-076-satcom`, edit `scenarios.yaml`, and run:
 
 ```bash
