@@ -1,0 +1,803 @@
+# 2 hypothetical companies for training. SYNTHETIC: nothing here is real.
+# An example for training.
+# One root is one chain: no element names another chain.
+# Why these types, Skerrowmouth Harbor (taxonomy, version 3):
+# - AST:DA:Data:00 Stored offset: "Data Asset: Information generated, processed, or consumed by the platform." Reason: the report calls it a number that the echo sounder stores; it runs nothing.
+# - AST:SW:Software:00 Settings page: "Software Asset: Applications and logic executing operational tasks." Reason: "a small web page" that takes a value and stores it; the report does not say that it governs hardware, so not Firmware Asset.
+# - AST:HY:Hybrid:00 Maintenance network: "Hybrid Asset: Composite elements combining multiple asset types." Reason: a network is cables, devices and programs together; the report describes it as one thing.
+# - SVC:DP:Data Plane:00 Depth service: "Data Plane: Services for managing and orchestrating mission product functions." Reason: its result, the water under the keel, is what the pilot gets; changing a setting has its own service, the Maintenance service.
+# - SVC:CP:Control Plane:00 Maintenance service: "Control Plane: Services for managing and orchestrating platform control functions." Reason: it "changes the settings of the devices on board".
+# Why these types, Marrowstone Teleport (taxonomy, version 3):
+# - AST:DA:Data:00 Address table: "Data Asset: Information generated, processed, or consumed by the platform." Reason: a table with entries that the packing machine reads; the program that reads it is not named as an own thing.
+# - SEG:LI:Link:00 Satellite link enclave: "Link: Services and assets enabling platform communications across signal paths." Reason: the enclave carries the traffic between land and orbit, "across signal paths" in the words of the definition.
+# - SVC:DP:Data Plane:00 Internet service: "Data Plane: Services for managing and orchestrating mission product functions." Reason: the traffic of the customers is the product of the teleport.
+# - SVC:CP:Control Plane:02 Monitoring service: "Control Plane: Services for managing and orchestrating platform control functions." Reason: it counts and shows, for the operation; the customer does not get it.
+# - AST:HW:Hardware:02 Satellite: "Hardware Asset: Physical components supporting platform operations." Reason: the report describes only what the satellite does with the traffic, and names no program on board, so not Hybrid Asset.
+
+scenarios:
+- name: Skerrowmouth Harbor incident (training)
+  tlp: tlp:clear
+  pces:
+  - eten: PCE:AQ:Aquatic:00
+    short_name: Water in front of the port
+    description: The water zone in front of the port, where the pilot vessel operates; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Skerrowmouth Harbor, platform description. SYNTHETIC: a hypothetical organization for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: operates on the water in front of the port
+    segments:
+    - eten: SEG:AQ:Aquatic:00
+      short_name: Pilot vessel enclave
+      description: The enclave of services and assets on the water that brings a pilot to large ships.
+      sources:
+      - title: 'S1: Skerrowmouth Harbor, platform description. SYNTHETIC: a hypothetical organization for training. No fact here is real.'
+        url: ''
+        source: S1
+        passage: The pilot vessel brings a pilot to large ships.
+      services:
+      - eten: SVC:DP:Data Plane:00
+        short_name: Depth service
+        description: The service that gives the pilot the water under the keel.
+        sources:
+        - title: 'S1: Skerrowmouth Harbor, platform description. SYNTHETIC: a hypothetical organization for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The depth service gives the pilot the water under the keel.
+        assets:
+        - eten: AST:HW:Hardware:00
+          short_name: Transducer
+          description: The physical transducer in the bottom of the vessel, 1.5 metres below the water line, which sends and hears the sound.
+          sources:
+          - title: 'S1: Skerrowmouth Harbor, platform description. SYNTHETIC: a hypothetical organization for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: Its transducer is in the bottom of the vessel, 1.5 metres below the water line.
+        - eten: AST:HW:Hardware:01
+          short_name: Echo sounder
+          description: The physical echo sounder, address 192.0.2.21, which measures the depth and sends it with the offset each second.
+          sources:
+          - title: 'S1: Skerrowmouth Harbor, platform description. SYNTHETIC: a hypothetical organization for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The echo sounder measures the depth of the water with sound.
+          additional_parents:
+          - SVC:CP:Control Plane:00
+        - eten: AST:HW:Hardware:02
+          short_name: Display on the bridge
+          description: The physical display, address 192.0.2.30, which adds the depth and the offset and shows the water under the keel.
+          sources:
+          - title: 'S1: Skerrowmouth Harbor, platform description. SYNTHETIC: a hypothetical organization for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: This display adds the depth and the offset and shows the result as water under the keel.
+          additional_parents:
+          - SVC:DP:Data Plane:01
+        - eten: AST:DA:Data:00
+          short_name: Stored offset
+          description: The stored distance between the transducer and the keel, as a number in the echo sounder. The correct value is -1.9 metres.
+          sources:
+          - title: 'S1: Skerrowmouth Harbor, platform description. SYNTHETIC: a hypothetical organization for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The echo sounder stores the distance between the transducer and the keel as a number, the offset.
+          additional_parents:
+          - SVC:CP:Control Plane:00
+      - eten: SVC:DP:Data Plane:01
+        short_name: Pilot service
+        description: The service that brings pilots to ships.
+        sources:
+        - title: 'S1: Skerrowmouth Harbor, platform description. SYNTHETIC: a hypothetical organization for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The pilot service brings pilots to ships.
+  - eten: PCE:TE:Terrestrial:00
+    short_name: Harbor on land
+    description: The land zone with the harbor office and its maintenance network; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Skerrowmouth Harbor, platform description. SYNTHETIC: a hypothetical organization for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The harbor office is on land.
+    segments:
+    - eten: SEG:GR:Ground:00
+      short_name: Harbor network enclave
+      description: The enclave of services and assets on land that operates the devices, the networks and the settings.
+      sources:
+      - title: 'S1: Skerrowmouth Harbor, platform description. SYNTHETIC: a hypothetical organization for training. No fact here is real.'
+        url: ''
+        source: S1
+        passage: The technical office operates the devices, the networks and the settings.
+      services:
+      - eten: SVC:DP:Data Plane:02
+        short_name: Tide service
+        description: The service that gives the height of the tide.
+        sources:
+        - title: 'S1: Skerrowmouth Harbor, platform description. SYNTHETIC: a hypothetical organization for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The tide service gives the height of the tide.
+        assets:
+        - eten: AST:DA:Data:02
+          short_name: Tide data
+          description: The transmitted tide data that the harbor office sends to the vessel each hour.
+          sources:
+          - title: 'S1: Skerrowmouth Harbor, platform description. SYNTHETIC: a hypothetical organization for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The harbor office sends the tide data to the vessel each hour
+      - eten: SVC:CP:Control Plane:00
+        short_name: Maintenance service
+        description: The service that changes the settings of the devices on board.
+        sources:
+        - title: 'S1: Skerrowmouth Harbor, platform description. SYNTHETIC: a hypothetical organization for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The maintenance service changes the settings of the devices on board.
+        additional_parents:
+        - SEG:AQ:Aquatic:00
+        assets:
+        - eten: AST:HW:Hardware:03
+          short_name: Computer of the technicians
+          description: The physical computer of the technicians, address 198.51.100.15.
+          sources:
+          - title: 'S1: Skerrowmouth Harbor, platform description. SYNTHETIC: a hypothetical organization for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: 198.51.100.15, computer of the technicians, network card 02:00:5e:10:00:15
+        - eten: AST:DA:Data:01
+          short_name: Settings log
+          description: The stored log of each change of a setting, with the time, the address, the old value and the new value.
+          sources:
+          - title: 'S1: Skerrowmouth Harbor, platform description. SYNTHETIC: a hypothetical organization for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The echo sounder writes a settings log with the time, the address, the old value and the new value.
+        - eten: AST:SW:Software:00
+          short_name: Settings page
+          description: The small web page of the echo sounder, address 198.51.100.21, on which the offset is changed; it has no encryption and one account for all technicians.
+          sources:
+          - title: 'S1: Skerrowmouth Harbor, platform description. SYNTHETIC: a hypothetical organization for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The offset is changed on the settings page of the echo sounder, a small web page without encryption.
+        - eten: AST:HY:Hybrid:00
+          short_name: Maintenance network
+          description: The combined hardware and software of the network 198.51.100.0/24, which reaches the vessel by a cable, only while the vessel is at its berth.
+          sources:
+          - title: 'S1: Skerrowmouth Harbor, platform description. SYNTHETIC: a hypothetical organization for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The maintenance network 198.51.100.0/24 reaches the vessel by a cable, only while the vessel is at its berth.
+  analytics:
+  - eten: AN:THR:Threat:00
+    short_name: Changed depth offset
+    description: 'An unknown adversary changed the stored offset of the echo sounder from -1.9 to 1.9 without permission. Assessed capability: a device with the address 198.51.100.66 in the maintenance network, and the account service with its password. Effect: the display showed 3.8 metres too much water, and the pilot vessel touched the sandbank on 2026-11-18 at 02:31. The vessel and the display are the effect and not the target. Confidence: high for the change, because the recording shows the message with the new value, and the next depth sentence has it. No statement for the person and the purpose: no source states who used the address. Excluded: old tide data. Gate: it is not adversary activity, the echo sounder uses no tide data, and the last value was correct. Excluded: a mistake of a technician. Gate: there was no work order, and the two technicians stated that they did not work in this night. Excluded: an attack on the satellite. Gate: no record shows a connection, and no record
+      shows that there is none; the question is open. Coverage: Pilot vessel enclave. It is thin for Harbor network enclave, which has no threat of its own. Source: S1, report 1 platform, S2, report 2 incident. All are synthetic.'
+    sources:
+    - title: 'S2: Skerrowmouth Harbor, incident report of 2026-11-19. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: An unknown person changed the stored offset of the echo sounder from -1.9 to 1.9 without permission.
+    - title: 'S2: Skerrowmouth Harbor, incident report of 2026-11-19. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The identity and the purpose are not known.
+    - title: 'S2: Skerrowmouth Harbor, incident report of 2026-11-19. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The report excludes ordinary maintenance.
+    - title: 'S1: Skerrowmouth Harbor, platform description. SYNTHETIC: a hypothetical organization for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The echo sounder uses no satellite and no tide data.
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:ATT:Attack Path:00
+    short_name: Maintenance network to offset
+    description: |-
+      Waypoints: AST:HY:Hybrid:00 Maintenance network, then AST:SW:Software:00 Settings page, then AST:DA:Data:00 Stored offset. Entry: the adversary must connect a device to the maintenance network while the vessel is at its berth. RDS:00 observes it, because the address 198.51.100.66 is in no list. Next: the adversary must log in to the settings page, 2026-11-18 at 02:04:31, and send the new number. RDS:01 observes it, with the time and the address. Objective: the number must change, 02:05:14. RDS:02 observes it, because the next depth sentence has the offset 1.9. The display and the pilot are not waypoints, because the adversary does nothing there.
+      RDS:00 | Addresses that speak in the recording of the maintenance network | observed on Maintenance network | unassessed. Owner: technical office.
+      RDS:01 | Settings log with the time, the address, the old value and the new value | observed on Settings page | Partial: it stays on the vessel, and nobody on land receives it. Owner: technical office.
+      RDS:02 | Depth sentences with the offset, in the recording of the boat network | observed on Stored offset | unassessed. Owner: technical office.
+      RSS: empty list. The adversary changed nothing in the physical layer.
+      Confidence: high for the three waypoints, because the recording shows the login, the message and the first false sentence. Source: S1, report 1 platform, S2, report 2 incident, S3, statement of the technical office. All are synthetic.
+    sources:
+    - title: 'S1: Skerrowmouth Harbor, platform description. SYNTHETIC: a hypothetical organization for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: a recording of both networks of the vessel, made by a small computer on board
+    - title: 'S2: Skerrowmouth Harbor, incident report of 2026-11-19. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The address 198.51.100.66 logged in to the settings page with the account service.
+    - title: 'S2: Skerrowmouth Harbor, incident report of 2026-11-19. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The same address changed the offset from -1.9 to 1.9.
+    - title: 'S3: Skerrowmouth Harbor, statement of the owner of the settings log, 2026-11-20. SYNTHETIC: a hypothetical document for training. No fact here is real.'
+      url: ''
+      source: S3
+      passage: 'State of the source: Partial.'
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:DET:Detection Signature:00
+    short_name: Offset changed or not approved
+    description: 'The rule reads the settings log of the echo sounder. It gives an alert when the stored offset changes, or when it is not the approved value of this vessel, -1.9 metres. It did not run on the real log of the harbor. Not operational: a proposal. It covers AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S1, report 1 platform, S2, report 2 incident, S3, statement of the technical office. All are synthetic.'
+    sources:
+    - title: 'S1: Skerrowmouth Harbor, platform description. SYNTHETIC: a hypothetical organization for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The echo sounder writes a settings log with the time, the address, the old value and the new value.
+    - title: 'S2: Skerrowmouth Harbor, incident report of 2026-11-19. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: it gives an alert when the stored offset changes or when it is not the value of this vessel. It was not yet tested on the settings log of the vessel.
+    - title: 'S3: Skerrowmouth Harbor, statement of the owner of the settings log, 2026-11-20. SYNTHETIC: a hypothetical document for training. No fact here is real.'
+      url: ''
+      source: S3
+      passage: Nobody on land receives it.
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TDM
+    source: synthetic
+    rule:
+      name: Offset changed or not approved
+      format: RootA with Elastic ES|QL
+      severity: high
+      text: |
+        name: Offset changed or not approved
+        details: 'Possible benign causes: an ordered change after the transducer was moved, or a first value after a repair. Known limits: the rule sees only a change that is in the settings log. The log stays on the vessel, so without a way to land the alert comes only when a person brings the log. Required source: RDS:01, Partial: held, but nobody on land receives it. Index and field names are proposals. The query ran in a test Elasticsearch 9.5.9 on small test records, and the rule was not made in Elastic.'
+        author: Proposed, not reviewed
+        severity: high
+        type: alert
+        class: behavioral
+        date: '2026-12-30'
+        detection:
+          language: elastic-esql-query
+          body: |-
+            FROM skerrowmouth-settings-*
+            | WHERE setting.name == "offset"
+            | WHERE setting.new_value != setting.old_value OR setting.new_value != -1.9 OR setting.new_value IS NULL
+            | KEEP @timestamp, source.ip, setting.old_value, setting.new_value
+        logsource:
+          product: elastic
+          service: settings-log
+        references:
+        - AN:THR:Threat:00
+        - AN:ATT:Attack Path:00
+        - 'S1: Skerrowmouth Harbor, platform description. SYNTHETIC: a hypothetical organization for training. No fact here is real.'
+        - 'S2: Skerrowmouth Harbor, incident report of 2026-11-19. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+        - 'S3: Skerrowmouth Harbor, statement of the owner of the settings log, 2026-11-20. SYNTHETIC: a hypothetical document for training. No fact here is real.'
+        tags: meteorstorm
+        version: '1.0'
+        meteorstorm:
+          pce: PCE:AQ:Aquatic:00
+          seg: SEG:AQ:Aquatic:00
+          svc: SVC:DP:Data Plane:00
+          ast: AST:DA:Data:00
+          playbook: PB-00
+          an:
+            eten: AN:DET:Detection Signature:00
+            tdm: AST:DA:Data:00
+    playbook:
+      name: Offset changed or not approved
+      owner: Security Operations
+      steps:
+      - Compare the stored offset with the approved value of this vessel, -1.9 metres. Is this alert real, and is it aimed at us?
+      - 'Call the vessel: do not use the display. Use the chart, the tide and a hand measurement.'
+      - Take the cable of the maintenance network off the vessel, and keep a copy of the settings log.
+      - Write the approved offset -1.9 again.
+      - Compare the display with the known depth at the berth before the vessel leaves.
+      - Security Operations tells the harbor master and the technical office, writes down what is not known, and starts the 24-hour clock when the harbor becomes aware.
+      text: |
+        playbook: PB-00
+        name: Offset changed or not approved
+        covers: AN:DET:Detection Signature:00
+        tdm: AST:DA:Data:00
+        trigger: 'AN:DET:Detection Signature:00 on AST:DA:Data:00. Confidence: medium. One line with a wrong offset is enough to call the vessel, because the call changes nothing on board. High confidence needs the work order or the answer of the technicians.'
+        roles:
+          accountable: Mission Lead
+          cyber: Security Operations
+          space: Satellite Operations
+        actions:
+        - id: ACT:00
+          stage: assess
+          domain: cyber
+          action: Compare the stored offset with the approved value of this vessel, -1.9 metres. Is this alert real, and is it aimed at us?
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:01
+          stage: contain
+          domain: space
+          action: 'Call the vessel: do not use the display. Use the chart, the tide and a hand measurement.'
+          element: AST:HW:Hardware:02
+          why: 'Space: it changes how the vessel is steered, which is mission operational state.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:02
+          stage: contain
+          domain: cyber
+          action: Take the cable of the maintenance network off the vessel, and keep a copy of the settings log.
+          element: AST:HY:Hybrid:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:03
+          stage: recover
+          domain: cyber
+          action: Write the approved offset -1.9 again.
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:04
+          stage: recover
+          domain: space
+          action: Compare the display with the known depth at the berth before the vessel leaves.
+          element: AST:HW:Hardware:02
+          why: 'Space: it decides if the vessel can operate.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:05
+          stage: report
+          domain: cyber
+          action: Security Operations tells the harbor master and the technical office, writes down what is not known, and starts the 24-hour clock when the harbor becomes aware.
+          element: AST:DA:Data:01
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+  - eten: AN:RES:Resilience Measure:00
+    short_name: Depth check and value limit
+    description: 'Goal: Adapt, because the measure changes the vessel so that the same path does not work twice. 1. The crew compares the display with a known depth at the berth before each trip. 2. The settings page gets one account for each person. 3. The echo sounder refuses a value that is not possible for this vessel. Anticipate is rejected: the page is still there, and the adversary can still try. Withstand is rejected: the vessel stays at the berth if the numbers are different, so the mission does not continue. Recover is rejected: the approved number alone does not stop the next change. Recurrence, counted in threat, path and signature as target, as waypoint and as place of observation: Stored offset 5, Maintenance network 2, Settings page 2. Lifecycle: reachable. The number and the page can be changed at the berth. Cadence: phased. Now: part 1, since 2026-11-19. Planned: parts 2 and 3, in the first quarter of 2027. Compensating control: the comparison before each trip, applied to
+      Display on the bridge. Residual risk: until the new page is installed, each person on the maintenance network can still reach it. Owner: the technical office of the harbor. Closed when parts 2 and 3 are in operation. Satellite Operations: the crew makes the comparison and writes it down. Satellite Design and Engineering: the technical office installs the accounts and the limit. The parts of the two departments are proposals. It counters AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S2, report 2 incident. All are synthetic.'
+    sources:
+    - title: 'S2: Skerrowmouth Harbor, incident report of 2026-11-19. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: the crew compares the display with a known depth at the berth before each trip
+    - title: 'S2: Skerrowmouth Harbor, incident report of 2026-11-19. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: the settings page gets one account for each person, and the echo sounder refuses a value that is not possible for this vessel
+    - title: 'S2: Skerrowmouth Harbor, incident report of 2026-11-19. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The technical office owns this risk.
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TRE
+    source: synthetic
+- name: Marrowstone Teleport incident (training)
+  tlp: tlp:clear
+  pces:
+  - eten: PCE:OR:Orbital:00
+    short_name: Orbit of the satellite
+    description: The zone in orbit around the Earth where the satellite operates; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Marrowstone Teleport, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The satellite is in orbit around the Earth.
+  - eten: PCE:TE:Terrestrial:00
+    short_name: Teleport on land
+    description: The land zone with the ground station and its large antennas; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Marrowstone Teleport, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The teleport is a ground station on land with large antennas.
+    segments:
+    - eten: SEG:LI:Link:00
+      short_name: Satellite link enclave
+      description: The enclave of services and assets that brings the traffic of the customers from the teleport through the satellite to the terminals.
+      sources:
+      - title: 'S1: Marrowstone Teleport, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        url: ''
+        source: S1
+        passage: The antenna sends it to the satellite, and the satellite sends it to the terminals.
+      additional_parents:
+      - PCE:OR:Orbital:00
+      services:
+      - eten: SVC:DP:Data Plane:00
+        short_name: Internet service
+        description: The service that brings the traffic to the customers.
+        sources:
+        - title: 'S1: Marrowstone Teleport, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The internet service brings the traffic to the customers.
+        assets:
+        - eten: AST:DA:Data:00
+          short_name: Address table
+          description: The stored table of the packing machine that says which terminal gets which traffic, and can order a copy to a second terminal.
+          sources:
+          - title: 'S1: Marrowstone Teleport, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: Each entry says which terminal gets which traffic, and with which packet identifier (PID).
+          additional_parents:
+          - SVC:CP:Control Plane:00
+        - eten: AST:HW:Hardware:00
+          short_name: Packing machine
+          description: The physical computer that puts the traffic into a transport stream for the satellite.
+          sources:
+          - title: 'S1: Marrowstone Teleport, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: a computer, the packing machine, puts the traffic into a transport stream for the satellite
+        - eten: AST:HW:Hardware:01
+          short_name: Antennas
+          description: The physical large antennas that send the traffic to the satellite.
+          sources:
+          - title: 'S1: Marrowstone Teleport, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: a ground station on land with large antennas
+        - eten: AST:HW:Hardware:02
+          short_name: Satellite
+          description: The physical satellite that sends the traffic to the terminals.
+          sources:
+          - title: 'S1: Marrowstone Teleport, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: the satellite sends it to the terminals
+        - eten: AST:HW:Hardware:03
+          short_name: Terminal of the port office
+          description: The physical terminal 02:00:5e:20:00:11 of the port office, with the packet identifier 0x0100.
+          sources:
+          - title: 'S1: Marrowstone Teleport, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: 02:00:5e:20:00:11, PID 0x0100, port office of Skerrowmouth Harbor, bought speed 10 megabits per second
+          additional_parents:
+          - SVC:CP:Control Plane:01
+      - eten: SVC:CP:Control Plane:01
+        short_name: Encryption service
+        description: The service that encrypts the traffic of each terminal.
+        sources:
+        - title: 'S1: Marrowstone Teleport, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The encryption service encrypts the traffic of each terminal.
+    - eten: SEG:GR:Ground:00
+      short_name: Teleport management enclave
+      description: The enclave of services and assets on land that operates the terminals, the accounts and the logs.
+      sources:
+      - title: 'S1: Marrowstone Teleport, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        url: ''
+        source: S1
+        passage: The security team operates the accounts and the logs.
+      services:
+      - eten: SVC:CP:Control Plane:00
+        short_name: Terminal management service
+        description: The service that registers terminals and their keys.
+        sources:
+        - title: 'S1: Marrowstone Teleport, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The terminal management service registers terminals and their keys.
+        assets:
+        - eten: AST:DA:Data:01
+          short_name: Account list
+          description: The stored list of the accounts that can log in to the management.
+          sources:
+          - title: 'S1: Marrowstone Teleport, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: A person needs an account in this list to log in to the management.
+        - eten: AST:DA:Data:02
+          short_name: Terminal list
+          description: The stored list of each terminal with its key.
+          sources:
+          - title: 'S1: Marrowstone Teleport, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The terminal list has each terminal with its key.
+          additional_parents:
+          - SVC:CP:Control Plane:01
+        - eten: AST:DA:Data:03
+          short_name: Management log
+          description: The stored log of each login, each new terminal and each change of the address table, with the time, the account and the address.
+          sources:
+          - title: 'S1: Marrowstone Teleport, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The management log has each login, each new terminal and each change of the address table, with the time, the account and the address.
+          additional_parents:
+          - SVC:CP:Control Plane:02
+      - eten: SVC:CP:Control Plane:02
+        short_name: Monitoring service
+        description: The service that counts the traffic of each customer.
+        sources:
+        - title: 'S1: Marrowstone Teleport, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The monitoring service counts the traffic of each customer.
+  analytics:
+  - eten: AN:THR:Threat:00
+    short_name: False entry in the address table
+    description: 'An unknown adversary added an entry to the address table without permission, and it copies the traffic of the port office to an unknown terminal. Assessed capability: use of the forgotten account noc-temp from the address 203.0.113.140, a new terminal 02:00:5e:20:00:66 with its own key, and a terminal of this kind that is switched on. Effect: since 2026-11-18 at 02:12, each packet for the port office was sent two times, the link was full, and an unknown person received the traffic. Confidence: high for the entry, because the management log has it, and the counter of terminal 66 went up together with the counter of the port office. Low for the person and the purpose: no source states who used the account. Excluded: a fault in the software. Gate: it is not adversary activity, and the machine did what the entry ordered. Excluded: a large download of the customer. Gate: it is not adversary activity, and the same packets went to two terminals. Excluded: ordinary work. Gate:
+      the network team ordered no entry and no new terminal. Excluded: a connection with the accident of the pilot vessel. Gate: no record shows a connection, and no record shows that there is none; the question is open. Coverage: Satellite link enclave and Teleport management enclave, because the table is in both. Source: S1, report 1 platform, S2, report 2 incident. All are synthetic.'
+    sources:
+    - title: 'S2: Marrowstone Teleport, incident report of 2026-11-19. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: An unknown person used a forgotten account and added an entry to the address table.
+    - title: 'S2: Marrowstone Teleport, incident report of 2026-11-19. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The counter of terminal 66 went up together with the counter of the port office.
+    - title: 'S2: Marrowstone Teleport, incident report of 2026-11-19. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The identity and the purpose are not known.
+    - title: 'S1: Marrowstone Teleport, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The machine then packs each packet two times.
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:ATT:Attack Path:00
+    short_name: Account to address table
+    description: |-
+      Waypoints: AST:DA:Data:01 Account list, then AST:DA:Data:02 Terminal list, then AST:DA:Data:00 Address table. Entry: the adversary must log in with an account of the list, noc-temp, 2026-11-18 at 02:09:02. RDS:00 observes it. Next: the adversary must register the new terminal with its key, 02:09:41. RDS:01 observes it. Objective: the adversary must add the entry that orders the copy, 02:12:07. RDS:02 observes it. The packing machine and the satellite are not waypoints, because they only do what the table orders.
+      RDS:00 | Login line of the management log, with account and address | observed on Account list | Available: the security team receives each line at once and can search it.
+      RDS:01 | Line of the management log for a new terminal, with account and order | observed on Terminal list | Available: the security team receives each line at once and can search it.
+      RDS:02 | Line of the management log for a change of the address table | observed on Address table | Available: the security team receives each line at once and can search it.
+      RSS: empty list. No step changes the radio signal.
+      Confidence: high for the three waypoints, because the management log has one line for each of them. Source: S1, report 1 platform, S2, report 2 incident, S3, statement of the security team. All are synthetic.
+    sources:
+    - title: 'S2: Marrowstone Teleport, incident report of 2026-11-19. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The account noc-temp logged in from the address 203.0.113.140.
+    - title: 'S2: Marrowstone Teleport, incident report of 2026-11-19. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: registered a new terminal, 02:00:5e:20:00:66, with its own key
+    - title: 'S2: Marrowstone Teleport, incident report of 2026-11-19. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: added an entry to the address table
+    - title: 'S3: Marrowstone Teleport, statement of the owner of the management log, 2026-11-20. SYNTHETIC: a hypothetical document for training. No fact here is real.'
+      url: ''
+      source: S3
+      passage: 'State of the source: Available.'
+    - title: 'S1: Marrowstone Teleport, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The security team receives it at once and can search it.
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:DET:Detection Signature:00
+    short_name: Second receiver without an order
+    description: 'The rule reads each new entry of the address table. It gives an alert when one customer has a second receiver and no order explains it. Not operational: a proposal. It covers AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S1, report 1 platform, S2, report 2 incident. All are synthetic.'
+    sources:
+    - title: 'S1: Marrowstone Teleport, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The management log has each login, each new terminal and each change of the address table, with the time, the account and the address.
+    - title: 'S2: Marrowstone Teleport, incident report of 2026-11-19. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: the security team gets an alert when a customer has a second receiver without an order
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TDM
+    source: synthetic
+    rule:
+      name: Second receiver without an order
+      format: RootA with Elastic ES|QL
+      severity: high
+      text: |
+        name: Second receiver without an order
+        details: 'Possible benign causes: a second terminal that a customer ordered and whose order is not in the list yet, or a test of the network team. Known limits: the log does not have the order. The field order.id is added from the list of the customers before the search, and this step does not exist yet. The rule is silent if a person writes a false order. Required source: RDS:02, Available: the management log. Index and field names are proposals. The query ran in a test Elasticsearch 9.5.9 on small test records, and the rule was not made in Elastic.'
+        author: Proposed, not reviewed
+        severity: high
+        type: alert
+        class: behavioral
+        date: '2026-12-30'
+        detection:
+          language: elastic-esql-query
+          body: |-
+            FROM marrowstone-management-*
+            | WHERE event.action == "table-entry-added"
+            | WHERE entry.receiver != customer.terminal OR entry.receiver IS NULL
+            | WHERE order.id IS NULL
+            | KEEP @timestamp, user.name, source.ip, customer.terminal, entry.receiver
+        logsource:
+          product: elastic
+          service: management-log
+        references:
+        - AN:THR:Threat:00
+        - AN:ATT:Attack Path:00
+        - 'S1: Marrowstone Teleport, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        - 'S2: Marrowstone Teleport, incident report of 2026-11-19. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+        tags: meteorstorm
+        version: '1.0'
+        meteorstorm:
+          pce: PCE:TE:Terrestrial:00
+          seg: SEG:LI:Link:00
+          svc: SVC:DP:Data Plane:00
+          ast: AST:DA:Data:00
+          playbook: PB-00
+          an:
+            eten: AN:DET:Detection Signature:00
+            tdm: AST:DA:Data:00
+    playbook:
+      name: Second receiver without an order
+      owner: Security Operations
+      steps:
+      - Ask the network team and the customer for the order of the second receiver. Is this alert real, and is it aimed at us?
+      - Save a copy of the address table and of the management log, because they are evidence.
+      - Remove the false entry from the address table.
+      - Close the account that made the entry, and remove the unknown terminal from the list.
+      - Compare what the teleport sends to the customer with what the terminal of the customer receives.
+      - Security Operations tells the port that an unknown person received its traffic, and starts the 24-hour clock when the teleport becomes aware.
+      text: |
+        playbook: PB-00
+        name: Second receiver without an order
+        covers: AN:DET:Detection Signature:00
+        tdm: AST:DA:Data:00
+        trigger: 'AN:DET:Detection Signature:00 on AST:DA:Data:00. Confidence: medium. One entry without an order can be work that was not written down. High confidence needs the answer of the network team. The first actions change nothing for the customer.'
+        roles:
+          accountable: Mission Lead
+          cyber: Security Operations
+          space: Satellite Operations
+        actions:
+        - id: ACT:00
+          stage: assess
+          domain: cyber
+          action: Ask the network team and the customer for the order of the second receiver. Is this alert real, and is it aimed at us?
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:01
+          stage: contain
+          domain: cyber
+          action: Save a copy of the address table and of the management log, because they are evidence.
+          element: AST:DA:Data:03
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:02
+          stage: contain
+          domain: cyber
+          action: Remove the false entry from the address table.
+          element: AST:DA:Data:00
+          why: 'Cyber: it changes a table of the packing machine and not the state of the link equipment.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:03
+          stage: contain
+          domain: cyber
+          action: Close the account that made the entry, and remove the unknown terminal from the list.
+          element: AST:DA:Data:01
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:04
+          stage: recover
+          domain: space
+          action: Compare what the teleport sends to the customer with what the terminal of the customer receives.
+          element: AST:HW:Hardware:03
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:05
+          stage: report
+          domain: cyber
+          action: Security Operations tells the port that an unknown person received its traffic, and starts the 24-hour clock when the teleport becomes aware.
+          element: AST:DA:Data:00
+          why: 'Cyber: it is a report and changes no state of the link.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+  - eten: AN:RES:Resilience Measure:00
+    short_name: Hourly check of the table
+    description: 'Goal: Adapt, because the measure changes the teleport so that the same path does not work twice. 1. A program compares the address table with the list of the customers every hour. 2. The accounts of a person who leaves are closed on the last day. Anticipate is rejected: part 2 removes one opportunity, but another account can still write into the table. Withstand is rejected: the link is full while the copy is sent. Recover is rejected: the removal of the entry alone does not stop the next one. Recurrence, counted in threat, path and signature as target, as waypoint and as place of observation: Address table 5, Account list 2, Terminal list 2. Lifecycle: reachable. The table and the accounts are on land. Cadence: in-force. Both parts are in operation since 2026-11-19. Limit of the measure: a false entry can stay for one hour, and the network team knows it. Satellite Operations: the network team keeps the list of the customers and the table equal. Satellite Design and Engineering:
+      the network team maintains the program that compares. The parts of the two departments are proposals. It counters AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S2, report 2 incident. All are synthetic.'
+    sources:
+    - title: 'S2: Marrowstone Teleport, incident report of 2026-11-19. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: a program compares the address table with the list of the customers every hour
+    - title: 'S2: Marrowstone Teleport, incident report of 2026-11-19. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The accounts of a person who leaves are closed on the last day.
+    - title: 'S2: Marrowstone Teleport, incident report of 2026-11-19. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: a false entry can stay for one hour
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TRE
+    source: synthetic

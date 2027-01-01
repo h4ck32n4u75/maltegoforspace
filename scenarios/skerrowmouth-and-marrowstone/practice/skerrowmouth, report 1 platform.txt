@@ -1,0 +1,26 @@
+TLP:CLEAR
+Skerrowmouth Harbor, platform description. SYNTHETIC: a hypothetical organization for training. No fact here is real.
+
+Skerrowmouth Harbor operates a small port and one pilot vessel. The pilot vessel brings a pilot to large ships. It is 28 metres long and operates on the water in front of the port. The harbor office is on land.
+
+Vessel. The echo sounder measures the depth of the water with sound. Its transducer is in the bottom of the vessel, 1.5 metres below the water line. The keel is 1.9 metres lower than the transducer. The draught is 3.4 metres. The echo sounder uses no satellite and no tide data.
+
+Stored offset. The echo sounder stores the distance between the transducer and the keel as a number, the offset. The correct value is -1.9 metres. The echo sounder sends the depth below the transducer and the offset each second, as a DPT sentence of NMEA 0183, to the display on the bridge.
+
+Display. This display adds the depth and the offset and shows the result as water under the keel. An alarm rings when the result is below 2 metres.
+
+Settings page. The offset is changed on the settings page of the echo sounder, a small web page without encryption. All technicians use one account, with the name service, and one password. The page accepts each number. The echo sounder writes a settings log with the time, the address, the old value and the new value. The log stays on the vessel, and nobody on land reads it.
+
+Networks. The boat network 192.0.2.0/26 connects the echo sounder (192.0.2.21) and the display (192.0.2.30). The maintenance network 198.51.100.0/24 reaches the vessel by a cable, only while the vessel is at its berth.
+
+Devices of the maintenance network
+198.51.100.15, computer of the technicians, network card 02:00:5e:10:00:15
+198.51.100.21, settings page of the echo sounder, network card 02:00:5e:10:00:21
+
+Port office. The office reaches the internet through a firewall and through the satellite service of Marrowstone Teleport. The harbor office sends the tide data to the vessel each hour, at 50 minutes after the hour, through this service. The tide data tells the pilot how much water to add to the depth on the chart.
+
+Services. The depth service gives the pilot the water under the keel. The tide service gives the height of the tide. The maintenance service changes the settings of the devices on board. The pilot service brings pilots to ships.
+
+Records. The settings log on the vessel, the log of the firewall in the port office, the record of the tide gauge at the harbor wall, and a recording of both networks of the vessel, made by a small computer on board.
+
+Teams. The crew operates the vessel. The technical office operates the devices, the networks and the settings. The harbor master decides.

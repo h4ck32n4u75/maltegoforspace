@@ -1,0 +1,30 @@
+TLP:CLEAR
+Skerrowmouth Harbor, incident report of 2026-11-19. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.
+
+First sentences of the duty officer, written at 02:50. The pilot vessel left its berth at 02:10. It touched the sandbank at 02:31. At that moment, the display said 3.8 metres under the keel. Probably the vessel had old tide data, because the satellite was attacked.
+
+Summary after the examination. An unknown person changed the stored offset of the echo sounder from -1.9 to 1.9 without permission. The display then showed 3.8 metres too much water. The vessel touched the ground at low speed. Nobody was hurt, and the vessel came free with the next wave.
+
+Timeline.
+2026-11-18 01:50. The last tide data arrived: 1.2 metres above chart zero. The value was correct.
+2026-11-18 02:04:31. The address 198.51.100.66 logged in to the settings page with the account service. Nobody was on board.
+2026-11-18 02:05:14. The same address changed the offset from -1.9 to 1.9. The echo sounder accepted the value.
+2026-11-18 02:05:15. The first DPT sentence with the offset 1.9 was sent.
+2026-11-18 02:08. The crew came on board.
+2026-11-18 02:09. The crew removed the cable of the maintenance network.
+2026-11-18 02:10. The vessel left the berth.
+2026-11-18 02:27. The display showed 5.0 metres under the keel. The pilot trusted this number more than the chart, which is eight months old. The sand moves there each winter.
+2026-11-18 02:31. The vessel touched the sandbank. The display showed 3.8 metres. The alarm did not ring, because it uses the shown value.
+
+Independent witness. For the place of 02:27, the chart says 3.4 metres at the lowest tide. The tide gauge at the harbor wall said 1.2 metres more. That is 4.6 metres of water, and the vessel needs 3.4 metres. So 1.2 metres were left. In the morning of 2026-11-18, a boat measured this place by hand, with a weight on a line, and found the same depth as the chart.
+
+What is known about the adversary. The identity and the purpose are not known. The address 198.51.100.66 is in no list of the harbor. Its network card has the number 02:00:5e:10:00:66, and the computer of the technicians has a different one. It is not known if the person understood what the number does.
+
+Other explanations that were examined.
+Old tide data. The echo sounder uses no tide data, and the last tide data was correct. The report excludes this cause.
+A mistake of a technician. The change before this one was made on 2026-10-28, from the computer of the technicians, with the value -1.9. The two technicians stated on 2026-11-18 that they did not work in this night. There was no work order. The report excludes ordinary maintenance.
+An attack on the satellite. Marrowstone Teleport had a different incident in the same night. The log of the firewall in the port office has no line from the maintenance network in this night. The records that we have show no connection between the two incidents. They also do not show that there is none. This question is open.
+
+Alarms. The harbor had 12 alarms between 20:00 and 04:00. Most of them were small.
+
+Lessons and decisions of the organization. Since 2026-11-19, the crew compares the display with a known depth at the berth before each trip. If they are different, the vessel stays at the berth. A detection rule is written: it gives an alert when the stored offset changes or when it is not the value of this vessel. It was not yet tested on the settings log of the vessel. In the first quarter of 2027, the settings page gets one account for each person, and the echo sounder refuses a value that is not possible for this vessel. Until then, each person on the maintenance network can reach the page. The technical office owns this risk.

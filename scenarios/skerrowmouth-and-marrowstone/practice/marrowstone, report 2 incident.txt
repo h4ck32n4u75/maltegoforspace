@@ -1,0 +1,30 @@
+TLP:CLEAR
+Marrowstone Teleport, incident report of 2026-11-19. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.
+
+First sentences of the night shift, written at 02:45. The link to the port is full since 02:12. The customer did not start a large download. No other customer has the problem. It is a fault in the software, or an attack on the port.
+
+Summary after the examination. An unknown person used a forgotten account and added an entry to the address table. Since then, all traffic for the port office was packed two times: one time for the port office and one time for an unknown terminal.
+
+Numbers of the link. The port has bought 10 megabits per second. Each night the port office receives a copy of its files from a data center, and it uses about 7. Since 02:12, the counter for this customer was at 10, and the port office received about 5.
+
+Timeline.
+2026-11-18 02:09:02. The account noc-temp logged in from the address 203.0.113.140.
+2026-11-18 02:09:41. The same account, from the same address, registered a new terminal, 02:00:5e:20:00:66, with its own key. No customer and no order belong to this terminal.
+2026-11-18 02:12:07. The same account, from the same address, added an entry to the address table: copy the traffic of 02:00:5e:20:00:11 to 02:00:5e:20:00:66, PID 0x0101.
+2026-11-18 02:12. The link to the port was full.
+2026-11-18 02:40. The network team recorded ten seconds of the transport stream before the encryption.
+2026-11-18 03:20. The team found the entry, saved a copy of the table and of the log, removed the entry and the terminal, and closed the account.
+
+Independent witness. Each terminal reports how much it received. The counter of terminal 66 went up together with the counter of the port office. So a person really had this terminal switched on.
+
+What is known about the adversary. The identity and the purpose are not known. The account noc-temp belonged to a person who left the company in September 2026. Nobody had closed it. It is not known who used it. It is not known where terminal 66 is.
+
+Other explanations that were examined.
+A fault in the software. The machine did what the entry in the table ordered. The report excludes this cause.
+A large download of the customer. The same packets went to two terminals. The report excludes this cause.
+Ordinary work. The network team ordered no entry and no new terminal. The report excludes this cause.
+A connection with the accident of the pilot vessel of Skerrowmouth Harbor. The records that we have show no connection. They also do not show that there is none. This question is open.
+
+Alarms. The teleport had 19 alarms between 20:00 and 04:00. Most of them were small.
+
+Lessons and decisions of the company. Since 2026-11-19, a program compares the address table with the list of the customers every hour, and the security team gets an alert when a customer has a second receiver without an order. The accounts of a person who leaves are closed on the last day. The port was told that an unknown person received its traffic. The network team owns the risk that remains: a false entry can stay for one hour.

@@ -1,0 +1,19 @@
+TLP:CLEAR
+Marrowstone Teleport, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.
+
+Marrowstone Teleport gives internet through a satellite to ports and to ships at anchor. The satellite is in orbit around the Earth. The teleport is a ground station on land with large antennas.
+
+Way of the traffic to a customer. The internet traffic of a customer comes into a queue with the speed that the customer has bought. When the queue is full, packets are lost there. Then a computer, the packing machine, puts the traffic into a transport stream for the satellite. After that, the traffic is encrypted with the key of the terminal that receives it. The antenna sends it to the satellite, and the satellite sends it to the terminals.
+
+Address table. The packing machine has an address table. Each entry says which terminal gets which traffic, and with which packet identifier (PID). An entry can also order a copy of the traffic to a second terminal. The machine then packs each packet two times. The speed that is bought is counted after the packing. The table accepts an entry without an order of a customer.
+
+Account list. A person needs an account in this list to log in to the management. The terminal list has each terminal with its key. A new terminal must be in this list before the machine can encrypt for it.
+
+Terminals of this story
+02:00:5e:20:00:11, PID 0x0100, port office of Skerrowmouth Harbor, bought speed 10 megabits per second
+
+Services. The internet service brings the traffic to the customers. The terminal management service registers terminals and their keys. The encryption service encrypts the traffic of each terminal. The monitoring service counts the traffic of each customer.
+
+Records. The management log has each login, each new terminal and each change of the address table, with the time, the account and the address. The security team receives it at once and can search it. Each terminal reports how much it received. The teleport can record its own transport stream before the encryption.
+
+Teams. The network team operates the packing machine, the address table and the terminals. The security team operates the accounts and the logs. The head of the teleport decides.

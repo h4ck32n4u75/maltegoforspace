@@ -1,0 +1,9 @@
+TLP:CLEAR
+Marrowstone Teleport, statement of the owner of the management log, 2026-11-20. SYNTHETIC: a hypothetical document for training. No fact here is real.
+
+From: security team, owner of the management log.
+To: head of the teleport.
+
+Question: do we have the management log, and can we use it to see a change of the address table?
+
+Answer: we assessed this log on 2026-11-20. We receive each line at once, we keep it for one year, and we can search it. State of the source: Available. Before 2026-11-19, no rule read this log.

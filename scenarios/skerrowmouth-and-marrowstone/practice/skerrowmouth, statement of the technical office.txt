@@ -1,0 +1,9 @@
+TLP:CLEAR
+Skerrowmouth Harbor, statement of the owner of the settings log, 2026-11-20. SYNTHETIC: a hypothetical document for training. No fact here is real.
+
+From: technical office, owner of the echo sounder and its settings log.
+To: harbor master.
+
+Question: do we have the settings log of the echo sounder, and can we use it to see a change?
+
+Answer: we assessed this log on 2026-11-20. It exists and it is correct, but it stays on the vessel. Nobody on land receives it. We can read it only when a person goes on board. State of the source: Partial.

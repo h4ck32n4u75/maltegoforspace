@@ -213,6 +213,10 @@ The folder `scenarios/thornwick-launch/` has a hypothetical launch site. Its cou
 rocket looks too old. It has two simulated reports, three graphs, two packet captures, and a reader for Wireshark. The telemetry holds
 only numbers without a meaning.
 
+The folder `scenarios/skerrowmouth-and-marrowstone/` has two incidents in one port in one night. The harbor and the teleport are
+hypothetical. It has six simulated reports and statements, three graphs, one packet capture, and ten seconds of a satellite link.
+Each company has its own chain.
+
 To make a chain of your own, copy the folder `aa22-076-satcom`, edit `scenarios.yaml`, and run:
 
 ```bash

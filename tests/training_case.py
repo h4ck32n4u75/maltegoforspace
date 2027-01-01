@@ -84,6 +84,15 @@ def addresses(data):
     return out
 
 
+def nmea(data):
+    """How far the checksum of a navigation sentence is from the correct one."""
+    text, _, told = data.strip().partition(b"*")
+    c = 0
+    for x in text[1:]:
+        c ^= x
+    return (int(told, 16) - c) % 256
+
+
 def clean(folder):
     """Only addresses that are reserved for examples, and locally administered hardware addresses."""
     captures = list((ALL / folder).rglob("*.pcap"))
