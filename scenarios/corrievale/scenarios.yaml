@@ -1,0 +1,128 @@
+# Corrievale Drone Inspection, a hypothetical company for training. SYNTHETIC: nothing here is real.
+# An example for training.
+# Why these types (taxonomy, version 3):
+# - SVC:DP:Data Plane:01: "Services for managing and orchestrating mission product functions." Reason: who the drone is and where it is, is told to everybody near it; it does not control the drone. The nearest service is the one that is not the Control Plane.
+# - SVC:CP:Control Plane:00: "Services for managing and orchestrating platform control functions." Reason: it "carries commands and values between the pilot and the drone".
+# - AST:SI:Signal:00: "Communication channels and transmission frequencies." Reason: it is a broadcast over Wi-Fi, so a transmission and not stored information.
+# - AST:HY:Hybrid:00: "Composite elements combining multiple asset types." Reason: the drone has hardware, software and radio in one element.
+
+scenarios:
+- name: Corrievale Drone Inspection incident (training)
+  tlp: tlp:clear
+  pces:
+  - eten: PCE:AE:Aerial:00
+    short_name: Lower atmosphere at the turbines
+    description: The atmospheric zone below 120 meters above the ground in one valley, around latitude 57.2008 and longitude -19.5000, where the drone flies; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Corrievale Drone Inspection, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: The drone flies in the lower atmosphere
+    segments:
+    - eten: SEG:LO:Low Altitude:00
+      short_name: Drone inspection enclave
+      description: The enclave of services and assets in the lower atmosphere that inspects wind turbines.
+      sources:
+      - title: 'S1: Corrievale Drone Inspection, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+        url: ''
+        source: S1
+        passage: takes pictures of wind turbines with one inspection drone
+      services:
+      - eten: SVC:DP:Data Plane:00
+        short_name: Inspection service
+        description: The service that takes the pictures of the wind turbines.
+        sources:
+        - title: 'S1: Corrievale Drone Inspection, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+          url: ''
+          source: S1
+          passage: The inspection service takes the pictures.
+        assets:
+        - eten: AST:HY:Hybrid:00
+          short_name: Inspection drone
+          description: The combined hardware and software of the one inspection drone, which takes the pictures, sends the broadcast and speaks with the pilot.
+          sources:
+          - title: 'S1: Corrievale Drone Inspection, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: takes pictures of wind turbines with one inspection drone
+          additional_parents:
+          - SVC:DP:Data Plane:01
+          - SVC:CP:Control Plane:00
+      - eten: SVC:DP:Data Plane:01
+        short_name: Identification service
+        description: The service that tells everybody near the drone who it is and where it is.
+        sources:
+        - title: 'S1: Corrievale Drone Inspection, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+          url: ''
+          source: S1
+          passage: The identification service tells everybody near the drone who it is and where it is.
+        assets:
+        - eten: AST:SI:Signal:00
+          short_name: Remote ID broadcast
+          description: The transmitted Remote ID message over Wi-Fi, one each second, from the radio address 02:17:00:00:00:0a, with the serial number PRACTICE-0017-DRONE, the position of the drone and the position of the pilot; it is not signed.
+          sources:
+          - title: 'S1: Corrievale Drone Inspection, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The drone sends one broadcast each second, over Wi-Fi, from one radio address (02:17:00:00:00:0a).
+        - eten: AST:HW:Hardware:00
+          short_name: Satellite navigation receiver
+          description: The physical satellite navigation receiver of the drone, which gives the position for the broadcast and for the link to the pilot.
+          sources:
+          - title: 'S1: Corrievale Drone Inspection, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The drone has one satellite navigation receiver. It gives the position for the broadcast and for the link to the pilot.
+          additional_parents:
+          - SVC:CP:Control Plane:00
+      - eten: SVC:CP:Control Plane:00
+        short_name: Flight control service
+        description: The service that carries commands and values between the pilot and the drone.
+        sources:
+        - title: 'S1: Corrievale Drone Inspection, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+          url: ''
+          source: S1
+          passage: The flight control service carries commands and values between the pilot and the drone.
+        assets:
+        - eten: AST:SI:Signal:01
+          short_name: Link to the pilot
+          description: The transmitted MAVLink 2 link between the drone and the ground station of the pilot; each message is signed and not encrypted.
+          sources:
+          - title: 'S1: Corrievale Drone Inspection, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The drone and the ground station of the pilot speak MAVLink 2.
+  analytics:
+  - eten: AN:THR:Threat:00
+    short_name: Invented flight near airfield
+    description: 'An unknown sender broadcasts the serial number of the inspection drone with invented positions near an airfield. Assessed capability: a hidden transmitter at the fence of the airfield, with its own radio address 02:17:00:00:00:e5, programmed with the serial number PRACTICE-0017-DRONE and with positions on a straight line. Effect: the airfield stopped one landing on 2026-10-13. Confidence: high for the adversary activity, because the authority found the transmitter with this serial number and this radio address, no test was registered, and nobody had a permission. Low for the person and the purpose: no source states who put it there, and why. Excluded: a fault in satellite navigation. Gate: it is not adversary activity, and both records of the company show the drone at the turbine. Excluded: a copy of the real broadcast, sent again. Gate: the positions are a straight line and not the circle around the tower. Coverage: Drone inspection enclave, the one segment in scope. Open
+      point: Function 03 is not complete for this threat, because the evidence supports one waypoint, the Remote ID broadcast, and not three. Closed by: evidence of more elements where the adversary must act. Owner: the office of the company. Source: S3, report of the authority of 2026-10-15, S2, incident report, and S1, platform description. All are synthetic.'
+    sources:
+    - title: 'S3: Corrievale Drone Inspection, report of the authority, 2026-10-15. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S3
+      passage: At the fence of the airfield, we found a hidden transmitter.
+    - title: 'S3: Corrievale Drone Inspection, report of the authority, 2026-10-15. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S3
+      passage: Its radio address is 02:17:00:00:00:e5.
+    - title: 'S3: Corrievale Drone Inspection, report of the authority, 2026-10-15. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S3
+      passage: No test was registered. Nobody had a permission.
+    - title: 'S2: Corrievale Drone Inspection, report of the airfield and answer of the company, 2026-10-13. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: We stopped one landing.
+    - title: 'S2: Corrievale Drone Inspection, report of the airfield and answer of the company, 2026-10-13. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The pilot saw it during the full flight.
+    - title: 'S1: Corrievale Drone Inspection, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: The drone has never flown near it.
+    target_refs:
+    - AST:SI:Signal:00
+    target_type: TOE
+    source: synthetic

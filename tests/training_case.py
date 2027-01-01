@@ -89,6 +89,8 @@ def clean(folder):
     captures = list((ALL / folder).rglob("*.pcap"))
     assert captures
     for p in captures:
+        if p.read_bytes()[20:24] != b"\x01\0\0\0":          # a radio recording: its frames have no IP address at this place
+            continue
         found = {dot(x) for f in frames(p) if f[12:14] == b"\x08\x00" for x in (f[26:30], f[30:34])}
         assert found and all(x.startswith(EXAMPLES) or x in ("0.0.0.0", "255.255.255.255") for x in found), (p.name, found)
         assert all(f[6] & 2 and f[0] & 2 for f in frames(p)), p.name

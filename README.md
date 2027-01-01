@@ -203,6 +203,9 @@ reports, two graphs, two packet captures, two simulated radar pictures, a list o
 The folder `scenarios/ellerwick-air/` has a hypothetical air navigation company. Two aircraft jump on its screen to a false position. It has two
 simulated reports, two graphs, two packet captures, and a small Python program.
 
+The folder `scenarios/corrievale/` has a hypothetical company that inspects wind turbines with a drone. An airfield hears the serial number of this
+drone in a place where it is not. It has three simulated reports, two graphs, three packet captures, and a small Python program.
+
 To make a chain of your own, copy the folder `aa22-076-satcom`, edit `scenarios.yaml`, and run:
 
 ```bash
