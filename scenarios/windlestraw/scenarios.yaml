@@ -1,0 +1,330 @@
+# Windlestraw Satellite Internet, a hypothetical company for training. SYNTHETIC: nothing here is real.
+# An example for training.
+# Why these types (taxonomy, version 3):
+# - AST:DA:Data:00: "Information generated, processed, or consumed by the platform." Reason: the address is an assignment that the company keeps and that a subscriber uses; it is no device.
+# - AST:SI:Signal:00: "Communication channels and transmission frequencies." Reason: it is the transmitted signal in the beam, and not the data of one subscriber.
+# - SVC:DP:Data Plane:00: "Services for managing and orchestrating mission product functions." Reason: it carries packets for the subscribers, which is the product of the company.
+
+scenarios:
+- name: Windlestraw downlink (training)
+  tlp: tlp:clear
+  pces:
+  - eten: PCE:TE:Terrestrial:00
+    short_name: Windlestraw service area
+    description: The zone on land where Windlestraw Satellite Internet has its station and where its subscribers live; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Windlestraw Satellite Internet, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: The station of Windlestraw, its subscribers and its customers with a normal line are on land.
+    segments:
+    - eten: SEG:LI:Link:00
+      short_name: Subscriber downlink
+      description: The enclave of services and assets that carries the downloads from the station to the subscribers.
+      sources:
+      - title: 'S1: Windlestraw Satellite Internet, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+        url: ''
+        source: S1
+        passage: The answer comes to the station and goes down by satellite, because it is large.
+      services:
+      - eten: SVC:DP:Data Plane:00
+        short_name: Download service
+        description: The service that carries packets from the internet to the address of a subscriber.
+        sources:
+        - title: 'S1: Windlestraw Satellite Internet, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+          url: ''
+          source: S1
+          passage: The download service carries packets from the internet to the address of a subscriber.
+        assets:
+        - eten: AST:SI:Signal:00
+          short_name: Downlink signal
+          description: The transmitted signal to all subscribers in the beam. The packets in it are not encrypted.
+          sources:
+          - title: 'S1: Windlestraw Satellite Internet, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The signal that comes down is the downlink. It covers a very large area, and each receiver in this area gets all of it. The packets in it are not encrypted.
+        - eten: AST:DA:Data:00
+          short_name: Address of the clinic
+          description: The stored assignment of the address 203.0.113.77 to the clinic, kept by Windlestraw.
+          sources:
+          - title: 'S1: Windlestraw Satellite Internet, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The clinic has the address 203.0.113.77 and the receiver 02:00:00:00:00:77.
+    - eten: SEG:US:User:00
+      short_name: Clinic network
+      description: The enclave of the subscriber behind the receiver.
+      sources:
+      - title: 'S1: Windlestraw Satellite Internet, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+        url: ''
+        source: S1
+        passage: The clinic has the address 203.0.113.77
+      - title: 'S1: Windlestraw Satellite Internet, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+        url: ''
+        source: S1
+        passage: The clinic runs no server.
+      services:
+      - eten: SVC:DP:Data Plane:01
+        short_name: Internet access of the clinic
+        description: The service that receives downloads by satellite and sends requests by a normal line.
+        sources:
+        - title: 'S1: Windlestraw Satellite Internet, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+          url: ''
+          source: S1
+          passage: The internet access of the clinic receives by satellite and sends by a normal line.
+        assets:
+        - eten: AST:HW:Hardware:00
+          short_name: Router of the clinic
+          description: The physical router with a firewall between the receiver, the normal line and the clinic.
+          sources:
+          - title: 'S1: Windlestraw Satellite Internet, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: Its router has a firewall.
+          - title: 'S1: Windlestraw Satellite Internet, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: a packet that nobody asked for is dropped, and no answer is sent
+    - eten: SEG:US:User:01
+      short_name: Institute network
+      description: The enclave of the customer with a normal line, a research institute.
+      sources:
+      - title: 'S1: Windlestraw Satellite Internet, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+        url: ''
+        source: S1
+        passage: A research institute has the addresses 198.51.100.0/24.
+      services:
+      - eten: SVC:DP:Data Plane:02
+        short_name: Internet access of the institute
+        description: The service that connects the computers of the institute with the internet by a normal line.
+        sources:
+        - title: 'S1: Windlestraw Satellite Internet, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+          url: ''
+          source: S1
+          passage: The internet access of the institute uses a normal line in both directions.
+        assets:
+        - eten: AST:HW:Hardware:01
+          short_name: Infected computer
+          description: The physical computer 198.51.100.23 of the institute, on which the malware runs.
+          sources:
+          - title: 'S2: Windlestraw Satellite Internet, incident report of 2026-11-24. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S2
+            passage: The institute found malware on the computer 198.51.100.23.
+  analytics:
+  - eten: AN:THR:Threat:00
+    short_name: False answers as the clinic
+    description: 'An unknown adversary answers malware with the address of the clinic. Assessed capability: can read the packets of the malware on their way, and can send packets with a source address of another person. Confidence: high that another sender uses the address, because two recordings show it: the answers are at the institute, and they did not leave by the connection of the clinic. The clinic says that it has no second connection, and nobody tested this. How the adversary reads the packets is not confirmed. A receiver in the beam, as in the Kaspersky report of 2015-09-09, fits best. Excluded: a command server at the clinic. Gate: no answer from port 10080 left its router. Coverage: Subscriber downlink; thin for Clinic network and Institute network, which have no threat of their own. Source: S2, incident report of 2026-11-24, with the recordings of the institute, the station and the clinic, and S1, platform description. All are synthetic.'
+    sources:
+    - title: 'S2: Windlestraw Satellite Internet, incident report of 2026-11-24. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: An unknown adversary answered with the address of the clinic.
+    - title: 'S2: Windlestraw Satellite Internet, incident report of 2026-11-24. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: reads the packets of the malware on their way, and can send packets with the address of another person
+    - title: 'S2: Windlestraw Satellite Internet, incident report of 2026-11-24. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: It is not confirmed how the adversary reads the packets. A receiver in the area of the downlink fits best.
+    - title: 'S2: Windlestraw Satellite Internet, incident report of 2026-11-24. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: no answer from port 10080 left by this connection
+    - title: 'S2: Windlestraw Satellite Internet, incident report of 2026-11-24. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: Windlestraw did not test this.
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:ATT:Attack Path:00
+    short_name: Answer with a false address
+    description: |-
+      Waypoints: AST:HW:Hardware:01 Infected computer, then SVC:DP:Data Plane:00 Download service, then AST:DA:Data:00 Address of the clinic. Entry: the malware must ask for its name every hour. RDS:00 observes it. Next: the malware must send the file through the download service to the address of the clinic, to a port where the clinic never answers. RDS:01 observes it. Objective: the adversary must answer with the address of the clinic, or the malware does not accept the answer. RDS:02 observes it. The reading between the second and the third leaves nothing, so it is not a waypoint.
+      RDS:00 | DNS record of the institute with computer, name and time | observed on Infected computer | Gap: the institute keeps none, the recording was made for one incident. Closed by: the institute keeps its DNS record. Owner: the institute.
+      RDS:01 | Record of unanswered connections at the station | observed on Download service | Gap: Windlestraw keeps none. Closed by: a connection record at the station. Owner: Security Operations.
+      RDS:02 | Packet record at the edge of the institute with source address and TTL | observed on Address of the clinic | Gap: the institute keeps none, the recording was made for one incident. Closed by: the institute keeps a record of source address and TTL. Owner: the institute.
+      RSS: empty list, no step changes the radio signal. Confidence: high for each waypoint, because the recordings of 2026-11-24 show it. Source: S2, incident report of 2026-11-24, with the recordings of the institute, the station and the clinic, and S1, platform description. All are synthetic.
+    sources:
+    - title: 'S2: Windlestraw Satellite Internet, incident report of 2026-11-24. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The malware asked for the name news-mirror.example, got the address 203.0.113.77, and sent a part of a file to port 10080 of this address.
+    - title: 'S1: Windlestraw Satellite Internet, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: The station keeps no record of connections that a subscriber never answers. The institute does not keep its DNS questions or its packets.
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:DET:Detection Signature:00
+    short_name: Unanswered packets to one port
+    description: 'Data again and again to one port at the address of a subscriber who never answers. Gap: the record does not exist yet. Not operational: a proposal. It covers AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S2, incident report of 2026-11-24, with the recordings of the institute, the station and the clinic, and S1, platform description. All are synthetic.'
+    sources:
+    - title: 'S1: Windlestraw Satellite Internet, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: Everything that a subscriber sends passes the station, so the station can know what a subscriber asked for.
+    - title: 'S2: Windlestraw Satellite Internet, incident report of 2026-11-24. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: A record of unanswered connections at the station is planned, and Security Operations owns this gap.
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TDM
+    source: synthetic
+    rule:
+      name: Unanswered packets to one port
+      format: RootA with Elastic ES|QL
+      severity: medium
+      text: |
+        name: Unanswered packets to one port
+        details: 'Possible benign causes: a scan of the internet, or a server that was switched off. A record that does not say if there was an answer counts as not answered. State of the source: Gap. The connection record at the station must be collected first. Owner: Security Operations. What the rule cannot see: who answers, who reads the packets, and what is in them. The threshold is a first value. Index and field names are proposals. Each correction of the query was run in a test Elasticsearch with synthetic records, but not this full text. The rule was not installed and not run on real logs.'
+        author: Proposed, not reviewed
+        severity: medium
+        type: alert
+        class: behavioral
+        date: '2026-12-30'
+        detection:
+          language: elastic-esql-query
+          body: FROM windlestraw-downlink-connections | WHERE (connection.answered == false OR connection.answered IS NULL) AND source.bytes > 1000 | STATS n = COUNT(*), last_time = MAX(@timestamp) BY source.ip, destination.ip, destination.port | WHERE n >= 3
+        logsource:
+          product: elastic
+          service: downlink-connections
+        references:
+        - AN:THR:Threat:00
+        - AN:ATT:Attack Path:00
+        - 'S2: Windlestraw Satellite Internet, incident report of 2026-11-24. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+        - 'S1: Windlestraw Satellite Internet, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        tags: meteorstorm
+        version: '1.0'
+        meteorstorm:
+          pce: PCE:TE:Terrestrial:00
+          seg: SEG:LI:Link:00
+          svc: SVC:DP:Data Plane:00
+          ast: AST:DA:Data:00
+          playbook: PB-00
+          an:
+            eten: AN:DET:Detection Signature:00
+            tdm: AST:DA:Data:00
+    playbook:
+      name: Unanswered packets to one port
+      owner: Security Operations
+      steps:
+      - Ask the subscriber for the firewall log, and check if an answer left.
+      - Ask the sender of the packets for the TTL of the answers.
+      - Stop packets for this port of this subscriber at the station, before the uplink. Do not cut the subscriber off.
+      - Check with the subscriber that normal downloads work.
+      - Security Operations tells the subscriber and the sender. Security Operations starts the clock when the company becomes aware, and sends the report within 24 hours.
+      text: |
+        playbook: PB-00
+        name: Unanswered packets to one port
+        status: gap-blocked
+        owner_of_the_gap: Security Operations
+        covers: AN:DET:Detection Signature:00
+        tdm: AST:DA:Data:00
+        trigger: 'AN:DET:Detection Signature:00 on AST:DA:Data:00. Confidence: medium. Data to a port that never answers is not normal, but a server that was switched off gives the same picture. High confidence needs the firewall log of the subscriber and the TTL of the answers. The first actions do not change the connection of the subscriber.'
+        roles:
+          accountable: Mission Lead
+          cyber: Security Operations
+          space: Satellite Operations
+        actions:
+        - id: ACT:00
+          stage: assess
+          domain: cyber
+          action: Ask the subscriber for the firewall log, and check if an answer left.
+          element: AST:HW:Hardware:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:01
+          stage: assess
+          domain: cyber
+          action: Ask the sender of the packets for the TTL of the answers.
+          element: AST:DA:Data:00
+          why: 'Cyber: it reads a field of the packets, and nothing at the station changes.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:02
+          stage: contain
+          domain: space
+          action: Stop packets for this port of this subscriber at the station, before the uplink. Do not cut the subscriber off.
+          element: SVC:DP:Data Plane:00
+          why: 'Space: it changes what the station sends into the downlink.'
+          reversibility: disruptive
+          level: collaborative
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c:
+            - Security Operations
+            i:
+            - Mission Lead
+        - id: ACT:03
+          stage: recover
+          domain: cyber
+          action: Check with the subscriber that normal downloads work.
+          element: SVC:DP:Data Plane:01
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:04
+          stage: report
+          domain: cyber
+          action: Security Operations tells the subscriber and the sender. Security Operations starts the clock when the company becomes aware, and sends the report within 24 hours.
+          element: AST:DA:Data:00
+          why: 'Cyber: it is a report about an abused address.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+  - eten: AN:RES:Resilience Measure:00
+    short_name: Nothing unasked into the beam
+    description: 'Goal: Anticipate, because the measure removes the opportunity before the adversary acts. The station sends no packet to the address of a subscriber that this subscriber did not ask for, and later each download is encrypted. Withstand is rejected: the clinic loses no service. Recover is rejected: it acts only afterwards. Adapt is rejected: the way through the station is known and can be closed now. Recurrence, counted in threat, path and signature as target, as waypoint and as place of observation: Address of the clinic 5, Infected computer 2, Download service 2. Lifecycle: through. Windlestraw cannot stop another sender from writing the address, but it controls the path to it. Cadence: phased. Now: the filter for unasked packets at the station, this quarter. Next build: encryption, with new receivers. Compensating control: the filter for unasked packets, applied to Download service. Residual risk: a person who reads on the ground before the station is not stopped. Owner:
+      Mission Lead. Closed when the network that lets the false address out filters it. Satellite Operations: the filter at the station. Satellite Design and Engineering: encryption and new receivers. It counters AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source also: RFC 2827, and the Kaspersky report of 2015-09-09. Source: S2, incident report of 2026-11-24, with the recordings of the institute, the station and the clinic, and S1, platform description. All are synthetic.'
+    sources:
+    - title: 'S2: Windlestraw Satellite Internet, incident report of 2026-11-24. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: 'the station gets a filter: it sends no packet into the beam that no subscriber asked for'
+    - title: 'S2: Windlestraw Satellite Internet, incident report of 2026-11-24. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: Encryption for each subscriber comes later, because it needs new receivers.
+    - title: 'S2: Windlestraw Satellite Internet, incident report of 2026-11-24. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The Mission Lead owns this risk.
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TRE
+    source: synthetic

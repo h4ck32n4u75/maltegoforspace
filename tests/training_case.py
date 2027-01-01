@@ -1,6 +1,7 @@
 """What the tests of the training companies share: the chain, the graphs, and what may not be in a folder."""
 import asyncio
 import importlib.util
+import re
 import struct
 import zipfile
 from pathlib import Path
@@ -70,6 +71,17 @@ def frames(path):
 def udp(path, port):
     """The data of the UDP packets from or to a port."""
     return [f[42:] for f in frames(path) if f[12:14] == b"\x08\x00" and f[23] == 17 and port in struct.unpack(">HH", f[34:38])]
+
+
+def addresses(data):
+    """The two addresses of each IPv4 header with a correct checksum, also of a packet inside another one."""
+    out = set()
+    for m in re.finditer(rb"(?=\x45[\x00-\xff]{19})", data):
+        h = data[m.start():m.start() + 20]
+        s = sum(struct.unpack(">10H", h))
+        if (s & 0xFFFF) + (s >> 16) == 0xFFFF and h[9] in (1, 6, 17):
+            out |= {dot(h[12:16]), dot(h[16:20])}
+    return out
 
 
 def clean(folder):

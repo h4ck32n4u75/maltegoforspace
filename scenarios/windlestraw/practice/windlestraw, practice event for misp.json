@@ -1,0 +1,30 @@
+{
+  "Event": {
+    "uuid": "5a1c0000-0000-4000-8000-000000000012",
+    "info": "SIMULATED. Malware with a satellite address, another institute",
+    "date": "2026-10-20",
+    "distribution": "0",
+    "threat_level_id": "4",
+    "analysis": "0",
+    "published": false,
+    "Attribute": [
+      {
+        "uuid": "5a1c0000-0000-4000-8000-000000000121",
+        "type": "domain",
+        "category": "Network activity",
+        "value": "news-mirror.example",
+        "to_ids": true,
+        "distribution": "5"
+      },
+      {
+        "uuid": "5a1c0000-0000-4000-8000-000000000122",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "value": "203.0.113.12",
+        "to_ids": false,
+        "distribution": "5",
+        "comment": "SIMULATED. Subscriber of a satellite provider. Not checked"
+      }
+    ]
+  }
+}

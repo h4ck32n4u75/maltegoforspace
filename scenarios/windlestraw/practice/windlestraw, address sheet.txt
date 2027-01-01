@@ -1,0 +1,12 @@
+WINDLESTRAW SATELLITE INTERNET, HYPOTHETICAL. ADDRESS SHEET, SIMULATED
+The institute, a customer of Windlestraw with a normal line, without a satellite
+  198.51.100.23   computer with malware
+  198.51.100.31   another computer, normal work
+  198.51.100.80   public web server, www.institute.example
+Subscribers of Windlestraw: 203.0.113.0/24. Download by satellite, upload by a normal line through the station of Windlestraw
+  203.0.113.77    the clinic, receiver 02:00:00:00:00:77
+  203.0.113.12    another subscriber, receiver 02:00:00:00:00:12
+  203.0.113.41    another subscriber, receiver 02:00:00:00:00:41
+On the internet
+  192.0.2.53      DNS server that the institute uses
+  192.0.2.80      weather.example, and the source of data for other subscribers

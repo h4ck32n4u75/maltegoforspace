@@ -1,0 +1,23 @@
+FIREWALL OF THE CLINIC, HYPOTHETICAL. SIMULATED LOG, 2026-11-24
+Rule 9: a packet that nobody asked for is dropped, and no answer is sent.
+2026-11-24 09:10:00 UTC  DROP  in=satellite  src=198.51.100.23  dst=203.0.113.77  proto=TCP  dport=10080  id=8802
+2026-11-24 09:10:00 UTC  DROP  in=satellite  src=198.51.100.23  dst=203.0.113.77  proto=TCP  dport=10080  id=8803
+2026-11-24 09:10:00 UTC  DROP  in=satellite  src=198.51.100.23  dst=203.0.113.77  proto=TCP  dport=10080  id=8804
+2026-11-24 09:10:00 UTC  DROP  in=satellite  src=198.51.100.23  dst=203.0.113.77  proto=TCP  dport=10080  id=8805
+2026-11-24 09:10:01 UTC  DROP  in=satellite  src=198.51.100.23  dst=203.0.113.77  proto=TCP  dport=10080  id=8806
+2026-11-24 09:10:01 UTC  DROP  in=satellite  src=198.51.100.23  dst=203.0.113.77  proto=TCP  dport=10080  id=8807
+2026-11-24 09:10:01 UTC  DROP  in=satellite  src=198.51.100.23  dst=203.0.113.77  proto=TCP  dport=10080  id=8808
+2026-11-24 10:10:00 UTC  DROP  in=satellite  src=198.51.100.23  dst=203.0.113.77  proto=TCP  dport=10080  id=8810
+2026-11-24 10:10:00 UTC  DROP  in=satellite  src=198.51.100.23  dst=203.0.113.77  proto=TCP  dport=10080  id=8811
+2026-11-24 10:10:00 UTC  DROP  in=satellite  src=198.51.100.23  dst=203.0.113.77  proto=TCP  dport=10080  id=8812
+2026-11-24 10:10:00 UTC  DROP  in=satellite  src=198.51.100.23  dst=203.0.113.77  proto=TCP  dport=10080  id=8813
+2026-11-24 10:10:01 UTC  DROP  in=satellite  src=198.51.100.23  dst=203.0.113.77  proto=TCP  dport=10080  id=8814
+2026-11-24 10:10:01 UTC  DROP  in=satellite  src=198.51.100.23  dst=203.0.113.77  proto=TCP  dport=10080  id=8815
+2026-11-24 10:10:01 UTC  DROP  in=satellite  src=198.51.100.23  dst=203.0.113.77  proto=TCP  dport=10080  id=8816
+2026-11-24 11:10:00 UTC  DROP  in=satellite  src=198.51.100.23  dst=203.0.113.77  proto=TCP  dport=10080  id=8818
+2026-11-24 11:10:00 UTC  DROP  in=satellite  src=198.51.100.23  dst=203.0.113.77  proto=TCP  dport=10080  id=8819
+2026-11-24 11:10:00 UTC  DROP  in=satellite  src=198.51.100.23  dst=203.0.113.77  proto=TCP  dport=10080  id=8820
+2026-11-24 11:10:00 UTC  DROP  in=satellite  src=198.51.100.23  dst=203.0.113.77  proto=TCP  dport=10080  id=8821
+2026-11-24 11:10:01 UTC  DROP  in=satellite  src=198.51.100.23  dst=203.0.113.77  proto=TCP  dport=10080  id=8822
+2026-11-24 11:10:01 UTC  DROP  in=satellite  src=198.51.100.23  dst=203.0.113.77  proto=TCP  dport=10080  id=8823
+2026-11-24 11:10:01 UTC  DROP  in=satellite  src=198.51.100.23  dst=203.0.113.77  proto=TCP  dport=10080  id=8824

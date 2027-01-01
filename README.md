@@ -188,6 +188,9 @@ reports, two graphs, two packet captures, an inventory, and the record of a swit
 The folder `scenarios/calderbeck/` has a hypothetical company that connects its customers through satellite terminals. It has two simulated
 reports, one graph, two packet captures, a login log, an address sheet, and three rules for Suricata.
 
+The folder `scenarios/windlestraw/` has a hypothetical company that sells internet by satellite. It has two simulated reports, two graphs,
+two packet captures, a simulated downlink, a firewall log, an address sheet, and a practice event for MISP.
+
 To make a chain of your own, copy the folder `aa22-076-satcom`, edit `scenarios.yaml`, and run:
 
 ```bash
