@@ -1,0 +1,277 @@
+# Brackenholm false navigation signal (training). A hypothetical company for training. SYNTHETIC: nothing here is real.
+
+scenarios:
+- name: Brackenholm false navigation signal (training)
+  tlp: tlp:clear
+  title: Brackenholm false navigation signal (training)
+  sources: &id001
+  - title: 'S1: Brackenholm Shipping, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+  - title: 'S2: Brackenholm Shipping, incident report of 2026-12-27. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+  pces:
+  - eten: PCE:AQ:Aquatic:00
+    short_name: Open sea
+    description: The open sea zone at latitude 47.5 and longitude -14.5 where the ship operates; the sources do not state the jurisdiction.
+    segments:
+    - eten: SEG:AQ:Aquatic:00
+      short_name: Ship bridge enclave
+      description: The enclave of services and assets on the ship BRACKENHOLM PLOVER that finds the position, looks around the ship and steers it.
+      services:
+      - eten: SVC:DP:Data Plane:00
+        short_name: Positioning
+        description: The service that gives position, height, course and time to the bridge.
+        additional_parents:
+        - SEG:LI:Link:00
+        - SEG:SP:Space:00
+        assets:
+        - eten: AST:SI:Signal:00
+          short_name: Received navigation signal
+          description: The transmitted satellite navigation signal in the L band as it arrives at the two antennas of the ship.
+        - eten: AST:HW:Hardware:00
+          short_name: Receiver 1
+          description: The physical satellite navigation receiver 1 with its own antenna, address 192.0.2.11 and source identification GP0001.
+        - eten: AST:HW:Hardware:01
+          short_name: Receiver 2
+          description: The physical satellite navigation receiver 2 with its own antenna, address 192.0.2.12 and source identification GP0002.
+        - eten: AST:DA:Data:00
+          short_name: Navigation sentences
+          description: The transmitted NMEA 0183 sentences with position, height, course and the strength of each satellite.
+          additional_parents:
+          - SVC:CP:Control Plane:00
+        - eten: AST:DA:Data:01
+          short_name: Bridge recording
+          description: The stored recording of the navigation network and of the radar and AIS network, kept on the ship for 72 hours.
+          additional_parents:
+          - SVC:DP:Data Plane:01
+        - eten: AST:HY:Hybrid:00
+          short_name: Electronic chart system
+          description: The combined hardware and software chart system, address 192.0.2.31, that shows the position and gives the planned course line to the autopilot.
+          additional_parents:
+          - SVC:CP:Control Plane:00
+      - eten: SVC:DP:Data Plane:01
+        short_name: Lookout by instruments
+        description: The service that measures depth and the ships around without satellite navigation.
+        assets:
+        - eten: AST:HW:Hardware:02
+          short_name: Echo sounder
+          description: The physical echo sounder, address 192.0.2.23, that measures the depth of the water.
+        - eten: AST:HW:Hardware:03
+          short_name: Radar
+          description: The physical radar, address 192.0.2.32, that measures distance and direction of the ships around.
+      - eten: SVC:CP:Control Plane:00
+        short_name: Steering control
+        description: The service that steers the ship so that the position on the chart stays on the planned course line.
+        assets:
+        - eten: AST:HW:Hardware:04
+          short_name: Gyrocompass
+          description: The physical gyrocompass, address 192.0.2.21, that gives the heading.
+    - eten: SEG:LI:Link:00
+      short_name: Navigation signal link
+      description: The enclave of the signal path from medium Earth orbit to the antennas of the ship.
+      additional_parents:
+      - PCE:OR:Orbital:00
+  - eten: PCE:OR:Orbital:00
+    short_name: Medium Earth orbit
+    description: The medium Earth orbit zone from which the true navigation signals come; the sources do not state the jurisdiction.
+    segments:
+    - eten: SEG:SP:Space:00
+      short_name: Navigation space enclave
+      description: The external enclave in medium Earth orbit that sends the true navigation signals and that the company does not operate.
+  analytics:
+  - eten: AN:THR:Threat:00
+    short_name: False navigation signal
+    description: 'An unknown adversary transmits a false satellite navigation signal, and both receivers of the ship follow it in the place of the true signal. Assessed capability: a transmitter in radio range that sends a signal for all satellites in view with a position that moves slowly. Effect: the position on the chart stays on the planned course line, and in 36 minutes the ship goes 1050 metres to the south, toward a shallow bank. Confidence: high for the false signal, because the strength of nine satellites became equal within ten seconds, the height was impossible, and depth and radar disagree with the chart. Low for the purpose: no source states who sent the signal, from where, or that this ship was the target. Excluded: an ocean current. Gate: it is not adversary activity. Excluded: a changed position sentence from a computer on the ship. Gate: no second sender exists in the recording. Excluded: the same fault in both receivers. Gate: it is not adversary activity, and the receivers
+      come from different makers and have different software. Coverage: Navigation signal link and Ship bridge enclave; thin for Navigation space enclave, which the company does not operate. Source: S2, incident report of 2026-12-27, and S1, platform description. Both are synthetic.'
+    target_refs:
+    - AST:SI:Signal:00
+    target_type: TOE
+    source: synthetic
+    sources: *id001
+  - eten: AN:ATT:Attack Path:00
+    short_name: Signal to chart path
+    description: |-
+      Waypoints: AST:SI:Signal:00 Received navigation signal, then AST:DA:Data:00 Navigation sentences, then AST:HY:Hybrid:00 Electronic chart system. Entry: the false signal must be stronger than the true one at the antennas. RSS:00 and RSS:01 observe it. Next: the false signal must give position, height and strength for every satellite, and the receivers write them into their sentences. RDS:00 observes it. Objective: the false position must stay on the planned course line of the chart system, so that the autopilot steers for it and no alarm comes. RDS:01 observes it, because radar and AIS then disagree with the chart. RDS:00 | Navigation sentences with satellite strength (GSV) and height (GGA) | observed on Receiver 1 | Partial: kept only on the ship, for 72 hours, and nobody searches it.
+      RDS:01 | Radar and AIS sentences of the ships around | observed on Radar | Partial: the same recording.
+      RSS:00 | Received strength of each satellite, C/N0 | observed on Receiver 1 | Partial: measured, but only written in rounded numbers into the sentences.
+      RSS:01 | Noise floor at the antenna | observed on Receiver 1 | Gap: not measured. Closed by: a receiver that reports the noise floor. Owner: Satellite Design and Engineering. Confidence: high for each waypoint, because the recording shows it. Source: S2, incident report of 2026-12-27, and S1, platform description. Both are synthetic.
+    target_refs:
+    - AST:SI:Signal:00
+    target_type: TOE
+    source: synthetic
+    sources: *id001
+  - eten: AN:DET:Detection Signature:00
+    short_name: All satellites equally strong
+    description: 'The rule looks at one receiver for one minute. At least six satellites, one lower than 20 degrees and one higher than 60, have nearly the same strength: a difference of 4 dB or less. Not operational: a proposal. It covers AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S2, incident report of 2026-12-27, and S1, platform description. Both are synthetic.'
+    target_refs:
+    - AST:SI:Signal:00
+    target_type: TDM
+    source: synthetic
+    sources: *id001
+    rule:
+      name: All satellites equally strong
+      format: RootA with Elastic ES|QL
+      severity: high
+      text: |
+        name: All satellites equally strong
+        details: 'Possible benign causes: a test signal in a shipyard, a simulator connected to the receiver, or a receiver that writes a fixed number. Known limits: the rule does not see a careful false signal that copies a normal pattern, it does not see who sends, and it needs the sentences in Elastic, which is not the case today. Index and field names are proposals. The query ran in a test Elasticsearch 9.5.9 on test records, and the rule was not made in Elastic.'
+        author: Proposed, not reviewed
+        severity: high
+        type: alert
+        class: behavioral
+        date: '2026-12-30'
+        detection:
+          language: elastic-esql-query
+          body: |-
+            FROM brackenholm-nmea-gsv
+            | STATS strongest = MAX(satellite.strength), weakest = MIN(satellite.strength), lowest = MIN(satellite.elevation), highest = MAX(satellite.elevation), satellites = COUNT_DISTINCT(CASE(satellite.strength IS NOT NULL, satellite.number)) BY ship.name, receiver.name, minute = BUCKET(@timestamp, 1 minute)
+            | EVAL difference = strongest - weakest
+            | WHERE satellites >= 6 AND lowest < 20 AND highest > 60 AND difference <= 4
+        logsource:
+          product: elastic
+          service: navigation
+        references:
+        - AN:THR:Threat:00
+        - AN:ATT:Attack Path:00
+        - 'S2: Brackenholm Shipping, incident report of 2026-12-27. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+        - 'S1: Brackenholm Shipping, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        tags: meteorstorm
+        version: '1.0'
+        meteorstorm:
+          pce: PCE:AQ:Aquatic:00
+          seg: SEG:AQ:Aquatic:00
+          svc: SVC:DP:Data Plane:00
+          ast: AST:SI:Signal:00
+          playbook: PB-00
+          an:
+            eten: AN:DET:Detection Signature:00
+            tdm: AST:SI:Signal:00
+    playbook:
+      name: All satellites equally strong
+      owner: Security Operations
+      steps:
+      - Read the depth and compare it with the chart. Then compare one ship on the radar with its AIS position. Tell the Master the difference.
+      - Open the navigation sentences. Look for the first minute with equal strength, for the height, and for a second sender of the position.
+      - Steer by hand and take the position from radar, visual bearings and depth. Do not use the received navigation signal for steering.
+      - Turn away from the shallow bank, to the side where the measured depth increases.
+      - Use satellite navigation again only when the strengths are different again and two other sources agree with the position for 30 minutes.
+      - Security Operations saves the recording of the ship before its 72 hours end.
+      - 'Security Operations starts the clock when the company becomes aware, and sends within 24 hours: the actual place, date and time, and how long it lasted.'
+      text: |
+        playbook: PB-00
+        name: All satellites equally strong
+        covers: AN:DET:Detection Signature:00
+        tdm: AST:SI:Signal:00
+        trigger: 'AN:DET:Detection Signature:00 on AST:SI:Signal:00. Confidence: medium. Equal strength shows that the signal is not normal, but not why. High confidence needs the depth and the radar. To wait for a report from the ship can take longer than the 24 minutes that were left. The first actions change nothing on the ship.'
+        roles:
+          accountable: Mission Lead
+          cyber: Security Operations
+          space: Satellite Operations
+        actions:
+        - id: ACT:00
+          stage: assess
+          domain: space
+          action: Read the depth and compare it with the chart. Then compare one ship on the radar with its AIS position. Tell the Master the difference.
+          element: AST:HW:Hardware:02
+          why: 'Space: it checks where the ship is, which is mission operational state.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:01
+          stage: assess
+          domain: cyber
+          action: Open the navigation sentences. Look for the first minute with equal strength, for the height, and for a second sender of the position.
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:02
+          stage: contain
+          domain: space
+          action: Steer by hand and take the position from radar, visual bearings and depth. Do not use the received navigation signal for steering.
+          element: AST:SI:Signal:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:03
+          stage: contain
+          domain: space
+          action: Turn away from the shallow bank, to the side where the measured depth increases.
+          element: AST:HY:Hybrid:00
+          why: 'Space: it changes the movement of the ship.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:04
+          stage: recover
+          domain: space
+          action: Use satellite navigation again only when the strengths are different again and two other sources agree with the position for 30 minutes.
+          element: AST:SI:Signal:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:05
+          stage: report
+          domain: cyber
+          action: Security Operations saves the recording of the ship before its 72 hours end.
+          element: AST:DA:Data:01
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:06
+          stage: report
+          domain: cyber
+          action: 'Security Operations starts the clock when the company becomes aware, and sends within 24 hours: the actual place, date and time, and how long it lasted.'
+          element: AST:DA:Data:01
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+  - eten: AN:RES:Resilience Measure:00
+    short_name: Position without satellites
+    description: 'Goal: Withstand, because the ship continues safely while the false signal is present. The measure does not change the signal. It takes away the decision that rests on this signal alone. The chart system compares, each minute, the satellite position with a position from radar, AIS of other ships and depth. If the difference is more than 200 metres, it gives an alarm and the officer steers by hand. Anticipate is rejected: the company cannot remove the transmitter. Adapt is rejected: the same signal can come again. Recover is rejected: it acts only afterwards. Recurrence, counted in threat, path and signature as target, as waypoint and as place of observation: Received navigation signal 4, Receiver 1 3, Navigation sentences 1, Electronic chart system 1, Radar 1. Lifecycle: through. The signal in the air cannot be changed, but the way that the ship uses it can. Cadence: phased. Now: the officer of the watch compares radar, AIS and depth with the chart every 15 minutes. Next
+      dry dock: the chart system does it each minute. Compensating control: the comparison by hand, applied to Electronic chart system. Residual risk: far from other ships and over a flat sea floor, nothing can be compared. Owner: Mission Lead. Closed when the ship has a position source that uses no satellites. Satellite Operations: the officer of the watch does the comparison. Satellite Design and Engineering: the alarm in the chart system. It counters AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S2, incident report of 2026-12-27, and S1, platform description. Both are synthetic.'
+    target_refs:
+    - AST:SI:Signal:00
+    target_type: TRE
+    source: synthetic
+    sources: *id001

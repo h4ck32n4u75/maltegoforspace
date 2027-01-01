@@ -194,6 +194,9 @@ two packet captures, a simulated downlink, a firewall log, an address sheet, and
 The folder `scenarios/pellingthorpe/` has a hypothetical shipping company. It has two simulated reports, three graphs, three packet captures,
 an address sheet, and two copies of one paper of the ship.
 
+The folder `scenarios/brackenholm-shipping/` has a hypothetical shipping company. Its ship gets a false navigation signal. It has two simulated
+reports, two graphs, two packet captures, a page with the words of the officer, and a small Python program.
+
 To make a chain of your own, copy the folder `aa22-076-satcom`, edit `scenarios.yaml`, and run:
 
 ```bash

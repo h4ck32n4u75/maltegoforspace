@@ -1,0 +1,9 @@
+TLP:CLEAR
+Brackenholm Shipping, platform and incident. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.
+SHIP       BRACKENHOLM PLOVER, cargo ship. She needs 9 meters of water.
+ROUTE      Planned course line 090 degrees, 12 knots.
+CHART      Depth from the surface, with the tide of this morning. On the line: 62 meters. North of the line: 62 meters or more. 1000 meters south of it: 32 meters. 1767 meters south of it: 9 meters.
+ADDRESSES  192.0.2.11 receiver 1 (GP0001), 192.0.2.12 receiver 2 (GP0002, antenna 24 meters behind antenna 1).
+           The two receivers come from different makers and have different software. 192.0.2.21 gyrocompass, 192.0.2.22 speed log, 192.0.2.23 echo sounder (sensor 7 meters under the surface), 192.0.2.24 AIS, 192.0.2.31 chart system, 192.0.2.32 radar
+EVENT      2026-12-27 05:36. The officer of the watch sees 32 meters on the echo sounder, counted from the surface. The chart shows the ship on the line.
+           The officer writes: strong current from the south since about 05:00, the autopilot corrects it.
