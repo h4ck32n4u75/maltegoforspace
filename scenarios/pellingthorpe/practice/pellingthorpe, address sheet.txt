@@ -1,0 +1,13 @@
+PELLINGTHORPE MARINE, HYPOTHETICAL. ADDRESS SHEET, SIMULATED
+On the ship, MV Example Teal
+  192.0.2.15       computer that collects and sends the email, receiver 02:00:00:00:00:15
+  192.0.2.31       computer on the bridge, for the weather
+At the office
+  198.51.100.10   mail server, mail.pellingthorpe.example
+On the internet
+  203.0.113.80    weather.example
+  203.0.113.53    DNS server of the satellite provider
+Satellite provider
+  203.0.113.200   sends the frames of the downlink to the recorder, UDP port 40000
+  203.0.113.201   recorder of the provider
+  192.0.2.140 and 192.0.2.150   ships of other customers

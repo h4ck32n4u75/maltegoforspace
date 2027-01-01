@@ -191,6 +191,9 @@ reports, one graph, two packet captures, a login log, an address sheet, and thre
 The folder `scenarios/windlestraw/` has a hypothetical company that sells internet by satellite. It has two simulated reports, two graphs,
 two packet captures, a simulated downlink, a firewall log, an address sheet, and a practice event for MISP.
 
+The folder `scenarios/pellingthorpe/` has a hypothetical shipping company. It has two simulated reports, three graphs, three packet captures,
+an address sheet, and two copies of one paper of the ship.
+
 To make a chain of your own, copy the folder `aa22-076-satcom`, edit `scenarios.yaml`, and run:
 
 ```bash

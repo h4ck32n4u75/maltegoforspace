@@ -1,0 +1,68 @@
+# Pellingthorpe Marine, a hypothetical company for training. SYNTHETIC: nothing here is real.
+# An example for training.
+# No AN element on purpose: AN-THR is "Confirmed and active threat against a converged space system", and no source confirms who received the signal.
+# The candidate, kept as a note on Email to the ship (NR-14, no exclusion format is published): Excluded: an unknown adversary received the open downlink and read the email to the ship. Gate: not confirmed. The hole fits the downlink, no recording shows a receiver, and a person at the provider is not excluded. Open again when: a source confirms who received the signal.
+# Why these types (taxonomy, version 3):
+# - SEG:LI:Link:00: "Services and assets enabling platform communications across signal paths." Reason: the ship is reached by a satellite link; the satellite and the station belong to the provider and are not in scope.
+# - SVC:DP:Data Plane:00: "Services for managing and orchestrating mission product functions." Reason: it carries the email of the ship; it does not control the ship.
+# - AST:DA:Data:00: "Information generated, processed, or consumed by the platform." Reason: the papers and their text are information; the signal that carries them has its own element.
+
+scenarios:
+- name: Pellingthorpe ship email (training)
+  tlp: tlp:clear
+  pces:
+  - eten: PCE:AQ:Aquatic:00
+    short_name: Route of MV Example Teal
+    description: The zone at sea where the supply ship of Pellingthorpe Marine works.
+    sources:
+    - title: 'S1: Pellingthorpe Marine, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: The ship works at sea.
+    segments:
+    - eten: SEG:LI:Link:00
+      short_name: Ship satellite link
+      description: The enclave of services and assets that connects the ship with the office.
+      sources:
+      - title: 'S1: Pellingthorpe Marine, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+        url: ''
+        source: S1
+        passage: The ship has a satellite antenna, a Very Small Aperture Terminal (VSAT).
+      services:
+      - eten: SVC:DP:Data Plane:00
+        short_name: Ship email
+        description: The service that carries the email of the ship from and to the office.
+        sources:
+        - title: 'S1: Pellingthorpe Marine, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+          url: ''
+          source: S1
+          passage: The ship email service carries the email of the ship from and to the office.
+        assets:
+        - eten: AST:SW:Software:00
+          short_name: Email program
+          description: The email program on the computer 192.0.2.15, which collects the email with POP3 and without TLS.
+          sources:
+          - title: 'S1: Pellingthorpe Marine, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The email computer (192.0.2.15) collects and sends the email of the ship.
+          - title: 'S1: Pellingthorpe Marine, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The email program collects email with POP3 on port 110 and sends it with SMTP on port 25, both without TLS.
+        - eten: AST:SI:Signal:00
+          short_name: Downlink signal
+          description: The transmitted signal from the satellite to the ship and to every other receiver in the beam.
+          sources:
+          - title: 'S1: Pellingthorpe Marine, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The signal from the satellite to the ship is the downlink. It covers a very large area, and each antenna in this area receives it.
+        - eten: AST:DA:Data:00
+          short_name: Email to the ship
+          description: The transmitted email from the office to the ship, with crew, cargo and port papers.
+          sources:
+          - title: 'S1: Pellingthorpe Marine, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The office sends crew lists, cargo lists and port plans to the ship as plain text in an email.

@@ -1,0 +1,30 @@
+PORT PLAN. SIMULATED. Ship: MV Example Teal
+Port B, 2026-10-09
+04:00  arrive at the pilot station, contact on VHF channel 60, place A1
+04:15  pilot on board, contact on VHF channel 61, place B2
+04:30  pass the outer buoy, contact on VHF channel 62, place C3
+04:45  tug one ready, contact on VHF channel 63, place D4
+05:00  tug two ready, contact on VHF channel 64, place E5
+05:15  enter the channel, contact on VHF channel 65, place F6
+05:30  pass the inner buoy, contact on VHF channel 66, place A7
+05:45  turn in the basin, contact on VHF channel 67, place B8
+06:00  first line on shore, contact on VHF channel 68, place C9
+06:15  all lines on shore, contact on VHF channel 60, place D1
+06:30  gangway down, contact on VHF channel 61, place E2
+06:45  customs on board, contact on VHF channel 62, place F3
+07:00  start to unload pipe, contact on VHF channel 63, place A4
+07:15  start to unload water, contact on VHF channel 64, place B5
+07:30  food by crane two, contact on VHF channel 65, place C6
+07:45  crew change, two persons, contact on VHF channel 66, place D7
+08:00  waste to the truck, contact on VHF channel 67, place E8
+08:15  start to load cement, contact on VHF channel 68, place F9
+08:30  fuel barge alongside, contact on VHF channel 60, place A1
+08:45  fuel barge away, contact on VHF channel 61, place B2
+09:00  stop loading, contact on VHF channel 62, place C3
+09:15  papers signed, contact on VHF channel 63, place D4
+09:30  gangway up, contact on VHF channel 64, place E5
+09:45  tug one ready, contact on VHF channel 65, place F6
+10:00  lines off, contact on VHF channel 66, place A7
+10:15  leave the basin, contact on VHF channel 67, place B8
+10:30  pilot leaves, contact on VHF channel 68, place C9
+10:45  report to the office, contact on VHF channel 60, place D1
