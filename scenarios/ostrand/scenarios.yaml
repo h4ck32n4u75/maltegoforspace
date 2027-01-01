@@ -1,0 +1,330 @@
+# Ostrand Space, a hypothetical company for training. SYNTHETIC: nothing here is real.
+# An example for training.
+# Why these types (taxonomy, version 3):
+# - AST:SW:Software:00: "Applications and logic executing operational tasks." Reason: "The Envelope Guard is a program on the on-board computer": it opens and checks envelopes, and the report does not say that it governs hardware, so not Firmware Asset.
+# - AST:HW:Hardware:00: "Physical components supporting platform operations." Reason: the report speaks of the computer on which the program runs, and names the program as an own thing.
+# - SVC:CP:Control Plane:01: "Services for managing and orchestrating platform control functions." Reason: it "sends the state of the satellite to the ground"; the data of the instrument has its own service.
+# - AST:DA:Data:00: "Information generated, processed, or consumed by the platform." Reason: the report describes what is written in the envelope, and not the radio signal.
+
+scenarios:
+- name: Ostrand Space incident (training)
+  tlp: tlp:clear
+  pces:
+  - eten: PCE:OR:Orbital:00
+    short_name: Low Earth orbit
+    description: The low Earth orbit zone, with about 14.9 orbits in a day, where the satellite operates; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Ostrand Space, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: The satellite operates in low Earth orbit, with about 14.9 orbits in a day.
+    segments:
+    - eten: SEG:SP:Space:00
+      short_name: Satellite enclave
+      description: The enclave of services and assets in orbit that measures the air and the sea.
+      sources:
+      - title: 'S1: Ostrand Space, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+        url: ''
+        source: S1
+        passage: operates one small satellite that measures the air and the sea
+      services:
+      - eten: SVC:CP:Control Plane:00
+        short_name: Command service
+        description: The service that brings commands to the satellite.
+        sources:
+        - title: 'S1: Ostrand Space, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+          url: ''
+          source: S1
+          passage: The command service brings commands to the satellite.
+        assets:
+        - eten: AST:SW:Software:00
+          short_name: Envelope Guard
+          description: The flight software that opens each command envelope and checks it, before any other program on board sees the command.
+          sources:
+          - title: 'S1: Ostrand Space, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: It opens each command envelope and checks it, before any other program on board sees the command.
+        - eten: AST:HW:Hardware:00
+          short_name: On-board computer
+          description: The physical computer of the satellite on which the Envelope Guard runs; a watchdog starts it again if it stops.
+          sources:
+          - title: 'S1: Ostrand Space, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The Envelope Guard is a program on the on-board computer.
+          additional_parents:
+          - SVC:CP:Control Plane:01
+        - eten: AST:DA:Data:00
+          short_name: Command envelope
+          description: The transmitted envelope with the satellite, a number and the size on the outside, the encrypted command inside, and a seal and a checksum.
+          sources:
+          - title: 'S1: Ostrand Space, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: Each command travels in a command envelope.
+      - eten: SVC:CP:Control Plane:01
+        short_name: Telemetry service
+        description: The service that sends the state of the satellite to the ground each ten seconds during a pass.
+        sources:
+        - title: 'S1: Ostrand Space, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+          url: ''
+          source: S1
+          passage: The telemetry service sends the state of the satellite to the ground each ten seconds during a pass
+        assets:
+        - eten: AST:DA:Data:01
+          short_name: Telemetry
+          description: 'The transmitted state of the satellite: the uptime, the accepted commands, the rejected commands and the number of restarts.'
+          sources:
+          - title: 'S1: Ostrand Space, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: the uptime, the accepted commands, the rejected commands and the number of restarts
+      - eten: SVC:DP:Data Plane:00
+        short_name: Measurement service
+        description: The service that delivers the data of the instrument.
+        sources:
+        - title: 'S1: Ostrand Space, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+          url: ''
+          source: S1
+          passage: The measurement service delivers the data of the instrument.
+        assets:
+        - eten: AST:HW:Hardware:01
+          short_name: Instrument
+          description: The physical instrument that measures the air and the sea and is switched off for one hour after a restart.
+          sources:
+          - title: 'S1: Ostrand Space, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: After a restart, the instrument is switched off for one hour
+  analytics:
+  - eten: AN:THR:Threat:00
+    short_name: Envelopes with a false size
+    description: 'An adversary sends command envelopes with a false size through the shared ground station. After each one, the on-board computer restarts. Assessed capability: use of the computer of the partner, 192.0.2.77, and a program that makes envelopes with a correct checksum, a stated size of 1,024 bytes and a real size of 28 bytes. Effect: three restarts on 2026-11-02, 2026-11-04 and 2026-11-06, and the instrument is switched off for one hour after each. Confidence: high for the adversary activity, because the partner found the unknown login and the program that sent the three envelopes. High for the link with the restarts, because each start comes two to three seconds after an envelope, and the copy on the ground restarted each time. Low for the person and the purpose: no source states who used the account, or if a restart was wanted. The memory of the satellite was not read. Excluded: a storm in space weather. Gate: it is environment and not adversary activity, and there was no
+      storm in the 24 hours before each restart. Excluded: a damaged envelope. Gate: it is not adversary activity, and the checksum is correct. Excluded: a test of the partner. Gate: nobody there ordered a test. Coverage: Satellite enclave, the one segment in scope. The ground station and the computer of the partner are on land and are not in this chain. Source: S3, answer of the partner of 2026-11-07, S4, test on the ground of 2026-11-13, S2, incident report, and S1, platform description. All are synthetic.'
+    sources:
+    - title: 'S3: Ostrand Space, answer of the partner, 2026-11-07. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S3
+      passage: This program sent the three envelopes.
+    - title: 'S3: Ostrand Space, answer of the partner, 2026-11-07. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S3
+      passage: Nobody here ordered a test.
+    - title: 'S4: Ostrand Space, test on the ground, 2026-11-13. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S4
+      passage: The copy restarted each time.
+    - title: 'S2: Ostrand Space, report of the control room, week of 2026-11-02. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The on-board computer restarted three times
+    target_refs:
+    - AST:SW:Software:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:ATT:Attack Path:00
+    short_name: Envelope to restart path
+    description: |-
+      Waypoints: SVC:CP:Control Plane:00 Command service, then AST:SW:Software:00 Envelope Guard, then AST:HW:Hardware:00 On-board computer. Entry: the adversary must send the false envelope through the command service, with this satellite on the outside. RDS:00 observes it. Next: the false size must go through the first question of the Envelope Guard. RDS:01 observes it, because the envelope is in no counter. Objective: the copy must go too far in the memory of the on-board computer. RDS:02 observes it, because the uptime begins again. The computer of the partner and the station are on land: they are the way to the entry and not waypoints of this chain. RDS:00 | Line of the station for each envelope, with sender, stated size and real size | observed on Command service | Available: Security Operations can search them in Elastic. The index name is a proposal.
+      RDS:01 | Telemetry with the accepted and the rejected commands | observed on Envelope Guard | unassessed. Owner: Satellite Operations.
+      RDS:02 | Telemetry with the uptime and the number of restarts | observed on On-board computer | unassessed. Owner: Satellite Operations.
+      RSS: empty list. No source measured the radio signal. Confidence: high for the first and the second waypoint, because the recordings show them. Medium for the third, because it rests on the uptime and on the copy on the ground. Source: S4, test on the ground of 2026-11-13, S3, answer of the partner, S2, incident report, and S1, platform description. All are synthetic.
+    sources:
+    - title: 'S1: Ostrand Space, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: Security Operations can search the lines of the station in Elastic.
+    - title: 'S1: Ostrand Space, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: Mission control keeps the telemetry.
+    - title: 'S4: Ostrand Space, test on the ground, 2026-11-13. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S4
+      passage: This version does not compare the stated size with the real size.
+    target_refs:
+    - AST:SW:Software:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:DET:Detection Signature:00
+    short_name: False size or false sender
+    description: 'The rule reads one line of the station for each envelope. It gives an alert if the stated size is not the real size, if the sender is not mission control, or if one of these three values is missing. Not operational: a proposal. It covers AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S2, incident report, and S1, platform description. Both are synthetic.'
+    sources:
+    - title: 'S1: Ostrand Space, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: The station writes one line for each envelope that it gets, with the time, the sender, the stated size and the real size.
+    target_refs:
+    - AST:SW:Software:00
+    target_type: TDM
+    source: synthetic
+    rule:
+      name: False size or false sender
+      format: RootA with Elastic ES|QL
+      severity: high
+      text: |
+        name: False size or false sender
+        details: 'Possible benign causes: a test with false envelopes that is in the plan, a second computer of mission control, or a station log that did not write one of the values. Known limits: the rule reads the cable in front of the station. It does not see a transmitter that stands somewhere else. A second sign for that case, not in this rule: a restart less than 10 seconds after a command, in the telemetry. Required source: RDS:00, Available. Index and field names are proposals. The query ran in a test Elasticsearch 9.5.9 on test records, and the rule was not made in Elastic.'
+        author: Proposed, not reviewed
+        severity: high
+        type: alert
+        class: behavioral
+        date: '2026-12-30'
+        detection:
+          language: elastic-esql-query
+          body: |-
+            FROM ostrand-station-commands METADATA _id
+            | WHERE envelope.stated_size != envelope.real_size OR source.ip != "192.0.2.10" OR envelope.stated_size IS NULL OR envelope.real_size IS NULL OR source.ip IS NULL
+            | KEEP @timestamp, source.ip, envelope.stated_size, envelope.real_size, _id
+        logsource:
+          product: elastic
+          service: ground-station
+        references:
+        - AN:THR:Threat:00
+        - AN:ATT:Attack Path:00
+        - 'S2: Ostrand Space, report of the control room, week of 2026-11-02. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+        - 'S1: Ostrand Space, platform description. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+        tags: meteorstorm
+        version: '1.0'
+        meteorstorm:
+          pce: PCE:OR:Orbital:00
+          seg: SEG:SP:Space:00
+          svc: SVC:CP:Control Plane:00
+          ast: AST:SW:Software:00
+          playbook: PB-00
+          an:
+            eten: AN:DET:Detection Signature:00
+            tdm: AST:SW:Software:00
+    playbook:
+      name: False size or false sender
+      owner: Security Operations
+      steps:
+      - Compare the time of the envelope with the time of the restart, in the telemetry.
+      - Look for the envelope in both counters of the Envelope Guard, accepted and rejected.
+      - Set the station to accept commands for this satellite only from mission control.
+      - Ask the partner to take the computer that sent the envelope off this network, and not to switch it off, because it holds evidence.
+      - Switch the instrument on again, in the order that the plan gives.
+      - Security Operations tells Design and Engineering, who own the program, and the partner, before the public, and starts the 24-hour clock when the company becomes aware.
+      text: |
+        playbook: PB-00
+        name: False size or false sender
+        covers: AN:DET:Detection Signature:00
+        tdm: AST:SW:Software:00
+        trigger: 'AN:DET:Detection Signature:00 on AST:SW:Software:00. Confidence: medium. One envelope with a false size is not normal, but it can be a test in the plan. High confidence needs a restart after the envelope or the answer of the sender. The first actions change nothing on the satellite.'
+        roles:
+          accountable: Mission Lead
+          cyber: Security Operations
+          space: Satellite Operations
+        actions:
+        - id: ACT:00
+          stage: assess
+          domain: space
+          action: Compare the time of the envelope with the time of the restart, in the telemetry.
+          element: AST:HW:Hardware:00
+          why: 'Space: it checks the state of the satellite.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:01
+          stage: assess
+          domain: space
+          action: Look for the envelope in both counters of the Envelope Guard, accepted and rejected.
+          element: AST:SW:Software:00
+          why: 'Space: it checks the state of the satellite.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:02
+          stage: contain
+          domain: space
+          action: Set the station to accept commands for this satellite only from mission control.
+          element: SVC:CP:Control Plane:00
+          why: 'Space: it changes the configuration of the command link.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:03
+          stage: contain
+          domain: cyber
+          action: Ask the partner to take the computer that sent the envelope off this network, and not to switch it off, because it holds evidence.
+          element: SVC:CP:Control Plane:00
+          why: 'Cyber: it changes the network access of a computer.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:04
+          stage: recover
+          domain: space
+          action: Switch the instrument on again, in the order that the plan gives.
+          element: AST:HW:Hardware:01
+          why: 'Space: it changes the state of the satellite.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:05
+          stage: report
+          domain: cyber
+          action: Security Operations tells Design and Engineering, who own the program, and the partner, before the public, and starts the 24-hour clock when the company becomes aware.
+          element: AST:SW:Software:00
+          why: 'Cyber: it is a report of an incident and changes no state of the satellite.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+  - eten: AN:RES:Resilience Measure:00
+    short_name: Size check, ground and on board
+    description: 'Goal: Adapt, because the measure changes the way of a command so that the same path does not work twice. 1. The station compares the stated size with the real size and does not transmit an envelope if they are different. 2. The station accepts commands for this satellite from mission control only. 3. The program gets its correction, is tested on the copy on the ground with good and with false envelopes, and only then goes to the satellite. Withstand is rejected: the mission stops for one hour after each restart. Recover is rejected: the watchdog does it already, and the next envelope starts it again. Anticipate is rejected as the goal, because a transmitter somewhere else still has the opportunity. Recurrence, counted in threat, path and signature as target, as waypoint and as place of observation: Envelope Guard 5, Command service 2, On-board computer 2. Lifecycle: through. The program is in orbit, but the station in front of it can be changed now. Cadence: phased. Now:
+      parts 1 and 2 are in operation. Planned: part 3. Compensating control: the check at the station, applied to Command service. Residual risk: until the update, the mistake is still on board, and an adversary with a transmitter somewhere else does not need the station. Owner: Mission Lead. Closed when the corrected program is on board. Satellite Operations: the settings of the station with the station company. Satellite Design and Engineering: the correction, the test on the ground and the update. It counters AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S4, decisions of 2026-11-13, and S1, platform description. Both are synthetic.'
+    sources:
+    - title: 'S4: Ostrand Space, test on the ground, 2026-11-13. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S4
+      passage: 'In operation now: the station compares the stated size with the real size and does not transmit an envelope if they are different.'
+    - title: 'S4: Ostrand Space, test on the ground, 2026-11-13. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S4
+      passage: Until then, the mistake is still on board.
+    - title: 'S4: Ostrand Space, test on the ground, 2026-11-13. SYNTHETIC: a hypothetical company for training, simulated data. No fact here is real. All times are UTC.'
+      url: ''
+      source: S4
+      passage: 'Owner of this risk: the Mission Lead.'
+    target_refs:
+    - AST:SW:Software:00
+    target_type: TRE
+    source: synthetic

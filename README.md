@@ -209,6 +209,10 @@ drone in a place where it is not. It has three simulated reports, two graphs, th
 The folder `scenarios/veldmark/` has a hypothetical satellite operator. Its satellite turns its camera away from the Earth, and the record names an
 operator who did not send the command. It has three simulated reports, two graphs, two packet captures, and a log.
 
+The folder `scenarios/ostrand/` has a hypothetical satellite operator. Its satellite restarts three times in one week, always while the
+ground station talks to it. It has four simulated reports, two graphs, two packet captures, a reader for Wireshark, and a small practice
+program in C with its two input files. The command format is invented.
+
 The folder `scenarios/thornwick-launch/` has a hypothetical launch site. Its countdown stops by itself, because the telemetry of the
 rocket looks too old. It has two simulated reports, three graphs, two packet captures, and a reader for Wireshark. The telemetry holds
 only numbers without a meaning.
