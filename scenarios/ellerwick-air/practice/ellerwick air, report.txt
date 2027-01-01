@@ -1,0 +1,13 @@
+TLP:CLEAR
+Ellerwick Air Navigation, platform and incident. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.
+CENTER     192.0.2.80. The display shows one symbol for each aircraft. It prefers the ADS-B position.
+STATIONS   192.0.2.61 ADS-B station, 192.0.2.62 radar. Both send a report of each aircraft every 4 seconds.
+           The radar is simplified: a real one with this turn time normally sees less far.
+AIRCRAFT   13 aircraft in the region at the time of the event.
+EVENT      2026-12-29 21:14. SIM401 and SIM722 jump about 90 nautical miles, to the same place.
+           At this time, the crews report nothing.
+CREWS      21:18, on request, SIM401: satellite receiver 41.75 north, 31.80 west. Other navigation on board 42.13 north, 34.30 west.
+           21:19, on request, SIM722: satellite receiver 41.75 north, 31.80 west.
+ANSWERS    2026-12-30 09:00. The airlines: SIM401 and SIM722 have receivers of two different makers, and a test after landing found no fault.
+           The authority: no test with a false navigation signal was permitted in this region.
+IDEAS      The shift leader writes: a storm in space weather? Invented aircraft?

@@ -200,6 +200,9 @@ reports, two graphs, two packet captures, a page with the words of the officer, 
 The folder `scenarios/vannick-bay/` has a hypothetical watch room for ship traffic. Three ships are on its screen that were not there. It has two simulated
 reports, two graphs, two packet captures, two simulated radar pictures, a list of stations, and a small Python program.
 
+The folder `scenarios/ellerwick-air/` has a hypothetical air navigation company. Two aircraft jump on its screen to a false position. It has two
+simulated reports, two graphs, two packet captures, and a small Python program.
+
 To make a chain of your own, copy the folder `aa22-076-satcom`, edit `scenarios.yaml`, and run:
 
 ```bash

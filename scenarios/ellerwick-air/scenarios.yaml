@@ -1,0 +1,270 @@
+# Ellerwick false positions in the air (training). A hypothetical company for training. SYNTHETIC: nothing here is real.
+
+scenarios:
+- name: Ellerwick false positions in the air (training)
+  tlp: tlp:clear
+  title: Ellerwick false positions in the air (training)
+  sources: &id001
+  - title: 'S1: Ellerwick Air Navigation, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+  - title: 'S2: Ellerwick Air Navigation, incident report of 2026-12-29. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+  pces:
+  - eten: PCE:AE:Aerial:00
+    short_name: Airspace of the region
+    description: The atmospheric zone up to flight level 390 around latitude 41.0 and longitude -35.0, where the aircraft fly; the sources do not state the jurisdiction.
+    segments:
+    - eten: SEG:LO:Low Altitude:00
+      short_name: Aircraft in the region
+      description: The external enclave of the aircraft in the region that report their position and that the company does not operate.
+      services:
+      - eten: SVC:DP:Data Plane:00
+        short_name: Position on board
+        description: The service that gives each aircraft its own position from satellite navigation.
+        additional_parents:
+        - SEG:LI:Link:00
+        assets:
+        - eten: AST:SI:Signal:00
+          short_name: Received navigation signal
+          description: The transmitted satellite navigation signal in the L band as it arrives at the antennas of the aircraft.
+        - eten: AST:HW:Hardware:00
+          short_name: Receivers on board
+          description: The physical external satellite navigation receivers of the aircraft; the two of this incident come from different makers.
+          additional_parents:
+          - SVC:DP:Data Plane:01
+    - eten: SEG:LI:Link:00
+      short_name: Navigation signal link
+      description: The enclave of the signal path from medium Earth orbit to the aircraft.
+      additional_parents:
+      - PCE:OR:Orbital:00
+    - eten: SEG:LI:Link:01
+      short_name: ADS-B radio link
+      description: The enclave of the radio path from the aircraft to the ADS-B station.
+      additional_parents:
+      - PCE:TE:Terrestrial:00
+  - eten: PCE:TE:Terrestrial:00
+    short_name: Land of the stations
+    description: The land zone with the ADS-B station, the radar and the control center; the sources do not state the jurisdiction.
+    segments:
+    - eten: SEG:GR:Ground:00
+      short_name: Control center enclave
+      description: The enclave of services and assets on land that watches and guides the aircraft.
+      services:
+      - eten: SVC:DP:Data Plane:01
+        short_name: Surveillance
+        description: The service that gives the control center the position of each aircraft, from reports and from radar.
+        additional_parents:
+        - SEG:LI:Link:01
+        - SEG:LO:Low Altitude:00
+        assets:
+        - eten: AST:HW:Hardware:01
+          short_name: ADS-B station
+          description: The physical receiving station, address 192.0.2.61, that hears the reports of the aircraft.
+        - eten: AST:HW:Hardware:02
+          short_name: Radar
+          description: The physical radar, address 192.0.2.62, that measures distance and direction of each aircraft.
+        - eten: AST:DA:Data:00
+          short_name: ADS-B reports
+          description: The transmitted reports in ASTERIX category 021 with the position that each aircraft says.
+        - eten: AST:DA:Data:01
+          short_name: Radar reports
+          description: The transmitted reports in ASTERIX category 048 with the distance and direction that the radar measures.
+        - eten: AST:HY:Hybrid:00
+          short_name: Controller display
+          description: The combined hardware and software display that shows one symbol for each aircraft and prefers the ADS-B position.
+          additional_parents:
+          - SVC:CP:Control Plane:00
+      - eten: SVC:CP:Control Plane:00
+        short_name: Guidance of aircraft
+        description: The service that keeps the aircraft apart and gives them headings by voice radio.
+        additional_parents:
+        - SEG:LO:Low Altitude:00
+  - eten: PCE:OR:Orbital:00
+    short_name: Medium Earth orbit
+    description: The medium Earth orbit zone from which the true navigation signals come; the sources do not state the jurisdiction.
+  analytics:
+  - eten: AN:THR:Threat:00
+    short_name: False signal in the airspace
+    description: 'An unknown adversary transmits a false satellite navigation signal in a part of the airspace, and the receivers of two aircraft follow it. Assessed capability: a transmitter that reaches aircraft at flight level 310 and 350. Effect: both aircraft report the same wrong place, about 90 nautical miles away, and the display of the control center follows them. Confidence: high that both receivers were deceived, because the radar sees both aircraft on their route while both report one place, and because both crews read the same false place from the satellite receiver on board at 21:18 and 21:19. Low for the purpose: no source states who sent the signal, from where, or that these aircraft were the target. Excluded: a storm in space weather. Gate: it is not adversary activity. Excluded: invented aircraft. Gate: the radar sees both aircraft, so there is no invented element. Excluded: false reports sent from the ground with the addresses of the two aircraft, and reports changed in
+      the station. Gate: the crews see the false place on board, before any report is sent. Excluded: the same fault in both receivers. Gate: it is not adversary activity, and the receivers come from different makers and had no fault in a test. Excluded: a permitted test or a repeater. Gate: it is not adversary activity, the authority permitted no test, and an aircraft nearer to the false place reported correctly. Coverage: Navigation signal link and Aircraft in the region; thin for ADS-B radio link and Control center enclave. Source: S2, incident report of 2026-12-29, and S1, platform description. Both are synthetic.'
+    target_refs:
+    - AST:SI:Signal:00
+    target_type: TOE
+    source: synthetic
+    sources: *id001
+  - eten: AN:ATT:Attack Path:00
+    short_name: Signal to display path
+    description: |-
+      Waypoints: AST:SI:Signal:00 Received navigation signal, then AST:DA:Data:00 ADS-B reports, then AST:HY:Hybrid:00 Controller display. Entry: the false signal must be stronger than the true one at the antennas of two aircraft. RSS:00 and RDS:02 observe it. Next: the false place must go into the reports, and each aircraft sends it honestly, with a good quality value. RDS:00 observes it, because of the jump and the speed near zero. Objective: the display must move both symbols to a place where no aircraft is. RDS:01 observes it, because the radar sees them at another place. RDS:00 | ADS-B reports, category 021, with position, speed and flight level | observed on ADS-B station | Available: Security Operations receives them.
+      RDS:01 | Radar reports, category 048 | observed on Radar | Available: Security Operations receives them.
+      RDS:02 | Report of the crew by voice | observed on Aircraft in the region | Partial: it is spoken, only on request, and written by hand into the report.
+      RSS:00 | Received strength of the navigation signal on board | observed on Receivers on board | Gap: the company does not get it. Closed by: data of the receivers from the airlines. Owner: Satellite Operations. Confidence: high for the second and third waypoint, medium for the first, because no measurement of the signal exists. Source: S2, incident report of 2026-12-29, and S1, platform description. Both are synthetic.
+    target_refs:
+    - AST:SI:Signal:00
+    target_type: TOE
+    source: synthetic
+    sources: *id001
+  - eten: AN:DET:Detection Signature:00
+    short_name: Report and radar disagree
+    description: 'The rule compares, for the same aircraft address and the same four seconds, the place in the ADS-B report with the place that the radar measures. More than 5 nautical miles in three reports gives an alert. Not operational: a proposal. It covers AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S2, incident report of 2026-12-29, and S1, platform description. Both are synthetic.'
+    target_refs:
+    - AST:SI:Signal:00
+    target_type: TDM
+    source: synthetic
+    sources: *id001
+    rule:
+      name: Report and radar disagree
+      format: RootA with Elastic ES|QL
+      severity: high
+      text: |
+        name: Report and radar disagree
+        details: 'Possible benign causes: a radar that is not aligned, a wrong clock in one station, or a fault in one aircraft. Known limits: the rule needs a radar that sees the aircraft, it does not see a false signal that moves the position by less than 5 nautical miles, and it does not see who sends. The position in nautical miles east and north of the radar must be calculated before the search. Index and field names are proposals. The query ran in a test Elasticsearch 9.5.9 on test records, and the rule was not made in Elastic.'
+        author: Proposed, not reviewed
+        severity: high
+        type: alert
+        class: behavioral
+        date: '2026-12-30'
+        detection:
+          language: elastic-esql-query
+          body: |-
+            FROM ellerwick-surveillance
+            | EVAL said_east = CASE(report.category == 21, position.east), said_north = CASE(report.category == 21, position.north), seen_east = CASE(report.category == 48, position.east), seen_north = CASE(report.category == 48, position.north)
+            | STATS e1 = AVG(said_east), n1 = AVG(said_north), e2 = AVG(seen_east), n2 = AVG(seen_north) BY aircraft.address, slot = BUCKET(@timestamp, 4 seconds)
+            | EVAL gap = SQRT(POW(e1 - e2, 2) + POW(n1 - n2, 2))
+            | WHERE gap > 5
+            | STATS reports = COUNT(*), first_seen = MIN(slot), largest = MAX(gap) BY aircraft.address
+            | WHERE reports >= 3
+        logsource:
+          product: elastic
+          service: surveillance
+        references:
+        - AN:THR:Threat:00
+        - AN:ATT:Attack Path:00
+        - 'S2: Ellerwick Air Navigation, incident report of 2026-12-29. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+        - 'S1: Ellerwick Air Navigation, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        tags: meteorstorm
+        version: '1.0'
+        meteorstorm:
+          pce: PCE:AE:Aerial:00
+          seg: SEG:LO:Low Altitude:00
+          svc: SVC:DP:Data Plane:00
+          ast: AST:SI:Signal:00
+          playbook: PB-00
+          an:
+            eten: AN:DET:Detection Signature:00
+            tdm: AST:SI:Signal:00
+    playbook:
+      name: Report and radar disagree
+      owner: Security Operations
+      steps:
+      - Look at the radar position of the aircraft in the alert. Ask the crew to read the position of the satellite receiver, and to compare it with other navigation aids.
+      - List all aircraft with a difference, their first second, and the place that they report. Is it the same place?
+      - Use the radar position for these aircraft on the display, and keep them apart by radar.
+      - Tell all crews near this place that the received navigation signal is not reliable, with place and flight levels.
+      - Use the ADS-B position of an aircraft again only when it agrees with the radar for ten minutes and the crew confirms it.
+      - 'Security Operations saves both recordings and starts the clock when the company becomes aware: the authority gets a first report within 24 hours.'
+      text: |
+        playbook: PB-00
+        name: Report and radar disagree
+        covers: AN:DET:Detection Signature:00
+        tdm: AST:SI:Signal:00
+        trigger: 'AN:DET:Detection Signature:00 on AST:SI:Signal:00. Confidence: medium. One aircraft with a difference can have a fault. Two aircraft with the same wrong place are a strong sign, but only the crew and the radar together give high confidence. The alert comes eight seconds after the jump, and the first check changes nothing in the air.'
+        roles:
+          accountable: Mission Lead
+          cyber: Security Operations
+          space: Satellite Operations
+        actions:
+        - id: ACT:00
+          stage: assess
+          domain: space
+          action: Look at the radar position of the aircraft in the alert. Ask the crew to read the position of the satellite receiver, and to compare it with other navigation aids.
+          element: AST:HW:Hardware:02
+          why: 'Space: it checks where the aircraft is, which is mission operational state.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:01
+          stage: assess
+          domain: cyber
+          action: List all aircraft with a difference, their first second, and the place that they report. Is it the same place?
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:02
+          stage: contain
+          domain: space
+          action: Use the radar position for these aircraft on the display, and keep them apart by radar.
+          element: AST:HY:Hybrid:00
+          why: 'Space: it changes the guidance of aircraft.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:03
+          stage: contain
+          domain: space
+          action: Tell all crews near this place that the received navigation signal is not reliable, with place and flight levels.
+          element: AST:SI:Signal:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:04
+          stage: recover
+          domain: space
+          action: Use the ADS-B position of an aircraft again only when it agrees with the radar for ten minutes and the crew confirms it.
+          element: AST:HY:Hybrid:00
+          why: 'Space: it changes the guidance of aircraft.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:05
+          stage: report
+          domain: cyber
+          action: 'Security Operations saves both recordings and starts the clock when the company becomes aware: the authority gets a first report within 24 hours.'
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+  - eten: AN:RES:Resilience Measure:00
+    short_name: Radar check of each report
+    description: 'Goal: Withstand, because the control of the aircraft goes on while the false signal is present. The surveillance system compares each ADS-B position with the radar before it moves a symbol. If they differ, the symbol stays with the radar, and the report gets the mark of a found discrepancy. Anticipate is rejected: the company cannot remove the transmitter. Adapt is rejected: the same signal can come again. Recover is rejected: it acts only afterwards. Recurrence, counted in threat, path and signature as target, as waypoint and as place of observation: Received navigation signal 4, and ADS-B reports, ADS-B station, Radar, Aircraft in the region, Receivers on board and Controller display 1 each. Lifecycle: through. The signal in the air belongs to nobody in the company, but the comparison does. Cadence: phased. Now: the controller sets the display to radar for the aircraft in an alert. Next build: the system does it for each report. Compensating control: the switch by hand,
+      applied to Controller display. Residual risk: where no radar sees the aircraft, no comparison is possible. Owner: Mission Lead. Closed when an independent position exists for that airspace. Satellite Operations: the controller uses radar for the aircraft in the alert. Satellite Design and Engineering: the comparison in the surveillance system. It counters AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S2, incident report of 2026-12-29, and S1, platform description. Both are synthetic.'
+    target_refs:
+    - AST:SI:Signal:00
+    target_type: TRE
+    source: synthetic
+    sources: *id001
