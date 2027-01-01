@@ -1,0 +1,24 @@
+TLP:CLEAR
+Vantrell Orbit, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.
+
+Vantrell Orbit operates one small satellite in a low Earth orbit. The control center is on land. A ground station of another company sends the commands to the satellite and receives the telemetry.
+
+Satellite. A battery feeds the satellite in the shadow of the Earth. The battery must not freeze. A heater warms it. The on-board computer switches the heater on when the battery is colder than the stored heater threshold. The approved heater threshold is plus 5 degrees Celsius. The on-board computer has a radiation counter and a program that finds damaged bits in the memory. The program on board that accepts settings checks the signature of a command and does not check the value. It is fixed for the life of this satellite.
+
+Commands. The commands are space packets of the CCSDS standard. All stored settings travel with the application process identifier (APID) 210. The first byte of the data is the number of the setting. The next two bytes are the value, a number of 16 bits with a sign. The rest of the ten data bytes is filled with zeros.
+
+Number, setting, unit
+2, transmitter on time, seconds
+3, camera exposure, milliseconds
+7, heater threshold, degrees Celsius
+9, telemetry interval, seconds
+
+The planning computer 192.0.2.10 sends each command to the command computer 192.0.2.20. The command computer adds the signature and gives the command to the ground station. The recording of the control center is made between these two computers, before the signature.
+
+Stored data. The heater threshold and the other settings on board, the list of approved settings in the control center, the plan of the uploads and the telemetry archive.
+
+Services. The thermal control service keeps the battery warm. The command service sends commands to the satellite. The telemetry service receives the state of the satellite. The remote support service gives the supplier Ossalind Remote Support access to the planning computer.
+
+Records. The control center writes a log of support sessions. A sensor with Zeek writes one line for each connection of the control center. The ground station keeps a copy of all uploads that it sends.
+
+Teams. Satellite operations operates the satellite and the commands. The security team operates the accounts, the network and the records. The mission manager decides.

@@ -1,0 +1,18 @@
+TLP:CLEAR
+Perrimund Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.
+
+Perrimund Deep Space operates one probe, 399 million kilometres from the Earth. Mission control and the large antenna are on land. The antenna is shared with other missions, and each mission gets only a short window.
+
+Light time. On 2026-12-05 a radio signal needs 22 minutes and 10 seconds for one way.
+
+Commands. The mission control computer 192.0.2.10 packs a command into a bundle (Bundle Protocol, version 7) and sends it over the network to the antenna computer 192.0.2.30. The antenna sends it to the probe in the same second. The probe answers at once. The command and the answer use the bundle nodes ipn:10 (mission control), ipn:30 (antenna) and ipn:40 (probe).
+
+Plan. The planning program calculates when the antenna must listen. It runs on the planning computer 192.0.2.25 and sends the plan to the antenna computer as a text file.
+
+Stored data. The list of commands, the plan of the antenna, the positions of the probe, the record of the antenna and the list of program versions with their checksums.
+
+Services. The command service sends the commands. The planning service calculates the plan. The reception service listens to the probe. The remote support service gives the supplier Ossalind Remote Support access to the planning computer.
+
+Records. The antenna writes a record of each transmission and each window. The planning computer writes a list of program files with their checksums and a log of support sessions. A sensor with Zeek writes one line for each connection. A recorder keeps the messages to the antenna computer.
+
+Teams. Mission operations operates the probe and the plan. The security team operates the accounts, the network and the records. The mission director decides.

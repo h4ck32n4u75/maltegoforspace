@@ -1,0 +1,1821 @@
+# 5 hypothetical companies for training. SYNTHETIC: nothing here is real.
+# An example for training.
+# One root is one chain: no element names another chain.
+# Why these types, Hollinsclough Relay (taxonomy, version 3):
+# - AST:DA:Data:00 Pointing offset: "Data Asset: Information generated, processed, or consumed by the platform." Reason: a stored number in a register; the controller reads it and runs nothing from it.
+# - AST:DA:Data:05 Supplier account: "Data Asset: Information generated, processed, or consumed by the platform." Reason: a stored record that permits a login.
+# - AST:HW:Hardware:01 Antenna controller: "Hardware Asset: Physical components supporting platform operations." Reason: the report describes the computer; no program on it is named, so not Firmware Asset.
+# - SVC:CP:Control Plane:01 Remote support service: "Control Plane: Services for managing and orchestrating platform control functions." Reason: it gives access for a repair and carries no product.
+# Why these types, Tolverne Subsea (taxonomy, version 3):
+# - AST:DA:Data:00 Alarm limit: "Data Asset: Information generated, processed, or consumed by the platform." Reason: a stored number in the sensor, which the sensor compares with each height.
+# - SVC:DP:Data Plane:01 Warning service: "Data Plane: Services for managing and orchestrating mission product functions." Reason: the warning is the product that the harbor uses. It runs on the seabed, because the sensor decides itself.
+# - SVC:CP:Control Plane:00 Message service: "Control Plane: Services for managing and orchestrating platform control functions." Reason: it also carries the limits, which control the sensors.
+# - SVC:CP:Control Plane:01 Remote support service: "Control Plane: Services for managing and orchestrating platform control functions." Reason: it gives access for a repair and carries no product.
+# Why these types, Larkmoss Weather Flight (taxonomy, version 3):
+# - AST:SI:Signal:00 Control link: "Signal Asset: Communication channels and transmission frequencies." Reason: it is a radio connection on a channel, and not stored information.
+# - SEG:LO:Low Altitude:00 Aircraft enclave: "Low Altitude: Aerial services and assets in the lower atmosphere." Reason: a height up to 3 kilometres is the lower atmosphere.
+# - SVC:CP:Control Plane:01 Command service: "Control Plane: Services for managing and orchestrating platform control functions." Reason: it carries the messages that control the aircraft.
+# - AST:HW:Hardware:01 Autopilot: "Hardware Asset: Physical components supporting platform operations." Reason: the report describes the autopilot as one device and names no program on it.
+# Why these types, Vantrell Orbit (taxonomy, version 3):
+# - AST:DA:Data:00 Heater threshold: "Data Asset: Information generated, processed, or consumed by the platform." Reason: a stored number on board, which the computer compares with the temperature.
+# - AST:SW:Software:00 Program that accepts settings: "Software Asset: Applications and logic executing operational tasks." Reason: "the program on board"; the report does not say that it governs hardware, so not Firmware Asset.
+# - SVC:CP:Control Plane:00 Thermal control service: "Control Plane: Services for managing and orchestrating platform control functions." Reason: it keeps the satellite healthy and is no product.
+# - SVC:CP:Control Plane:03 Remote support service: "Control Plane: Services for managing and orchestrating platform control functions." Reason: it gives access for a repair and carries no product.
+# Why these types, Perrimund Deep Space (taxonomy, version 3):
+# - AST:SW:Software:00 Planning program: "Software Asset: Applications and logic executing operational tasks." Reason: the report says that the file of the program was replaced; the plan is only its result.
+# - SVC:CP:Control Plane:01 Planning service: "Control Plane: Services for managing and orchestrating platform control functions." Reason: it controls the times of the antenna and is no product.
+# - AST:HW:Hardware:01 Probe: "Hardware Asset: Physical components supporting platform operations." Reason: the report describes only that the probe answers, and names no program on board, so not Hybrid Asset.
+# - SVC:CP:Control Plane:02 Remote support service: "Control Plane: Services for managing and orchestrating platform control functions." Reason: it gives access for a repair and carries no product.
+
+scenarios:
+- name: Hollinsclough Relay incident (training)
+  tlp: tlp:clear
+  pces:
+  - eten: PCE:TE:Terrestrial:00
+    short_name: Ground station on land
+    description: The land zone with the antenna and the station network; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Hollinsclough Relay, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: operates one ground station on land
+    segments:
+    - eten: SEG:GR:Ground:00
+      short_name: Station enclave
+      description: The enclave of services and assets on land that receives data from the satellites of the customers and sends commands to them.
+      sources:
+      - title: 'S1: Hollinsclough Relay, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        url: ''
+        source: S1
+        passage: It receives data from the satellites of its customers and sends commands to them.
+      services:
+      - eten: SVC:CP:Control Plane:00
+        short_name: Antenna control service
+        description: The service that configures the antenna controller each day at 06:00 and moves the antenna in each pass.
+        sources:
+        - title: 'S1: Hollinsclough Relay, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The antenna control service configures the antenna controller each day at 06:00 and moves the antenna in each pass.
+        assets:
+        - eten: AST:DA:Data:00
+          short_name: Pointing offset
+          description: The stored pointing offset of the antenna in register 40 of the antenna controller, in hundredths of a degree. The approved value is 0.
+          sources:
+          - title: 'S1: Hollinsclough Relay, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The antenna controller stores the pointing offset in register 40.
+        - eten: AST:DA:Data:01
+          short_name: Operation mode
+          description: The stored operation mode in register 10 of the antenna controller.
+          sources:
+          - title: 'S1: Hollinsclough Relay, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: Register 10 stores the operation mode.
+        - eten: AST:DA:Data:02
+          short_name: Approved station settings
+          description: The stored approved settings on the station computer.
+          sources:
+          - title: 'S1: Hollinsclough Relay, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The station computer stores the approved station settings, the pass schedule and the calculated paths of the satellites.
+        - eten: AST:DA:Data:03
+          short_name: Pass schedule
+          description: The stored schedule of the passes on the station computer.
+          sources:
+          - title: 'S1: Hollinsclough Relay, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The station computer stores the approved station settings, the pass schedule and the calculated paths of the satellites.
+          additional_parents:
+          - SVC:DP:Data Plane:00
+        - eten: AST:DA:Data:04
+          short_name: Calculated paths
+          description: The stored paths of the satellites, which were calculated before the pass.
+          sources:
+          - title: 'S1: Hollinsclough Relay, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: It follows a path that was calculated before the pass.
+        - eten: AST:HW:Hardware:00
+          short_name: Antenna
+          description: The physical antenna with a diameter of 10 metres and a beam of about 0.26 degrees.
+          sources:
+          - title: 'S1: Hollinsclough Relay, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The antenna has a diameter of 10 metres and works at 8 gigahertz.
+          additional_parents:
+          - SVC:DP:Data Plane:00
+        - eten: AST:HW:Hardware:01
+          short_name: Antenna controller
+          description: The physical computer, address 192.0.2.50, that turns the antenna.
+          sources:
+          - title: 'S1: Hollinsclough Relay, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The antenna controller is the computer that turns the antenna.
+        - eten: AST:HW:Hardware:02
+          short_name: Station computer
+          description: The physical station computer, address 192.0.2.10, which writes the approved value each day.
+          sources:
+          - title: 'S1: Hollinsclough Relay, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The station computer has the address 192.0.2.10.
+      - eten: SVC:CP:Control Plane:01
+        short_name: Remote support service
+        description: The service that gives the supplier access to the support computer.
+        sources:
+        - title: 'S1: Hollinsclough Relay, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The remote support service gives the supplier access to the support computer.
+        assets:
+        - eten: AST:DA:Data:05
+          short_name: Supplier account
+          description: The stored account of the supplier Ossalind Remote Support for support sessions.
+          sources:
+          - title: 'S1: Hollinsclough Relay, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The security team can close a support session and disable an account of the supplier.
+        - eten: AST:HW:Hardware:03
+          short_name: Support computer
+          description: The physical support computer, address 192.0.2.61, which the supplier uses to repair the antenna controller.
+          sources:
+          - title: 'S1: Hollinsclough Relay, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The support computer has the address 192.0.2.61.
+      - eten: SVC:DP:Data Plane:00
+        short_name: Data service
+        description: The service that receives the data of the satellites and gives it to the customers.
+        sources:
+        - title: 'S1: Hollinsclough Relay, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The data service receives the data of the satellites and gives it to the customers.
+  analytics:
+  - eten: AN:THR:Threat:00
+    short_name: Changed pointing offset
+    description: 'An unknown adversary changed the pointing offset in the antenna controller from 0 to 50 without permission. Assessed capability: use of a support account of the supplier from the address 203.0.113.90, and knowledge of register 40. Effect: the antenna pointed half a degree beside the satellite, and the pass of 2026-11-30 at 08:20 was almost lost. Confidence: high for the change, because the recording shows the write, and the error of the antenna is equal to the changed number. Low for the person and the purpose: no source states who used the account. Excluded: wind. Gate: it is not adversary activity, and 3 metres per second does not move this antenna. Excluded: a mechanical fault. Gate: the error is equal to the changed number. Excluded: ordinary maintenance. Gate: the supplier stated that it had no order for this session, and the station ordered no change. Coverage: Station enclave, the one segment in scope. Source: S1, report 1 platform, S2, report 2 incident. All are
+      synthetic.'
+    sources:
+    - title: 'S2: Hollinsclough Relay, incident report of 2026-12-01. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The pointing offset was changed from 0 to 50, which is half a degree.
+    - title: 'S2: Hollinsclough Relay, incident report of 2026-12-01. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: An unknown person used a support account of the supplier without permission.
+    - title: 'S2: Hollinsclough Relay, incident report of 2026-12-01. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The log shows that an account of the supplier was used. It does not show that the supplier did something wrong.
+    - title: 'S1: Hollinsclough Relay, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The approved value is 0.
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:ATT:Attack Path:00
+    short_name: Supplier account to offset
+    description: |-
+      Waypoints: AST:DA:Data:05 Supplier account, then AST:HW:Hardware:03 Support computer, then AST:DA:Data:00 Pointing offset. Entry: the adversary must open a support session with the account of the supplier, 2026-11-30 at 06:09. RDS:00 observes it. Next: the support computer must send the write to the antenna controller. RDS:01 observes the connection from 192.0.2.61. Objective: the value in register 40 must change from 0 to 50, 06:12:40. RDS:02 observes it.
+      RDS:00 | Log of support sessions with the account, the address, the start and the end | observed on Supplier account | unassessed. Owner: security team.
+      RDS:01 | Zeek line for each connection of the station network | observed on Support computer | unassessed. Owner: security team.
+      RDS:02 | Recording of the antenna network with source, register and value | observed on Pointing offset | unassessed. Owner: security team.
+      RSS: empty list. No step changes a radio signal. The weak signal of the pass is the effect.
+      Confidence: high for the three waypoints, because the log and the recording show them. Source: S1, report 1 platform, S2, report 2 incident. All are synthetic.
+    sources:
+    - title: 'S2: Hollinsclough Relay, incident report of 2026-12-01. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: A support session started on the support computer 192.0.2.61, with an account of the supplier Ossalind Remote Support, from the address 203.0.113.90.
+    - title: 'S2: Hollinsclough Relay, incident report of 2026-12-01. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The support computer 192.0.2.61 wrote to register 40 of the antenna controller.
+    - title: 'S1: Hollinsclough Relay, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The security team receives the three records.
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:DET:Detection Signature:00
+    short_name: Write from a wrong address
+    description: 'The rule reads each write to register 40, the pointing offset. It gives an alert when the write comes from any address other than the station computer. The company has a rule with this idea in operation since 2026-12-01; this text is not that rule. Not operational: a proposal. It covers AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S1, report 1 platform, S2, report 2 incident. All are synthetic.'
+    sources:
+    - title: 'S2: Hollinsclough Relay, incident report of 2026-12-01. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The security team gets an alert when a write to register 40 comes from an address that is not the station computer.
+    - title: 'S1: Hollinsclough Relay, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: A recorder keeps the messages on the network of the antenna.
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TDM
+    source: synthetic
+    rule:
+      name: Write from a wrong address
+      format: RootA with Elastic ES|QL
+      severity: high
+      text: |
+        name: Write from a wrong address
+        details: 'Possible benign causes: an ordered repair of the supplier, or a new station computer with another address. Known limits: the rule looks at the sender and not at the value. It is silent if the adversary uses the station computer itself. Required source: RDS:02, unassessed. Owner: security team. Index and field names are proposals. The query ran in a test Elasticsearch 9.5.9 on small test records, and the rule was not made in Elastic.'
+        author: Proposed, not reviewed
+        severity: high
+        type: alert
+        class: behavioral
+        date: '2026-12-30'
+        detection:
+          language: elastic-esql-query
+          body: |-
+            FROM hollinsclough-modbus-*
+            | WHERE modbus.function_code == 6 AND modbus.register == 40
+            | WHERE source.ip != "192.0.2.10" OR source.ip IS NULL
+            | KEEP @timestamp, source.ip, modbus.register, modbus.value
+        logsource:
+          product: elastic
+          service: modbus-recording
+        references:
+        - AN:THR:Threat:00
+        - AN:ATT:Attack Path:00
+        - 'S1: Hollinsclough Relay, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        - 'S2: Hollinsclough Relay, incident report of 2026-12-01. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+        tags: meteorstorm
+        version: '1.0'
+        meteorstorm:
+          pce: PCE:TE:Terrestrial:00
+          seg: SEG:GR:Ground:00
+          svc: SVC:CP:Control Plane:00
+          ast: AST:DA:Data:00
+          playbook: PB-00
+          an:
+            eten: AN:DET:Detection Signature:00
+            tdm: AST:DA:Data:00
+    playbook:
+      name: Write from a wrong address
+      owner: Security Operations
+      steps:
+      - Compare the value in register 40 with the approved value 0, and ask the station team for the order. Is this alert real, and is it aimed at us?
+      - Close the support session and disable the account of the supplier. The station still operates.
+      - Write the approved value 0 from the station computer, and compare the direction of the antenna before the next pass.
+      - Security Operations saves the recording, asks the supplier who used the account, tells the station manager, and starts the 24-hour clock when the station becomes aware.
+      text: |
+        playbook: PB-00
+        name: Write from a wrong address
+        covers: AN:DET:Detection Signature:00
+        tdm: AST:DA:Data:00
+        trigger: 'AN:DET:Detection Signature:00 on AST:DA:Data:00. Confidence: medium. One write from a wrong address is not normal, but it can be an ordered repair. High confidence needs the answer of the station team and the supplier.'
+        roles:
+          accountable: Mission Lead
+          cyber: Security Operations
+          space: Satellite Operations
+        actions:
+        - id: ACT:00
+          stage: assess
+          domain: cyber
+          action: Compare the value in register 40 with the approved value 0, and ask the station team for the order. Is this alert real, and is it aimed at us?
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:01
+          stage: contain
+          domain: cyber
+          action: Close the support session and disable the account of the supplier. The station still operates.
+          element: AST:DA:Data:05
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:02
+          stage: recover
+          domain: space
+          action: Write the approved value 0 from the station computer, and compare the direction of the antenna before the next pass.
+          element: AST:DA:Data:00
+          why: 'Space: it changes the pointing of the antenna, which is link configuration.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:03
+          stage: report
+          domain: cyber
+          action: Security Operations saves the recording, asks the supplier who used the account, tells the station manager, and starts the 24-hour clock when the station becomes aware.
+          element: AST:HW:Hardware:03
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+  - eten: AN:RES:Resilience Measure:00
+    short_name: Small steps, second person
+    description: 'Goal: Adapt, because the measure changes the controller so that the same path does not work twice. 1. The station computer writes the approved value 10 minutes before each pass. 2. The antenna controller accepts only a step of at most 5 hundredths of a degree, and a larger step needs a second person. Anticipate is rejected: the support account is enabled only for an ordered repair, but the controller still takes a write from each address. Withstand is rejected: a pass with a wrong offset is lost. Recover is rejected: part 1 restores the value, but it does not stop the next change. Recurrence, counted in threat, path and signature as target, as waypoint and as place of observation: Pointing offset 5, Supplier account 2, Support computer 2. Lifecycle: reachable. The controller is in the station. Cadence: phased. Now: part 1. Planned: part 2, from the first quarter of 2027. Compensating control: the write before each pass, applied to Pointing offset. Residual risk: a change
+      in the last 10 minutes before a pass is not corrected. Owner: the station manager. Closed when part 2 is in operation. Satellite Operations: the station team is the second person for a larger step. Satellite Design and Engineering: the limit is installed in the antenna controller. The parts of the two departments are proposals. It counters AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S2, report 2 incident. All are synthetic.'
+    sources:
+    - title: 'S2: Hollinsclough Relay, incident report of 2026-12-01. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: the antenna controller accepts only a step of at most 5 hundredths of a degree for the pointing offset, and a larger step needs a second person
+    - title: 'S2: Hollinsclough Relay, incident report of 2026-12-01. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: the station computer writes the approved value 10 minutes before each pass
+    - title: 'S2: Hollinsclough Relay, incident report of 2026-12-01. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The station manager owns the risk that remains.
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TRE
+    source: synthetic
+- name: Tolverne Subsea incident (training)
+  tlp: tlp:clear
+  pces:
+  - eten: PCE:AQ:Aquatic:00
+    short_name: Seabed in front of the harbor
+    description: The water zone in front of a small harbor, with the seabed 40 metres under the surface; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Tolverne Subsea, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: operates wave sensors on the seabed in front of a small harbor, 40 metres under the surface
+    segments:
+    - eten: SEG:AQ:Aquatic:00
+      short_name: Sensor enclave
+      description: The enclave of services and assets on the seabed that measures the waves and sends the warnings.
+      sources:
+      - title: 'S1: Tolverne Subsea, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        url: ''
+        source: S1
+        passage: operates wave sensors on the seabed
+      services:
+      - eten: SVC:DP:Data Plane:00
+        short_name: Measurement service
+        description: The service that produces the heights.
+        sources:
+        - title: 'S1: Tolverne Subsea, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The measurement service produces the heights.
+        assets:
+        - eten: AST:DA:Data:01
+          short_name: Measured heights
+          description: The stored heights of the waves in metres.
+          sources:
+          - title: 'S1: Tolverne Subsea, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The alarm limit of each sensor, the measured heights, the list of approved limits in the harbor office and the calibration values of the sensors.
+        - eten: AST:DA:Data:03
+          short_name: Calibration values
+          description: The stored calibration values of the sensors.
+          sources:
+          - title: 'S1: Tolverne Subsea, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: the calibration values of the sensors
+        - eten: AST:HW:Hardware:00
+          short_name: Sensor 4
+          description: The physical wave sensor nearest to the harbor, which feels the weight of the water above it.
+          sources:
+          - title: 'S1: Tolverne Subsea, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: Sensor 4 is the sensor nearest to the harbor.
+          additional_parents:
+          - SVC:DP:Data Plane:01
+      - eten: SVC:DP:Data Plane:01
+        short_name: Warning service
+        description: The service that sends the warning to the harbor.
+        sources:
+        - title: 'S1: Tolverne Subsea, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The warning service sends the warning to the harbor.
+        assets:
+        - eten: AST:DA:Data:00
+          short_name: Alarm limit
+          description: The stored alarm limit of sensor 4, in its own memory, with which it decides when it sends a warning. The approved value is 1.5 metres.
+          sources:
+          - title: 'S1: Tolverne Subsea, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: Each sensor stores the alarm limit in its own memory.
+  - eten: PCE:TE:Terrestrial:00
+    short_name: Harbor on land
+    description: The land zone of the harbor with the gateway, the message server and the office; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Tolverne Subsea, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: A cable connects the sensors with the gateway in the harbor.
+    segments:
+    - eten: SEG:GR:Ground:00
+      short_name: Harbor enclave
+      description: The enclave of services and assets on land that brings the messages to the readers.
+      sources:
+      - title: 'S1: Tolverne Subsea, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        url: ''
+        source: S1
+        passage: The harbor uses the values to warn the boats.
+      services:
+      - eten: SVC:CP:Control Plane:00
+        short_name: Message service
+        description: The service that brings each message to the readers.
+        sources:
+        - title: 'S1: Tolverne Subsea, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The message service brings each message to the readers.
+        assets:
+        - eten: AST:DA:Data:02
+          short_name: List of approved limits
+          description: The stored list of the approved limits in the harbor office.
+          sources:
+          - title: 'S1: Tolverne Subsea, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: the list of approved limits in the harbor office
+        - eten: AST:HW:Hardware:01
+          short_name: Gateway
+          description: The physical gateway in the harbor, address 192.0.2.40.
+          sources:
+          - title: 'S1: Tolverne Subsea, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The gateway has the address 192.0.2.40
+          additional_parents:
+          - SVC:CP:Control Plane:01
+        - eten: AST:HW:Hardware:02
+          short_name: Message server
+          description: The physical message server, address 192.0.2.20, on which each account can write each topic.
+          sources:
+          - title: 'S1: Tolverne Subsea, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: Each account that can write one topic can write all topics.
+        - eten: AST:HW:Hardware:03
+          short_name: Display in the harbor office
+          description: The physical display that shows the height in green below the limit and in red above it.
+          sources:
+          - title: 'S1: Tolverne Subsea, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The display in the harbor office shows the height in green below the limit and in red above it.
+      - eten: SVC:CP:Control Plane:01
+        short_name: Remote support service
+        description: The service that lets the supplier connect through the gateway.
+        sources:
+        - title: 'S1: Tolverne Subsea, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The remote support service lets the supplier Ossalind Remote Support connect through the gateway.
+  analytics:
+  - eten: AN:THR:Threat:00
+    short_name: Changed alarm limit
+    description: 'An unknown adversary changed the alarm limit of sensor 4 from 1.5 to 9.5 without permission. Assessed capability: use of the support access through the gateway, with the client name support-7, which can write each topic. Effect: sensor 4 measured 4.2 metres on 2026-12-02 at 03:10 and sent no warning. A workboat was damaged. Confidence: high for the change, because the recording at the message server shows the message. Low for the person, the outside address and the purpose: the gateway keeps no record of outside addresses. Excluded: growth on the sensor. Gate: it is not adversary activity, and sensor 4 measured the same as the sensor of another owner. Excluded: ordinary maintenance with a wrong key. Gate: the supplier had no order, and no work was planned for this evening. Coverage: Sensor enclave. It is thin for Harbor enclave, which has no threat of its own. Source: S1, report 1 platform, S2, report 2 incident. All are synthetic.'
+    sources:
+    - title: 'S2: Tolverne Subsea, incident report of 2026-12-03. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The alarm limit was changed from 1.5 to 9.5.
+    - title: 'S2: Tolverne Subsea, incident report of 2026-12-03. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: An unknown person used the support access without permission.
+    - title: 'S2: Tolverne Subsea, incident report of 2026-12-03. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: It is not known from which outside address the support session came.
+    - title: 'S1: Tolverne Subsea, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The approved alarm limit is 1.5 metres.
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:ATT:Attack Path:00
+    short_name: Support access to alarm limit
+    description: |-
+      Waypoints: SVC:CP:Control Plane:01 Remote support service, then SVC:CP:Control Plane:00 Message service, then AST:DA:Data:00 Alarm limit. Entry: the adversary must connect through the gateway as support, 2026-12-01 before 22:40:18. RDS:00 would observe it. Next: the adversary must send a message on the topic of the limit with the client name support-7, 22:40:18. RDS:01 observes it. Objective: the sensor must read the new limit 9.5 and store it. RDS:01 observes the message that it reads.
+      RDS:00 | Record of outside addresses at the gateway | observed on Remote support service | Gap: the gateway can write it, but the function was never switched on. Closed by: switch the record on. Owner: network team.
+      RDS:01 | Recording of the messages at the message server | observed on Message service | Available: it is complete from 2026-11-30 08:55 and can be searched.
+      RSS: empty list. No step changes a signal in the physical layer.
+      Confidence: high for the second and the third waypoint, because the recording shows them. Medium for the first, because its record does not exist. Source: S1, report 1 platform, S2, report 2 incident, S3, statement of the gateway owner. All are synthetic.
+    sources:
+    - title: 'S2: Tolverne Subsea, incident report of 2026-12-03. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The message came through the gateway 192.0.2.40, and the sender had the client name support-7. The sensor stored the new limit.
+    - title: 'S3: Tolverne Subsea, statement of the owner of the gateway, 2026-12-04. SYNTHETIC: a hypothetical document for training. No fact here is real.'
+      url: ''
+      source: S3
+      passage: 'State of the source: Gap.'
+    - title: 'S3: Tolverne Subsea, statement of the owner of the gateway, 2026-12-04. SYNTHETIC: a hypothetical document for training. No fact here is real.'
+      url: ''
+      source: S3
+      passage: 'State of the source: Available.'
+    - title: 'S1: Tolverne Subsea, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: A sensor reads its limit from this topic and stores it.
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:DET:Detection Signature:00
+    short_name: Limit not as in protected copy
+    description: 'The rule compares the limit of each sensor with a protected copy. It gives an alert when they are different, or when one of the two is missing. Not operational: a proposal. It covers AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S2, report 2 incident, S3, statement of the gateway owner. All are synthetic.'
+    sources:
+    - title: 'S2: Tolverne Subsea, incident report of 2026-12-03. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: a program compares the limit of each sensor every hour with a protected copy. If they are different, the sensor team gets an alert
+    - title: 'S3: Tolverne Subsea, statement of the owner of the gateway, 2026-12-04. SYNTHETIC: a hypothetical document for training. No fact here is real.'
+      url: ''
+      source: S3
+      passage: It exists, it is complete from 2026-11-30 08:55, and we can search it.
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TDM
+    source: synthetic
+    rule:
+      name: Limit not as in protected copy
+      format: RootA with Elastic ES|QL
+      severity: high
+      text: |
+        name: Limit not as in protected copy
+        details: 'Possible benign causes: an approved change that is not yet in the protected copy, or a sensor that does not answer. Known limits: the comparison runs one time in an hour, so a false limit can stay for one hour. The rule does not say who changed the limit. Required source: RDS:01, Available: the recording at the message server gives the limit of each sensor. Index and field names are proposals. The query ran in a test Elasticsearch 9.5.9 on small test records, and the rule was not made in Elastic.'
+        author: Proposed, not reviewed
+        severity: high
+        type: alert
+        class: behavioral
+        date: '2026-12-30'
+        detection:
+          language: elastic-esql-query
+          body: |-
+            FROM tolverne-limits-*
+            | WHERE sensor.limit != approved.limit OR sensor.limit IS NULL OR approved.limit IS NULL
+            | KEEP @timestamp, sensor.name, sensor.limit, approved.limit
+        logsource:
+          product: elastic
+          service: limit-check
+        references:
+        - AN:THR:Threat:00
+        - AN:ATT:Attack Path:00
+        - 'S2: Tolverne Subsea, incident report of 2026-12-03. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+        - 'S3: Tolverne Subsea, statement of the owner of the gateway, 2026-12-04. SYNTHETIC: a hypothetical document for training. No fact here is real.'
+        tags: meteorstorm
+        version: '1.0'
+        meteorstorm:
+          pce: PCE:AQ:Aquatic:00
+          seg: SEG:AQ:Aquatic:00
+          svc: SVC:DP:Data Plane:01
+          ast: AST:DA:Data:00
+          playbook: PB-00
+          an:
+            eten: AN:DET:Detection Signature:00
+            tdm: AST:DA:Data:00
+    playbook:
+      name: Limit not as in protected copy
+      owner: Security Operations
+      steps:
+      - Compare the limit with the list of approved limits in the harbor office. Is this alert real, and is it aimed at us?
+      - Tell the harbor office to look at the heights and not at the color on the display.
+      - Close the support access at the gateway.
+      - Write the approved limit 1.5 again, and read it back from the sensor.
+      - Security Operations saves the recording, asks the network team to switch the record of outside addresses on, and starts the 24-hour clock when the company becomes aware.
+      text: |
+        playbook: PB-00
+        name: Limit not as in protected copy
+        covers: AN:DET:Detection Signature:00
+        tdm: AST:DA:Data:00
+        trigger: 'AN:DET:Detection Signature:00 on AST:DA:Data:00. Confidence: medium. One difference can be an approved change. High confidence needs the list of the harbor office. The first actions do not switch a sensor off.'
+        roles:
+          accountable: Mission Lead
+          cyber: Security Operations
+          space: Satellite Operations
+        actions:
+        - id: ACT:00
+          stage: assess
+          domain: cyber
+          action: Compare the limit with the list of approved limits in the harbor office. Is this alert real, and is it aimed at us?
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:01
+          stage: contain
+          domain: space
+          action: Tell the harbor office to look at the heights and not at the color on the display.
+          element: AST:HW:Hardware:03
+          why: 'Space: it changes how the harbor warns the boats, which is mission operational state.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:02
+          stage: contain
+          domain: cyber
+          action: Close the support access at the gateway.
+          element: AST:HW:Hardware:01
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:03
+          stage: recover
+          domain: cyber
+          action: Write the approved limit 1.5 again, and read it back from the sensor.
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:04
+          stage: report
+          domain: cyber
+          action: Security Operations saves the recording, asks the network team to switch the record of outside addresses on, and starts the 24-hour clock when the company becomes aware.
+          element: AST:HW:Hardware:01
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+  - eten: AN:RES:Resilience Measure:00
+    short_name: Hourly check, protected copy
+    description: 'Goal: Recover, because the measure restores the approved limit after a change. A program compares the limit of each sensor every hour with a protected copy, and the sensor team writes the approved limit again if they are different. The protected copy is not on the message server. Anticipate is rejected: each account can still write each topic until the next version of the message server. Withstand is rejected: a warning can be missed until the next comparison. Adapt is rejected: the way of the message stays the same. Recurrence, counted in threat, path and signature as target, as waypoint and as place of observation: Alarm limit 4, Remote support service 2, Message service 2. Lifecycle: reachable. The limit is written over the message server. Cadence: in-force. The comparison runs today, every hour, since 2026-12-03. Limit of the measure: a false limit can stay for one hour, and the head of operations knows it. Satellite Operations: the sensor team writes the approved limit
+      again. Satellite Design and Engineering: the sensor team keeps the program and the protected copy. The parts of the two departments are proposals. It counters AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S2, report 2 incident. All are synthetic.'
+    sources:
+    - title: 'S2: Tolverne Subsea, incident report of 2026-12-03. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: a program compares the limit of each sensor every hour with a protected copy
+    - title: 'S2: Tolverne Subsea, incident report of 2026-12-03. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The protected copy is not on the message server.
+    - title: 'S2: Tolverne Subsea, incident report of 2026-12-03. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: a false limit can stay for one hour
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TRE
+    source: synthetic
+- name: Larkmoss Weather Flight incident (training)
+  tlp: tlp:clear
+  pces:
+  - eten: PCE:AE:Aerial:00
+    short_name: Atmosphere up to 3 kilometres
+    description: The atmospheric zone up to a height of 3 kilometres, where the aircraft flies; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Larkmoss Weather Flight, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: up to a height of 3 kilometres
+    segments:
+    - eten: SEG:LI:Link:00
+      short_name: Control link enclave
+      description: The enclave of services and assets between the control station and the aircraft.
+      sources:
+      - title: 'S1: Larkmoss Weather Flight, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        url: ''
+        source: S1
+        passage: The control link is a radio connection between the control station and the aircraft, on one channel.
+      additional_parents:
+      - PCE:TE:Terrestrial:00
+      services:
+      - eten: SVC:CP:Control Plane:01
+        short_name: Command service
+        description: The service that brings the messages of the control station to the aircraft.
+        sources:
+        - title: 'S1: Larkmoss Weather Flight, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The command service brings the messages of the control station to the aircraft.
+        assets:
+        - eten: AST:SI:Signal:00
+          short_name: Control link
+          description: The transmitted radio connection between the control station and the aircraft, on one channel, with one heartbeat each second.
+          sources:
+          - title: 'S1: Larkmoss Weather Flight, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The control link is a radio connection between the control station and the aircraft, on one channel.
+        - eten: AST:HW:Hardware:00
+          short_name: On-board radio
+          description: The physical radio of the aircraft, which receives the messages of the control station and reports the signal strength and the noise.
+          sources:
+          - title: 'S1: Larkmoss Weather Flight, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The on-board radio receives the messages of the control station.
+        - eten: AST:HW:Hardware:03
+          short_name: Control station
+          description: The physical control station, which sends a heartbeat each second.
+          sources:
+          - title: 'S1: Larkmoss Weather Flight, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The control station sends a heartbeat each second.
+    - eten: SEG:LO:Low Altitude:00
+      short_name: Aircraft enclave
+      description: The enclave of services and assets in the lower atmosphere, the one small aircraft without a pilot on board.
+      sources:
+      - title: 'S1: Larkmoss Weather Flight, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        url: ''
+        source: S1
+        passage: operates one small aircraft without a pilot on board
+      services:
+      - eten: SVC:CP:Control Plane:00
+        short_name: Flight control service
+        description: The service that flies the aircraft.
+        sources:
+        - title: 'S1: Larkmoss Weather Flight, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The flight control service flies the aircraft.
+        assets:
+        - eten: AST:HW:Hardware:01
+          short_name: Autopilot
+          description: The physical autopilot, which flies along the stored route and returns after 15 seconds without the control station.
+          sources:
+          - title: 'S1: Larkmoss Weather Flight, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The autopilot flies the aircraft along the stored flight route.
+        - eten: AST:DA:Data:00
+          short_name: Flight route
+          description: The stored flight route of the aircraft.
+          sources:
+          - title: 'S1: Larkmoss Weather Flight, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The flight route, the settings of the autopilot, the weather values and the recording of the flight.
+        - eten: AST:DA:Data:01
+          short_name: Settings of the autopilot
+          description: The stored settings of the autopilot.
+          sources:
+          - title: 'S1: Larkmoss Weather Flight, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The flight route, the settings of the autopilot, the weather values and the recording of the flight.
+        - eten: AST:DA:Data:03
+          short_name: Recording of the flight
+          description: The stored recording of all messages between the radio and the autopilot.
+          sources:
+          - title: 'S1: Larkmoss Weather Flight, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: An on-board recorder keeps all messages between the radio and the autopilot.
+      - eten: SVC:DP:Data Plane:00
+        short_name: Weather service
+        description: The service that gives the values to the customers.
+        sources:
+        - title: 'S1: Larkmoss Weather Flight, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The weather service gives the values to the customers.
+        assets:
+        - eten: AST:HW:Hardware:02
+          short_name: Weather instruments
+          description: The physical instruments that measure temperature and humidity.
+          sources:
+          - title: 'S1: Larkmoss Weather Flight, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The weather instruments measure temperature and humidity.
+        - eten: AST:DA:Data:02
+          short_name: Weather values
+          description: The stored weather values.
+          sources:
+          - title: 'S1: Larkmoss Weather Flight, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The flight route, the settings of the autopilot, the weather values and the recording of the flight.
+  - eten: PCE:TE:Terrestrial:00
+    short_name: Control station on land
+    description: The land zone of the control station; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Larkmoss Weather Flight, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The technical team operates the control station and its network.
+  analytics:
+  - eten: AN:THR:Threat:00
+    short_name: Strong signal on control link
+    description: 'An unknown adversary covered the control link with a strong radio signal on its channel. Assessed capability: a transmitter that is not registered, on a hill 2 kilometres from the flight route, with an antenna along this route. Effect: the aircraft did not hear the control station from 2026-12-03 at 13:05:05 on, and it flew home after 15 seconds, 40 minutes too early. It landed safely. Confidence: high for the signal, because the noise at the aircraft went from 45 to 140 and the radio office found the transmitter. High that it was directed at this link, because the radio office states it with its reasons. Low for the person and the purpose: no source states them. Excluded: ice. Gate: it is not adversary activity, the air was dry with plus 4 degrees, and the motor current was normal. Excluded: a distance that is too large. Gate: the strength of the received signal did not go down. Excluded: an accident, for example a broken machine. Gate: the statement of the radio office
+      speaks against it. Coverage: Control link enclave. It is thin for Aircraft enclave, which has no threat of its own. Source: S1, report 1 platform, S2, report 2 incident. All are synthetic.'
+    sources:
+    - title: 'S2: Larkmoss Weather Flight, incident report of 2026-12-04. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The cause was a strong radio signal of a foreign transmitter on the channel of the control link.
+    - title: 'S2: Larkmoss Weather Flight, incident report of 2026-12-04. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: we conclude that the transmission was directed at this control link
+    - title: 'S2: Larkmoss Weather Flight, incident report of 2026-12-04. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The identity and the purpose are not known.
+    - title: 'S1: Larkmoss Weather Flight, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The control link is a radio connection between the control station and the aircraft, on one channel.
+    target_refs:
+    - AST:SI:Signal:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:ATT:Attack Path:00
+    short_name: Noise to early return
+    description: |-
+      Waypoints: AST:SI:Signal:00 Control link, then AST:HW:Hardware:00 On-board radio, then SVC:CP:Control Plane:00 Flight control service. Entry: the adversary must transmit on the channel of the control link, 2026-12-03 at 13:05:01. RSS:00 observes it. Next: the on-board radio must hear more noise than signal, 13:05:02. RSS:01 observes it, because the signal strength does not go down. Objective: the autopilot must hear nothing from the control station for 15 seconds, and then it returns, 13:05:20. RDS:00 observes it. The flight route is not a waypoint: no setting changed.
+      RDS:00 | Recording of the flight with the heartbeats of the control station and the mode of the autopilot | observed on Flight control service | unassessed. Owner: flight team.
+      RSS:00 | Noise at the receiver of the aircraft | observed on Control link | unassessed. Owner: flight team.
+      RSS:01 | Strength of the received signal | observed on On-board radio | unassessed. Owner: flight team.
+      Confidence: high for the three waypoints, because the recording shows the noise, the last heartbeat and the new mode. Source: S1, report 1 platform, S2, report 2 incident. All are synthetic.
+    sources:
+    - title: 'S2: Larkmoss Weather Flight, incident report of 2026-12-04. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The on-board radio reported noise 140.
+    - title: 'S2: Larkmoss Weather Flight, incident report of 2026-12-04. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The strength of the received signal did not go down.
+    - title: 'S2: Larkmoss Weather Flight, incident report of 2026-12-04. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The autopilot changed to the mode return.
+    - title: 'S1: Larkmoss Weather Flight, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: the on-board radio reports the strength of the received signal, named rssi, and the noise at the aircraft, named noise
+    target_refs:
+    - AST:SI:Signal:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:DET:Detection Signature:00
+    short_name: Noise up, signal the same
+    description: 'The rule reads the reports of the on-board radio. It gives an alert when the noise at the aircraft goes up by more than 50 while the strength of the received signal stays the same. Not operational: a proposal. It covers AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S1, report 1 platform, S2, report 2 incident. All are synthetic.'
+    sources:
+    - title: 'S2: Larkmoss Weather Flight, incident report of 2026-12-04. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The flight team gets an alert when the noise at the aircraft goes up by more than 50 in one step while the signal strength stays the same.
+    - title: 'S1: Larkmoss Weather Flight, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: An on-board recorder keeps all messages between the radio and the autopilot.
+    target_refs:
+    - AST:SI:Signal:00
+    target_type: TDM
+    source: synthetic
+    rule:
+      name: Noise up, signal the same
+      format: RootA with Elastic ES|QL
+      severity: high
+      text: |
+        name: Noise up, signal the same
+        details: 'Possible benign causes: a strong legal transmitter near the route, or a fault of the on-board radio. Known limits: the rule counts in blocks of ten minutes. A step exactly at the edge of a block is not seen. It does not say where the transmitter is. Required source: RSS:00, unassessed. Owner: flight team. Index and field names are proposals. The query ran in a test Elasticsearch 9.5.9 on small test records, and the rule was not made in Elastic.'
+        author: Proposed, not reviewed
+        severity: high
+        type: alert
+        class: behavioral
+        date: '2026-12-30'
+        detection:
+          language: elastic-esql-query
+          body: |-
+            FROM larkmoss-radio-*
+            | STATS low = MIN(radio.noise), high = MAX(radio.noise), weak = MIN(radio.rssi), strong = MAX(radio.rssi) BY aircraft.name, block = DATE_TRUNC(10 minutes, @timestamp)
+            | WHERE high - low > 50 AND strong - weak < 10
+        logsource:
+          product: elastic
+          service: radio-status
+        references:
+        - AN:THR:Threat:00
+        - AN:ATT:Attack Path:00
+        - 'S1: Larkmoss Weather Flight, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        - 'S2: Larkmoss Weather Flight, incident report of 2026-12-04. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+        tags: meteorstorm
+        version: '1.0'
+        meteorstorm:
+          pce: PCE:AE:Aerial:00
+          seg: SEG:LI:Link:00
+          svc: SVC:CP:Control Plane:01
+          ast: AST:SI:Signal:00
+          playbook: PB-00
+          an:
+            eten: AN:DET:Detection Signature:00
+            tdm: AST:SI:Signal:00
+    playbook:
+      name: Noise up, signal the same
+      owner: Security Operations
+      steps:
+      - Compare the noise with the signal strength and with the weather values. Is this alert real, and is it aimed at us?
+      - Let the return after 15 seconds work, and keep the landing place free.
+      - Fly this route again only when the channel is quiet, measured on the ground first.
+      - Security Operations sends the time, the channel and the noise values to the radio office, tells the flight manager, and starts the 24-hour clock when the company becomes aware.
+      text: |
+        playbook: PB-00
+        name: Noise up, signal the same
+        covers: AN:DET:Detection Signature:00
+        tdm: AST:SI:Signal:00
+        trigger: 'AN:DET:Detection Signature:00 on AST:SI:Signal:00. Confidence: medium. One step can be a legal transmitter. High confidence needs the radio office. The aircraft is already on its way home when the alert comes.'
+        roles:
+          accountable: Mission Lead
+          cyber: Security Operations
+          space: Satellite Operations
+        actions:
+        - id: ACT:00
+          stage: assess
+          domain: space
+          action: Compare the noise with the signal strength and with the weather values. Is this alert real, and is it aimed at us?
+          element: AST:SI:Signal:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:01
+          stage: contain
+          domain: space
+          action: Let the return after 15 seconds work, and keep the landing place free.
+          element: AST:HW:Hardware:01
+          why: 'Space: it is a decision about the flight.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:02
+          stage: recover
+          domain: space
+          action: Fly this route again only when the channel is quiet, measured on the ground first.
+          element: AST:SI:Signal:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:03
+          stage: report
+          domain: cyber
+          action: Security Operations sends the time, the channel and the noise values to the radio office, tells the flight manager, and starts the 24-hour clock when the company becomes aware.
+          element: AST:DA:Data:03
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+  - eten: AN:RES:Resilience Measure:00
+    short_name: Second radio, another channel
+    description: 'Goal: Withstand, because the aircraft can continue its flight while one channel is covered. The aircraft gets a second radio on another channel. Anticipate is rejected: nobody can remove a foreign transmitter in advance. Recover is rejected: the return already brings the aircraft home, but the mission ends early. Adapt is rejected: the first channel can be covered again in the same way. Recurrence, counted in threat, path and signature as target, as waypoint and as place of observation: Control link 5, On-board radio 2, Flight control service 2. Lifecycle: through. The channel in the air cannot be protected, but a second way beside it can be installed. Cadence: next-build. Planned for the second quarter of 2027. Nothing of it is installed. Compensating control: the return after 15 seconds, applied to Autopilot. Residual risk: a flight ends early. Owner: the flight manager. Closed when the second radio is in operation. Satellite Operations: the flight team tests both channels
+      before each start. Satellite Design and Engineering: the technical team chooses and installs the second radio. The parts of the two departments are proposals. It counters AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S2, report 2 incident. All are synthetic.'
+    sources:
+    - title: 'S2: Larkmoss Weather Flight, incident report of 2026-12-04. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The aircraft gets a second radio on another channel. It is planned for the second quarter of 2027.
+    - title: 'S2: Larkmoss Weather Flight, incident report of 2026-12-04. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: the return after 15 seconds stays in operation, and the flight manager owns the risk that a flight ends early
+    target_refs:
+    - AST:SI:Signal:00
+    target_type: TRE
+    source: synthetic
+- name: Vantrell Orbit incident (training)
+  tlp: tlp:clear
+  pces:
+  - eten: PCE:OR:Orbital:00
+    short_name: Low Earth orbit
+    description: The low Earth orbit zone where the satellite operates; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Vantrell Orbit, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: operates one small satellite in a low Earth orbit
+    segments:
+    - eten: SEG:SP:Space:00
+      short_name: Satellite enclave
+      description: The enclave of services and assets in orbit, the one small satellite.
+      sources:
+      - title: 'S1: Vantrell Orbit, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        url: ''
+        source: S1
+        passage: operates one small satellite in a low Earth orbit
+      services:
+      - eten: SVC:CP:Control Plane:00
+        short_name: Thermal control service
+        description: The service that keeps the battery warm.
+        sources:
+        - title: 'S1: Vantrell Orbit, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The thermal control service keeps the battery warm.
+        assets:
+        - eten: AST:DA:Data:00
+          short_name: Heater threshold
+          description: The stored heater threshold on board. The heater goes on when the battery is colder than this value. The approved value is plus 5 degrees Celsius.
+          sources:
+          - title: 'S1: Vantrell Orbit, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The approved heater threshold is plus 5 degrees Celsius.
+        - eten: AST:HW:Hardware:00
+          short_name: Battery
+          description: The physical battery that feeds the satellite in the shadow of the Earth and must not freeze.
+          sources:
+          - title: 'S1: Vantrell Orbit, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: A battery feeds the satellite in the shadow of the Earth. The battery must not freeze.
+        - eten: AST:HW:Hardware:01
+          short_name: Heater
+          description: The physical heater that warms the battery.
+          sources:
+          - title: 'S1: Vantrell Orbit, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: A heater warms it.
+        - eten: AST:HW:Hardware:02
+          short_name: On-board computer
+          description: The physical on-board computer that switches the heater on.
+          sources:
+          - title: 'S1: Vantrell Orbit, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The on-board computer switches the heater on when the battery is colder than the stored heater threshold.
+        - eten: AST:SW:Software:00
+          short_name: Program that accepts settings
+          description: The program on board that checks the signature of a command and does not check the value. It is fixed for the life of this satellite.
+          sources:
+          - title: 'S1: Vantrell Orbit, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The program on board that accepts settings checks the signature of a command and does not check the value.
+  - eten: PCE:TE:Terrestrial:00
+    short_name: Control center on land
+    description: The land zone with the control center; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Vantrell Orbit, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The control center is on land.
+    segments:
+    - eten: SEG:GR:Ground:00
+      short_name: Control center enclave
+      description: The enclave of services and assets on land that operates the satellite.
+      sources:
+      - title: 'S1: Vantrell Orbit, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        url: ''
+        source: S1
+        passage: Satellite operations operates the satellite and the commands.
+      services:
+      - eten: SVC:CP:Control Plane:01
+        short_name: Command service
+        description: The service that sends commands to the satellite.
+        sources:
+        - title: 'S1: Vantrell Orbit, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The command service sends commands to the satellite.
+        assets:
+        - eten: AST:DA:Data:01
+          short_name: List of approved settings
+          description: The stored list of the approved settings in the control center.
+          sources:
+          - title: 'S1: Vantrell Orbit, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: the list of approved settings in the control center
+        - eten: AST:DA:Data:02
+          short_name: Plan of the uploads
+          description: The stored plan of the uploads.
+          sources:
+          - title: 'S1: Vantrell Orbit, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: the plan of the uploads and the telemetry archive
+        - eten: AST:HW:Hardware:03
+          short_name: Planning computer
+          description: The physical planning computer, address 192.0.2.10, which sends each command to the command computer.
+          sources:
+          - title: 'S1: Vantrell Orbit, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The planning computer 192.0.2.10 sends each command to the command computer 192.0.2.20.
+          additional_parents:
+          - SVC:CP:Control Plane:03
+        - eten: AST:HW:Hardware:04
+          short_name: Command computer
+          description: The physical command computer, address 192.0.2.20, which adds the signature.
+          sources:
+          - title: 'S1: Vantrell Orbit, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The command computer adds the signature and gives the command to the ground station.
+      - eten: SVC:CP:Control Plane:02
+        short_name: Telemetry service
+        description: The service that receives the state of the satellite.
+        sources:
+        - title: 'S1: Vantrell Orbit, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The telemetry service receives the state of the satellite.
+        additional_parents:
+        - SEG:SP:Space:00
+        assets:
+        - eten: AST:DA:Data:03
+          short_name: Telemetry archive
+          description: The stored telemetry of the satellite.
+          sources:
+          - title: 'S1: Vantrell Orbit, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: the plan of the uploads and the telemetry archive
+      - eten: SVC:CP:Control Plane:03
+        short_name: Remote support service
+        description: The service that gives the supplier access to the planning computer.
+        sources:
+        - title: 'S1: Vantrell Orbit, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The remote support service gives the supplier Ossalind Remote Support access to the planning computer.
+  analytics:
+  - eten: AN:THR:Threat:00
+    short_name: Changed heater threshold
+    description: 'An unknown adversary changed the heater threshold of the satellite from plus 5 to minus 40 without permission. Assessed capability: use of a support account of the supplier from the address 203.0.113.90, and knowledge of the number of the setting. Effect: the heater stayed off, and the battery was at minus 11 degrees on the evening of 2026-12-04. The battery survived. Confidence: high for the change, because the recording and the copy of the ground station have the same command at the same second. Low for the person and the purpose: no source states who used the account. Excluded: radiation. Gate: it is not adversary activity, the counter was normal, and the program found no damaged bits. Excluded: ordinary maintenance. Gate: the supplier had no order for this session, and the engineers did not ask for a new threshold. Coverage: Satellite enclave. It is thin for Control center enclave, which has no threat of its own. Source: S1, report 1 platform, S2, report 2 incident.
+      All are synthetic.'
+    sources:
+    - title: 'S2: Vantrell Orbit, incident report of 2026-12-05. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The heater threshold was changed from plus 5 to minus 40.
+    - title: 'S2: Vantrell Orbit, incident report of 2026-12-05. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: An unknown person used a support account of the supplier without permission.
+    - title: 'S2: Vantrell Orbit, incident report of 2026-12-05. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The log shows that an account of the supplier was used. It does not show that the supplier did something wrong.
+    - title: 'S1: Vantrell Orbit, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The approved heater threshold is plus 5 degrees Celsius.
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:ATT:Attack Path:00
+    short_name: Support access to threshold
+    description: |-
+      Waypoints: SVC:CP:Control Plane:03 Remote support service, then SVC:CP:Control Plane:01 Command service, then AST:DA:Data:00 Heater threshold. Entry: the adversary must open a support session with the account of the supplier, 2026-12-04 at 13:58. RDS:00 observes it. Next: the command service must sign and send the command for setting 7, 14:03:27. RDS:01 observes it, with the value minus 40. Objective: the satellite must accept the command and store the value. RDS:02 observes it, when the threshold is read back.
+      RDS:00 | Log of support sessions with the account, the address, the start and the end | observed on Remote support service | unassessed. Owner: security team.
+      RDS:01 | Recording of the commands with the setting and the value, before the signature | observed on Command service | unassessed. Owner: security team.
+      RDS:02 | Threshold that is read back from the satellite | observed on Heater threshold | unassessed. Owner: satellite operations.
+      RSS: empty list. No step changes the radio signal: the command was complete and correctly signed.
+      Confidence: high for the three waypoints, because the log, the recording and the value that was read back show them. Source: S1, report 1 platform, S2, report 2 incident. All are synthetic.
+    sources:
+    - title: 'S2: Vantrell Orbit, incident report of 2026-12-05. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: A support session started in the control center, with an account of the supplier Ossalind Remote Support, from the address 203.0.113.90.
+    - title: 'S2: Vantrell Orbit, incident report of 2026-12-05. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The command was complete and correctly signed, and the satellite accepted it.
+    - title: 'S2: Vantrell Orbit, incident report of 2026-12-05. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: 'The team read the threshold back from the satellite: minus 40.'
+    - title: 'S1: Vantrell Orbit, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The control center writes a log of support sessions.
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:DET:Detection Signature:00
+    short_name: Heater value outside safe range
+    description: 'The rule reads each command for setting 7. It gives an alert when the value is outside of the safe range, 0 to plus 10 degrees. The company has a rule with this idea in operation since 2026-12-05; this text is not that rule. Not operational: a proposal. It covers AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S1, report 1 platform, S2, report 2 incident. All are synthetic.'
+    sources:
+    - title: 'S2: Vantrell Orbit, incident report of 2026-12-05. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The security team gets an alert when a command for setting 7 has a value outside of the safe range, 0 to plus 10 degrees.
+    - title: 'S1: Vantrell Orbit, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: All stored settings travel with the application process identifier (APID) 210.
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TDM
+    source: synthetic
+    rule:
+      name: Heater value outside safe range
+      format: RootA with Elastic ES|QL
+      severity: high
+      text: |
+        name: Heater value outside safe range
+        details: 'Possible benign causes: an ordered test of the heater with another value. Known limits: the rule looks at the range. A small false value inside the range, 0 to plus 10 degrees, passes. It does not say who sent the command. Required source: RDS:01, unassessed. Owner: security team. Index and field names are proposals. The query ran in a test Elasticsearch 9.5.9 on small test records, and the rule was not made in Elastic.'
+        author: Proposed, not reviewed
+        severity: high
+        type: alert
+        class: behavioral
+        date: '2026-12-30'
+        detection:
+          language: elastic-esql-query
+          body: |-
+            FROM vantrell-commands-*
+            | WHERE ccsds.apid == 210 AND setting.number == 7
+            | WHERE setting.value < 0 OR setting.value > 10 OR setting.value IS NULL
+            | KEEP @timestamp, source.ip, setting.number, setting.value
+        logsource:
+          product: elastic
+          service: command-recording
+        references:
+        - AN:THR:Threat:00
+        - AN:ATT:Attack Path:00
+        - 'S1: Vantrell Orbit, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        - 'S2: Vantrell Orbit, incident report of 2026-12-05. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+        tags: meteorstorm
+        version: '1.0'
+        meteorstorm:
+          pce: PCE:OR:Orbital:00
+          seg: SEG:SP:Space:00
+          svc: SVC:CP:Control Plane:00
+          ast: AST:DA:Data:00
+          playbook: PB-00
+          an:
+            eten: AN:DET:Detection Signature:00
+            tdm: AST:DA:Data:00
+    playbook:
+      name: Heater value outside safe range
+      owner: Security Operations
+      steps:
+      - Compare the value with the list of approved settings, and ask for the order. Is this alert real, and is it aimed at us?
+      - Close the support session and disable the account of the supplier.
+      - Send the approved threshold, plus 5 degrees, at the next pass, and read it back.
+      - Watch the temperature of the battery until the heater goes on.
+      - Security Operations asks the ground station for its copy of the uploads, tells the mission manager, and starts the 24-hour clock when the company becomes aware.
+      text: |
+        playbook: PB-00
+        name: Heater value outside safe range
+        covers: AN:DET:Detection Signature:00
+        tdm: AST:DA:Data:00
+        trigger: 'AN:DET:Detection Signature:00 on AST:DA:Data:00. Confidence: medium. One value outside the range can be an ordered test. High confidence needs the order. The battery has hours and not days.'
+        roles:
+          accountable: Mission Lead
+          cyber: Security Operations
+          space: Satellite Operations
+        actions:
+        - id: ACT:00
+          stage: assess
+          domain: space
+          action: Compare the value with the list of approved settings, and ask for the order. Is this alert real, and is it aimed at us?
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:01
+          stage: contain
+          domain: cyber
+          action: Close the support session and disable the account of the supplier.
+          element: AST:HW:Hardware:03
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:02
+          stage: recover
+          domain: space
+          action: Send the approved threshold, plus 5 degrees, at the next pass, and read it back.
+          element: AST:DA:Data:00
+          reversibility: disruptive
+          level: collaborative
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c:
+            - Security Operations
+            i:
+            - Mission Lead
+        - id: ACT:03
+          stage: recover
+          domain: space
+          action: Watch the temperature of the battery until the heater goes on.
+          element: AST:HW:Hardware:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:04
+          stage: report
+          domain: cyber
+          action: Security Operations asks the ground station for its copy of the uploads, tells the mission manager, and starts the 24-hour clock when the company becomes aware.
+          element: AST:HW:Hardware:04
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+  - eten: AN:RES:Resilience Measure:00
+    short_name: Satellite refuses unsafe values
+    description: 'Goal: Adapt, because the measure changes the next satellite so that the same path does not work twice. The next satellite refuses a value outside of its safe range. Anticipate is rejected: the support account is enabled only for an ordered repair, but another account can still send a command. Withstand is rejected: a cold battery ends the mission. Recover is rejected: the approved value alone can be changed again. Recurrence, counted in threat, path and signature as target, as waypoint and as place of observation: Heater threshold 5, Remote support service 2, Command service 2. Lifecycle: fixed. The program on board is fixed for the life of this satellite, so the measure is a requirement for the next build. Cadence: next-build. It cannot be installed on the satellite in orbit. Compensating control: none on board. Residual risk: until then, the signature stays the only check on board. Owner: the mission manager. Closed when the next satellite is in operation. Satellite Operations:
+      satellite operations reads the threshold back after each upload. Satellite Design and Engineering: the safe range of each setting is a requirement for the next satellite. The parts of the two departments are proposals. It counters AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S1, report 1 platform, S2, report 2 incident. All are synthetic.'
+    sources:
+    - title: 'S2: Vantrell Orbit, incident report of 2026-12-05. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The next satellite refuses a value outside of its safe range. This cannot be installed on the satellite in orbit.
+    - title: 'S2: Vantrell Orbit, incident report of 2026-12-05. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: the signature stays the only check on board, and the mission manager owns this risk
+    - title: 'S1: Vantrell Orbit, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: It is fixed for the life of this satellite.
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TRE
+    source: synthetic
+- name: Perrimund Deep Space incident (training)
+  tlp: tlp:clear
+  pces:
+  - eten: PCE:DS:Deep Space:00
+    short_name: Deep space around the probe
+    description: The zone beyond the space of the Earth and the Moon, 399 million kilometres from the Earth, where the probe is; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Perrimund Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: operates one probe, 399 million kilometres from the Earth
+    segments:
+    - eten: SEG:DE:Deep Space:00
+      short_name: Probe enclave
+      description: The enclave of services and assets in deep space, the one probe.
+      sources:
+      - title: 'S1: Perrimund Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        url: ''
+        source: S1
+        passage: operates one probe, 399 million kilometres from the Earth
+  - eten: PCE:TE:Terrestrial:00
+    short_name: Mission control on land
+    description: The land zone with mission control and the large antenna; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Perrimund Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: Mission control and the large antenna are on land.
+    segments:
+    - eten: SEG:GR:Ground:00
+      short_name: Mission control enclave
+      description: The enclave of services and assets on land that operates the probe and the plan.
+      sources:
+      - title: 'S1: Perrimund Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        url: ''
+        source: S1
+        passage: Mission operations operates the probe and the plan.
+      services:
+      - eten: SVC:CP:Control Plane:00
+        short_name: Command service
+        description: The service that sends the commands.
+        sources:
+        - title: 'S1: Perrimund Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The command service sends the commands.
+        additional_parents:
+        - SEG:DE:Deep Space:00
+        assets:
+        - eten: AST:DA:Data:00
+          short_name: List of commands
+          description: The stored list of the commands.
+          sources:
+          - title: 'S1: Perrimund Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The list of commands, the plan of the antenna, the positions of the probe, the record of the antenna and the list of program versions with their checksums.
+        - eten: AST:HW:Hardware:00
+          short_name: Large antenna
+          description: The physical large antenna, which is shared with other missions.
+          sources:
+          - title: 'S1: Perrimund Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The antenna is shared with other missions
+          additional_parents:
+          - SVC:DP:Data Plane:00
+        - eten: AST:HW:Hardware:01
+          short_name: Probe
+          description: The physical probe, which answers a command at once.
+          sources:
+          - title: 'S1: Perrimund Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The probe answers at once.
+        - eten: AST:HW:Hardware:03
+          short_name: Antenna computer
+          description: The physical antenna computer, address 192.0.2.30, which gets the commands and the plan.
+          sources:
+          - title: 'S1: Perrimund Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: sends it over the network to the antenna computer 192.0.2.30
+          additional_parents:
+          - SVC:DP:Data Plane:00
+      - eten: SVC:CP:Control Plane:01
+        short_name: Planning service
+        description: The service that calculates the plan.
+        sources:
+        - title: 'S1: Perrimund Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The planning service calculates the plan.
+        assets:
+        - eten: AST:SW:Software:00
+          short_name: Planning program
+          description: The program on the planning computer that calculates when the antenna must listen.
+          sources:
+          - title: 'S1: Perrimund Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The planning program calculates when the antenna must listen.
+        - eten: AST:DA:Data:01
+          short_name: Plan of the antenna
+          description: The stored plan, a text file with the times to send and to listen.
+          sources:
+          - title: 'S1: Perrimund Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: sends the plan to the antenna computer as a text file
+          additional_parents:
+          - SVC:DP:Data Plane:00
+        - eten: AST:DA:Data:02
+          short_name: Positions of the probe
+          description: The stored positions of the probe.
+          sources:
+          - title: 'S1: Perrimund Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: the positions of the probe
+        - eten: AST:DA:Data:04
+          short_name: List of program versions
+          description: The stored list of the program files with their checksums.
+          sources:
+          - title: 'S1: Perrimund Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The planning computer writes a list of program files with their checksums
+        - eten: AST:HW:Hardware:02
+          short_name: Planning computer
+          description: The physical planning computer, address 192.0.2.25, on which the planning program runs.
+          sources:
+          - title: 'S1: Perrimund Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: It runs on the planning computer 192.0.2.25
+          additional_parents:
+          - SVC:CP:Control Plane:02
+      - eten: SVC:CP:Control Plane:02
+        short_name: Remote support service
+        description: The service that gives the supplier access to the planning computer.
+        sources:
+        - title: 'S1: Perrimund Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The remote support service gives the supplier Ossalind Remote Support access to the planning computer.
+      - eten: SVC:DP:Data Plane:00
+        short_name: Reception service
+        description: The service that listens to the probe.
+        sources:
+        - title: 'S1: Perrimund Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The reception service listens to the probe.
+        assets:
+        - eten: AST:DA:Data:03
+          short_name: Record of the antenna
+          description: The stored record of each transmission and each window.
+          sources:
+          - title: 'S1: Perrimund Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The antenna writes a record of each transmission and each window.
+  analytics:
+  - eten: AN:THR:Threat:00
+    short_name: Replaced planning program
+    description: 'An unknown adversary replaced the file of the planning program without permission. Assessed capability: use of a support account of the supplier from the address 203.0.113.90, and a changed program that counts the light time for only one way. Effect: the antenna listened from 09:22 to 09:37 on 2026-12-05, and the answer of the probe came at 09:44:20. The false plan is the result and not the target. The probe is healthy. Confidence: high for the replaced file, because its checksum is different from the official release. Low for the person and the purpose: no source states who used the account. Excluded: the Sun. Gate: it is not adversary activity, and the angle was 71 degrees. Excluded: a fault of the probe. Gate: the telescope of another owner received the answer. Excluded: an update with a mistake. Gate: the supplier delivered no new version, and the file has no version number and no signature of the maker. Coverage: Mission control enclave. It is thin for Probe enclave,
+      which has no threat of its own. Source: S1, report 1 platform, S2, report 2 incident. All are synthetic.'
+    sources:
+    - title: 'S2: Perrimund Deep Space, incident report of 2026-12-06. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The file of the planning program was replaced.
+    - title: 'S2: Perrimund Deep Space, incident report of 2026-12-06. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: An unknown person used a support account of the supplier without permission.
+    - title: 'S2: Perrimund Deep Space, incident report of 2026-12-06. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The log shows that an account of the supplier was used. It does not show that the supplier did something wrong.
+    - title: 'S1: Perrimund Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: It runs on the planning computer 192.0.2.25
+    target_refs:
+    - AST:SW:Software:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:ATT:Attack Path:00
+    short_name: Support access to false plan
+    description: |-
+      Waypoints: SVC:CP:Control Plane:02 Remote support service, then AST:SW:Software:00 Planning program, then AST:DA:Data:01 Plan of the antenna. Entry: the adversary must open a support session with the account of the supplier, 2026-12-04 at 17:32. RDS:00 observes it. Next: the adversary must replace the file of the program, 17:40. RDS:01 observes it, because the checksum changes. Objective: the false plan must go to the antenna, 2026-12-05 at 08:40. RDS:02 observes it.
+      RDS:00 | Log of support sessions with the account, the address, the start and the end | observed on Remote support service | unassessed. Owner: security team.
+      RDS:01 | List of program files with their checksums | observed on Planning program | unassessed. Owner: security team.
+      RDS:02 | Recording of the messages to the antenna computer | observed on Plan of the antenna | unassessed. Owner: security team.
+      RSS: empty list. No step changes the radio signal: the probe answered.
+      Confidence: high for the three waypoints, because the log, the checksum and the recording show them. Source: S1, report 1 platform, S2, report 2 incident. All are synthetic.
+    sources:
+    - title: 'S2: Perrimund Deep Space, incident report of 2026-12-06. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: A support session started on the planning computer, with an account of the supplier Ossalind Remote Support, from the address 203.0.113.90.
+    - title: 'S2: Perrimund Deep Space, incident report of 2026-12-06. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: 'The planning program sent the plan to the antenna: command at 09:00, listen from 09:22 to 09:37.'
+    - title: 'S1: Perrimund Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: A recorder keeps the messages to the antenna computer.
+    target_refs:
+    - AST:SW:Software:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:DET:Detection Signature:00
+    short_name: Program not as official release
+    description: 'The rule compares the checksum of the planning program with the official release. It gives an alert when they are different, or when one of the two is missing. Not operational: a proposal. It covers AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S1, report 1 platform, S2, report 2 incident. All are synthetic.'
+    sources:
+    - title: 'S2: Perrimund Deep Space, incident report of 2026-12-06. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: If it is different, no plan goes to the antenna, and the security team gets an alert.
+    - title: 'S1: Perrimund Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The planning computer writes a list of program files with their checksums
+    target_refs:
+    - AST:SW:Software:00
+    target_type: TDM
+    source: synthetic
+    rule:
+      name: Program not as official release
+      format: RootA with Elastic ES|QL
+      severity: high
+      text: |
+        name: Program not as official release
+        details: 'Possible benign causes: a new official release that is not yet in the list, or a file that is copied at this moment. Known limits: the rule is silent if the adversary changes the plan and not the program, or the list of the releases. Required source: RDS:01, unassessed. Owner: security team. Index and field names are proposals. The query ran in a test Elasticsearch 9.5.9 on small test records, and the rule was not made in Elastic.'
+        author: Proposed, not reviewed
+        severity: high
+        type: alert
+        class: behavioral
+        date: '2026-12-30'
+        detection:
+          language: elastic-esql-query
+          body: |-
+            FROM perrimund-programs-*
+            | WHERE file.name == "planning-program"
+            | WHERE file.checksum != release.checksum OR file.checksum IS NULL OR release.checksum IS NULL
+            | KEEP @timestamp, host.ip, file.name, file.checksum, release.checksum
+        logsource:
+          product: elastic
+          service: file-checksums
+        references:
+        - AN:THR:Threat:00
+        - AN:ATT:Attack Path:00
+        - 'S1: Perrimund Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        - 'S2: Perrimund Deep Space, incident report of 2026-12-06. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+        tags: meteorstorm
+        version: '1.0'
+        meteorstorm:
+          pce: PCE:TE:Terrestrial:00
+          seg: SEG:GR:Ground:00
+          svc: SVC:CP:Control Plane:01
+          ast: AST:SW:Software:00
+          playbook: PB-00
+          an:
+            eten: AN:DET:Detection Signature:00
+            tdm: AST:SW:Software:00
+    playbook:
+      name: Program not as official release
+      owner: Security Operations
+      steps:
+      - 'Ask the supplier and mission operations: is there a new official release? Is this alert real, and is it aimed at us?'
+      - Send no plan of this program to the antenna, and calculate the window by hand.
+      - Disable the account of the supplier, and keep a copy of the replaced file as evidence.
+      - Install the official release again, and compare its checksum.
+      - Security Operations tells the mission director and the other missions of the antenna, and starts the 24-hour clock when the company becomes aware.
+      text: |
+        playbook: PB-00
+        name: Program not as official release
+        covers: AN:DET:Detection Signature:00
+        tdm: AST:SW:Software:00
+        trigger: 'AN:DET:Detection Signature:00 on AST:SW:Software:00. Confidence: medium. One difference can be a new release. High confidence needs the answer of the supplier. No plan goes to the antenna until then.'
+        roles:
+          accountable: Mission Lead
+          cyber: Security Operations
+          space: Satellite Operations
+        actions:
+        - id: ACT:00
+          stage: assess
+          domain: cyber
+          action: 'Ask the supplier and mission operations: is there a new official release? Is this alert real, and is it aimed at us?'
+          element: AST:SW:Software:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:01
+          stage: contain
+          domain: space
+          action: Send no plan of this program to the antenna, and calculate the window by hand.
+          element: AST:DA:Data:01
+          why: 'Space: it changes the schedule of the passes, which is mission operational state.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:02
+          stage: contain
+          domain: cyber
+          action: Disable the account of the supplier, and keep a copy of the replaced file as evidence.
+          element: AST:HW:Hardware:02
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:03
+          stage: recover
+          domain: cyber
+          action: Install the official release again, and compare its checksum.
+          element: AST:SW:Software:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:04
+          stage: report
+          domain: cyber
+          action: Security Operations tells the mission director and the other missions of the antenna, and starts the 24-hour clock when the company becomes aware.
+          element: AST:DA:Data:04
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+  - eten: AN:RES:Resilience Measure:00
+    short_name: Checksum before each plan
+    description: 'Goal: Adapt, because the measure changes the way of the plan so that the same path does not work twice. Before each plan, a second computer compares the checksum of the planning program with the official release. If it is different, no plan goes to the antenna. A person of mission operations also calculates each window by hand. Anticipate is rejected: the support account is enabled only for an ordered repair, but another account can still write the file. Withstand is rejected: without a plan the antenna does not listen. Recover is rejected: the official release alone can be replaced again. Recurrence, counted in threat, path and signature as target, as waypoint and as place of observation: Planning program 5, Remote support service 2, Plan of the antenna 2. Lifecycle: reachable. The program runs on land. Cadence: in-force. In operation since 2026-12-06. Limit of the measure: the list of the official releases must be correct, and the mission director knows it. Satellite
+      Operations: mission operations calculates each window by hand. Satellite Design and Engineering: the second computer gets the checksums of the official releases. The parts of the two departments are proposals. It counters AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S2, report 2 incident. All are synthetic.'
+    sources:
+    - title: 'S2: Perrimund Deep Space, incident report of 2026-12-06. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: a second computer compares the checksum of the planning program with the official release
+    - title: 'S2: Perrimund Deep Space, incident report of 2026-12-06. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: A person of mission operations also calculates each window by hand.
+    target_refs:
+    - AST:SW:Software:00
+    target_type: TRE
+    source: synthetic

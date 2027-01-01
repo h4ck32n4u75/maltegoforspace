@@ -1,0 +1,18 @@
+TLP:CLEAR
+Tolverne Subsea, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.
+
+Tolverne Subsea operates wave sensors on the seabed in front of a small harbor, 40 metres under the surface. The harbor uses the values to warn the boats.
+
+Sensors. A sensor feels the weight of the water above it and calculates the height of the waves in metres. Sensor 4 is the sensor nearest to the harbor. Each sensor stores the alarm limit in its own memory. It compares each height with this limit and decides itself when it sends a warning. The approved alarm limit is 1.5 metres.
+
+Way of the data. A cable connects the sensors with the gateway in the harbor. The gateway has the address 192.0.2.40 and sends the messages to the message server 192.0.2.20. The protocol is MQTT. The topic tolverne/sensor4/height has the measured height, and the topic tolverne/sensor4/limit has the alarm limit. A sensor reads its limit from this topic and stores it. The display in the harbor office shows the height in green below the limit and in red above it.
+
+Stored data. The alarm limit of each sensor, the measured heights, the list of approved limits in the harbor office and the calibration values of the sensors.
+
+Rights. The sensors, the display and the support have the same rights on the message server. Each account that can write one topic can write all topics.
+
+Services. The measurement service produces the heights. The message service brings each message to the readers. The warning service sends the warning to the harbor. The remote support service lets the supplier Ossalind Remote Support connect through the gateway. The support uses the client name support-7.
+
+Records. A recorder at the message server keeps all messages. The gateway keeps no record of outside addresses.
+
+Teams. The sensor team operates the sensors, the cable and the message server. The network team owns the gateway. The harbor office watches the display and warns the boats. The head of operations decides.

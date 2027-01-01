@@ -1,0 +1,11 @@
+TLP:CLEAR
+Tolverne Subsea, statement of the owner of the gateway, 2026-12-04. SYNTHETIC: a hypothetical document for training. No fact here is real.
+
+From: network team, owner of the gateway 192.0.2.40.
+To: sensor team and head of operations.
+
+Question: does the record of outside addresses at the gateway exist?
+
+Answer: we assessed this record on 2026-12-04, and we do not have it. The gateway can write it, but the function was never switched on. State of the source: Gap.
+
+The second source, the recording of the messages at the message server, was assessed on the same day. It exists, it is complete from 2026-11-30 08:55, and we can search it. State of the source: Available.

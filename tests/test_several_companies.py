@@ -1,4 +1,7 @@
 """The folders with several companies: each company has its own chain. No real device takes the messages of the recordings."""
+import json
+import re
+
 import pytest
 
 import training_case as t
@@ -6,7 +9,8 @@ import training_case as t
 FOLDERS = {
     "skerrowmouth-and-marrowstone": {"Skerrowmouth Harbor": ("skerrowmouth harbor", 21), "Marrowstone Teleport": ("marrowstone teleport", 20)},
     "quendale-blackmere-corvantis": {"Quendale Aerial": ("quendale aerial", 19), "Blackmere Ground Station": ("blackmere ground station", 20), "Corvantis Orbital": ("corvantis orbital", 18)},
-    "false-time": {"Fallowbeck Lines": ("fallowbeck", 19), "Orrismere Air Survey": ("orrismere", 20), "Selkmoor Ground Services": ("selkmoor", 20), "Penhallam Orbital": ("penhallam", 19)}}
+    "false-time": {"Fallowbeck Lines": ("fallowbeck", 19), "Orrismere Air Survey": ("orrismere", 20), "Selkmoor Ground Services": ("selkmoor", 20), "Penhallam Orbital": ("penhallam", 19)},
+    "five-companies": {"Hollinsclough Relay": ("hollinsclough", 19), "Tolverne Subsea": ("tolverne", 20), "Larkmoss Weather Flight": ("larkmoss", 20), "Vantrell Orbit": ("vantrell", 22), "Perrimund Deep Space": ("perrimund", 22)}}
 
 
 @pytest.mark.parametrize("folder", FOLDERS)
@@ -35,3 +39,11 @@ def test_a_real_clock_ignores_the_time_messages():
 def test_the_wifi_has_no_frame_that_throws_a_device_out():
     kinds = {f[int.from_bytes(f[2:4], "little")] for f in t.frames(t.ALL / "quendale-blackmere-corvantis/captures/blackmere, 2 maintenance wi-fi.pcap")}
     assert not kinds & {0xC0, 0xA0}                             # deauthentication, disassociation
+
+
+def test_the_logs_of_the_five_companies():
+    files = sorted((t.ALL / "five-companies/practice").glob("*, zeek conn.log"))
+    found = {x for p in files for x in re.findall(r"\d+\.\d+\.\d+\.\d+", p.read_text())}
+    assert len(files) == 4 and found and all(x.startswith(t.EXAMPLES) for x in found)
+    lines = [json.loads(x) for x in (t.ALL / "five-companies/practice/five-teams.ndjson").read_text().splitlines()]
+    assert len(lines) == 6238 and all(x.startswith(t.EXAMPLES) for l in lines for x in re.findall(r"\d+\.\d+\.\d+\.\d+", json.dumps(l)))

@@ -1,0 +1,26 @@
+TLP:CLEAR
+Larkmoss Weather Flight, incident report of 2026-12-04. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.
+
+Summary. On 2026-12-03 at 13:05 the aircraft turned around by itself and flew home, 40 minutes too early. First idea of the team: ice. The cause was a strong radio signal of a foreign transmitter on the channel of the control link. The aircraft landed safely.
+
+Timeline.
+2026-12-03 12:20. The aircraft started. The noise at the aircraft was close to 45 in the whole flight before 13:05.
+2026-12-03 13:04:50. The on-board radio reported noise 45.
+2026-12-03 13:05:02. The on-board radio reported noise 140. The noise stayed there. The strength of the received signal did not go down.
+2026-12-03 13:05:05. The last heartbeat of the control station arrived at the autopilot.
+2026-12-03 13:05:20. The autopilot changed to the mode return. The control station was still sending, but the aircraft did not hear it.
+2026-12-03 13:31. The aircraft landed at its home field.
+
+Values of the flight at 13:05. The outside temperature was plus 4 degrees, the air was dry, and the motor current was normal. No setting changed during the flight. The recording shows no foreign command to the autopilot.
+
+Independent witness. Statement of the radio office of the country, 2026-12-04: "We found a transmitter on a hill, 2 kilometres from the flight route. It is not registered. It worked on the channel of the control link, and its antenna pointed along the flight route. Our measuring station in the region recorded this transmitter from 13:05:01 on. From the channel, the direction and the missing registration we conclude that the transmission was directed at this control link. We do not know who built the transmitter."
+
+What is known about the adversary. The identity and the purpose are not known.
+
+Other explanations that were examined.
+Ice. It happened to this aircraft in December 2025. Ice needs cold and wet air, and the motor must then work harder. The report excludes ice.
+Too far away. The strength of the received signal goes down slowly when the aircraft flies away. It did not go down. The report excludes this cause.
+An accident, for example a broken machine. The statement of the radio office speaks against it.
+A support session. Larkmoss has no remote support, and the log of the control station shows no unknown connection.
+
+Lessons and decisions of the company. The flight team gets an alert when the noise at the aircraft goes up by more than 50 in one step while the signal strength stays the same. The aircraft gets a second radio on another channel. It is planned for the second quarter of 2027. Until then, the return after 15 seconds stays in operation, and the flight manager owns the risk that a flight ends early.

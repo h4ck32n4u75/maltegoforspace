@@ -1,0 +1,16 @@
+TLP:CLEAR
+Hollinsclough Relay, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.
+
+Hollinsclough Relay operates one ground station on land. It receives data from the satellites of its customers and sends commands to them. It operates no satellite.
+
+Antenna. The antenna has a diameter of 10 metres and works at 8 gigahertz. Its beam is about 0.26 degrees wide. The antenna controller is the computer that turns the antenna. It follows a path that was calculated before the pass. The antenna does not search for the signal by itself.
+
+Stored data. The antenna controller stores the pointing offset in register 40. It is a small correction of the direction, in hundredths of a degree: the value 100 is one degree. The approved value is 0. Register 10 stores the operation mode. The station computer stores the approved station settings, the pass schedule and the calculated paths of the satellites. The station keeps the pass record, with the signal strength of each pass, and the weather record.
+
+Network. The station computer has the address 192.0.2.10. The antenna controller has the address 192.0.2.50 and speaks Modbus/TCP, port 502. Modbus has no password. The support computer has the address 192.0.2.61. The supplier Ossalind Remote Support uses it to repair the antenna controller. The internet can reach the support computer through the support service of the supplier.
+
+Services. The antenna control service configures the antenna controller each day at 06:00 and moves the antenna in each pass. The data service receives the data of the satellites and gives it to the customers. The remote support service gives the supplier access to the support computer.
+
+Records. The support computer writes a log of support sessions with the account, the address, the start and the end. A sensor with Zeek writes one line for each connection of the station network. A recorder keeps the messages on the network of the antenna. The security team receives the three records.
+
+Teams. The station team operates the antenna and the station computer. The security team operates the accounts, the network and the records. The station manager decides. The security team can close a support session and disable an account of the supplier. Then the station still operates.

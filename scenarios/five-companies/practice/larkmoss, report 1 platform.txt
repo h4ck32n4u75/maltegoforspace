@@ -1,0 +1,18 @@
+TLP:CLEAR
+Larkmoss Weather Flight, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.
+
+Larkmoss Weather Flight operates one small aircraft without a pilot on board. It carries weather instruments up to a height of 3 kilometres.
+
+Aircraft. The autopilot flies the aircraft along the stored flight route. The on-board radio receives the messages of the control station. The weather instruments measure temperature and humidity. A battery feeds the electric motor, and the autopilot measures the current. An on-board recorder keeps all messages between the radio and the autopilot.
+
+Control link. The control link is a radio connection between the control station and the aircraft, on one channel. The messages have the format MAVLink. The control station sends a heartbeat each second. In the RADIO_STATUS message, the on-board radio reports the strength of the received signal, named rssi, and the noise at the aircraft, named noise.
+
+Loss of the link. If the autopilot receives nothing from the control station for 15 seconds, it changes to the mode return and flies home. In the heartbeat of the autopilot, the field custom_mode has the value 10 for the stored route and 11 for return.
+
+Stored data. The flight route, the settings of the autopilot, the weather values and the recording of the flight.
+
+Services. The flight control service flies the aircraft. The command service brings the messages of the control station to the aircraft. The weather service gives the values to the customers.
+
+Records. The on-board recorder keeps the messages with UTC times. A sensor with Zeek writes one line for each connection in the network of the control station. There is no remote support by a supplier.
+
+Teams. The flight team operates the aircraft and the control link. The technical team operates the control station and its network. The flight manager decides.

@@ -1,0 +1,27 @@
+TLP:CLEAR
+Perrimund Deep Space, incident report of 2026-12-06. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.
+
+Summary. On 2026-12-05 there was no answer of the probe in the planned window. First idea of the team: the Sun is in the way. The cause was a replaced planning program. It counted the light time for only one way. An unknown person used a support account of the supplier without permission. The probe is healthy.
+
+Timeline.
+2026-11-28. The plan of this Saturday was correct: command at 09:00, listen from 09:40 to 09:55. The answer came.
+2026-12-04 17:32. A support session started on the planning computer, with an account of the supplier Ossalind Remote Support, from the address 203.0.113.90.
+2026-12-04 17:40. The file of the planning program was replaced.
+2026-12-04 17:47. The support session ended.
+2026-12-05 08:40. The planning program sent the plan to the antenna: command at 09:00, listen from 09:22 to 09:37.
+2026-12-05 09:00:00. Mission control sent the command. The record of the antenna says: command sent at 09:00:00.
+2026-12-05 09:22 to 09:37. The antenna listened. There was no signal.
+2026-12-05 09:44:20. The calculated time of the answer on Earth. The antenna did not listen.
+2026-12-05 13:10. The team compared the checksum of the program file with the checksum of the official release. They are different.
+2026-12-05 16:30. The team installed the official release again.
+
+Independent witness. A radio telescope in another country, with another owner, follows this probe for its own research. Its recording has the signal of the probe at 09:44.
+
+What is known about the adversary. The identity and the purpose are not known. The log shows that an account of the supplier was used. It does not show that the supplier did something wrong.
+
+Other explanations that were examined.
+The Sun. The angle between the Sun and the probe in the sky was 71 degrees. The Sun disturbs the signal only at a few degrees. The report excludes the Sun.
+A fault of the probe. The telescope received the answer. The report excludes this cause.
+An update with a mistake. The planning program was correct for three years. On 2026-12-06 the supplier stated that it delivered no new version. Perrimund ordered no new version. The false file has no version number and no signature of the maker. The report excludes ordinary maintenance.
+
+Lessons and decisions of the company. Before each plan, a second computer compares the checksum of the planning program with the official release. If it is different, no plan goes to the antenna, and the security team gets an alert. This is in operation since 2026-12-06. A person of mission operations also calculates each window by hand. The support account is enabled only for an ordered repair. The mission director owns the risk that remains.

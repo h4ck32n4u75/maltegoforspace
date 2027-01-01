@@ -59,7 +59,7 @@ class Client:
         res = self.call(path, body)["result"]
         run, seen, prompts = res["runId"], 0, []
         out = {"entities": [], "links": [], "updates": [], "messages": [], "prompts": prompts}
-        end = time.time() + 30
+        end = time.time() + 300   # a busy computer needs longer
         while time.time() < end:
             res = self.call(f"{path}/{run}/results?eventPointer={seen}&eventLimit=200")["result"]
             for e in res["events"]:

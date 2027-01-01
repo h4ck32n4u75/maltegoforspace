@@ -1,0 +1,23 @@
+TLP:CLEAR
+Vantrell Orbit, incident report of 2026-12-05. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.
+
+Summary. On the evening of 2026-12-04 the battery of the satellite was at minus 11 degrees and the heater was off. First idea of the team: radiation. The cause was a changed heater threshold. An unknown person used a support account of the supplier without permission.
+
+Timeline.
+2026-11-20 10:15. Satellite operations sent the approved heater threshold, plus 5 degrees.
+2026-12-04 13:58. A support session started in the control center, with an account of the supplier Ossalind Remote Support, from the address 203.0.113.90.
+2026-12-04 14:03:27. The control center sent a command for setting 7. The heater threshold was changed from plus 5 to minus 40. The command was complete and correctly signed, and the satellite accepted it.
+2026-12-04 14:06. The support session ended.
+2026-12-04 19:40. The first alarm came: battery too cold, minus 11 degrees, heater off. The telemetry before this time was correct. It showed that the heater was off and that the battery became colder.
+2026-12-04 20:20. The team read the threshold back from the satellite: minus 40.
+2026-12-04 21:10. Satellite operations sent plus 5 again. At the next pass, the telemetry showed the heater on. The battery survived.
+
+Independent witness. The ground station of another company keeps its own copy of all uploads. This copy has the same command at the same second.
+
+What is known about the adversary. The identity and the purpose are not known. The log shows that an account of the supplier was used. It does not show that the supplier did something wrong.
+
+Other explanations that were examined.
+Radiation. The radiation counter was normal on this day, and the program found no damaged bits in the memory. From plus 5 to minus 40, many bits must change together. The report excludes radiation.
+Ordinary maintenance. The supplier stated on 2026-12-05 that it had no order for this session and that none of its staff worked on it. The engineers of Vantrell did not ask for a new threshold. The report excludes ordinary maintenance.
+
+Lessons and decisions of the company. The security team gets an alert when a command for setting 7 has a value outside of the safe range, 0 to plus 10 degrees. The rule was tested with this recording and is in operation since 2026-12-05. The next satellite refuses a value outside of its safe range. This cannot be installed on the satellite in orbit. Until then, the signature stays the only check on board, and the mission manager owns this risk. The support account is enabled only for an ordered repair.

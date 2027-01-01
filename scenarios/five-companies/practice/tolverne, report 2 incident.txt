@@ -1,0 +1,21 @@
+TLP:CLEAR
+Tolverne Subsea, incident report of 2026-12-03. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.
+
+Summary. On 2026-12-02 at 03:10 high waves came into the harbor and there was no warning. A workboat broke loose and was damaged. First idea of the team: sensor number 4 is probably covered with growth. The cause was a changed alarm limit. An unknown person used the support access without permission.
+
+Timeline.
+2026-11-30 09:00. The harbor office wrote the approved alarm limit 1.5 metres for sensor 4, as on each Monday.
+2026-12-01 22:40:18. A message changed the alarm limit of sensor 4. The alarm limit was changed from 1.5 to 9.5. The message came through the gateway 192.0.2.40, and the sender had the client name support-7. The sensor stored the new limit.
+2026-12-02 03:10. Sensor 4 measured a height of 4.2 metres. It sent no warning, because 4.2 is below 9.5. The display in the harbor office showed 4.2 metres in green.
+2026-12-02 03:25. A workboat broke loose and was damaged. Nobody was hurt.
+2026-12-02 08:15. The sensor team found the changed limit in the recording. The harbor office wrote 1.5 again.
+
+Independent witness. A sensor of another owner and another maker is 2 kilometres away. It measured 4.1 metres at 03:10.
+
+What is known about the adversary. The identity and the purpose are not known. The gateway keeps no record of outside addresses. It is not known from which outside address the support session came. On 2026-12-02 Tolverne asked the internet provider and the supplier. The provider has not answered yet. The supplier does not know yet from where the session came.
+
+Other explanations that were examined.
+Growth on the sensor. A covered sensor measures too little. Sensor 4 measured 4.2 metres, and the other sensor measured 4.1. The report excludes growth.
+Ordinary maintenance with a wrong key. Between 1.5 and 9.5, only one key is different. But the supplier stated on 2026-12-03 that it had no order for this change and that none of its staff made it. Tolverne ordered no change, and no work was planned for this evening. The report excludes ordinary maintenance.
+
+Lessons and decisions of the company. Since 2026-12-03, a program compares the limit of each sensor every hour with a protected copy. If they are different, the sensor team gets an alert and writes the approved limit again. The protected copy is not on the message server. The next version of the message server gives each account only its own topics. The network team is asked to keep a record of outside addresses at the gateway. The head of operations owns the risk that remains: a false limit can stay for one hour.

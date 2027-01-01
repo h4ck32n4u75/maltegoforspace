@@ -1,0 +1,13 @@
+TLP:CLEAR
+Ossalind Remote Support, letter of 2026-12-08. SYNTHETIC: a hypothetical supplier for training. No fact here is real. All times are UTC.
+
+To: Hollinsclough Relay, Vantrell Orbit, Perrimund Deep Space.
+Subject: your questions about the address 203.0.113.90.
+
+You asked if this address belongs to us. Yes. It is the common exit address of our support service. All of our technicians reach all of our customers through it. The address is also in the records of each customer on each day with ordinary support.
+
+The address does not show which account was used, and it does not show who used it. We keep a record of the accounts inside our service. We are searching this record for the three sessions: 2026-11-30 06:09 to 06:15, 2026-12-04 13:58 to 14:06, and 2026-12-04 17:32 to 17:47. The search is not finished.
+
+We repeat our statement: we had no order for these three sessions, and none of our staff worked on them.
+
+Please do not block this address without a word to us. We could then not help you when you need help. Until the search is finished, we open a session only after a call from you.

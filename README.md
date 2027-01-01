@@ -242,6 +242,10 @@ The folder `scenarios/false-time/` has four hypothetical teams, on a ship, in an
 that lose the same clock in the same minute. It has eight simulated reports, a statement, a letter, a shared note, five graphs, and four
 packet captures. Each company has its own chain. The files contain no navigation signal.
 
+The folder `scenarios/five-companies/` has five hypothetical companies, one in each of the five environments. Each has an incident in the
+same week, and some of them use the same supplier. It has ten simulated reports, a statement, a letter, four connection logs, one file with
+these four logs together, ten graphs, and five packet captures. Each company has its own chain.
+
 To make a chain of your own, copy the folder `aa22-076-satcom`, edit `scenarios.yaml`, and run:
 
 ```bash
