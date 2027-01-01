@@ -1,0 +1,956 @@
+# Thornwick Launch, a hypothetical company for training. SYNTHETIC: nothing here is real.
+# An example for training.
+# Scope, objective: Range safety sees the state of the rocket with a correct age, and the countdown stops only for a true reason.
+# Scope, requirement: The range display server has the correct time, and the age of the telemetry is below the limit of 1.00 second.
+# In scope: The launch complex, the range with its two clocks, the radio link of the rocket, the GPS signal path and the remote maintenance connection, from the start of the countdown to the release of the display.
+# Out of scope: The person behind the maintenance session. Why: the adversary is not a part of the platform.
+# Out of scope: The flight safety system. Why: it has no connection to the range network or to the maintenance network, and the report says that it was not touched.
+# Out of scope: The flight of the rocket. Why: the rocket did not leave the pad.
+# Out of scope: The changes that the company decided after the incident. Why: they belong to Function 05.
+# Why these types (METEORSTORM taxonomy, version 3):
+# - SEG:LA:Launch:00: "Services and assets for primary launch operations, from land, water, or air." Reason: the pad, the rocket and the launch control room start the rocket.
+# - SEG:GR:Ground:00: "Services and assets on or under land for primary platform operations, where most control plane activity takes place." Reason: the range follows the rocket and protects the public. It is on land and does not start the rocket, so it is its own enclave beside Launch.
+# - SEG:LI:Link:02: "Services and assets enabling platform communications across signal paths." Reason: the report describes a connection between two sites, and not the equipment at one of them.
+# - SVC:CP:Control Plane:01: "Services for managing and orchestrating platform control functions." Reason: it gives the time by which the equipment works; it is not the product of the mission.
+# - SVC:CP:Control Plane:02: "Services for managing and orchestrating platform control functions." Reason: it shows the state that decides about the hold, so it is control.
+# - SVC:HY:Hybrid:00: "Services integrating both control and data plane functionalities." Reason: the same data are the product of the rocket and the input of the hold.
+# - AST:DA:Data:00: "Information generated, processed, or consumed by the platform." Reason: the setting is a stored value that a login can change; it runs nothing. The box is the Hardware Asset time server.
+# - AST:DA:Data:01: "Information generated, processed, or consumed by the platform." Reason: the account is a stored record that the web page reads to permit a login.
+# - AST:SI:Signal:02: "Communication channels and transmission frequencies." Reason: the report names the signal on the cable, and not the cable.
+# - AST:HY:Hybrid:00: "Composite elements combining multiple asset types." Reason: the rocket has hardware, software and radio in one element.
+
+scenarios:
+- name: Thornwick Launch countdown hold (training)
+  tlp: tlp:clear
+  pces:
+  - eten: PCE:TE:Terrestrial:00
+    short_name: Launch site
+    description: The land zone at the coast of Portugal, at latitude 38.0 and longitude -8.8, with the pad, the launch control room and the range; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: The launch site is on land at the coast of Portugal, at latitude 38.0 and longitude -8.8.
+      standing: Confirmed
+    segments:
+    - eten: SEG:LA:Launch:00
+      short_name: Launch complex
+      description: The enclave of services and assets that prepares and starts the rocket, with the pad and the launch control room.
+      sources:
+      - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+        url: ''
+        source: S1
+        passage: The rocket stands on the pad.
+        standing: Confirmed
+      - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+        url: ''
+        source: S1
+        passage: The countdown software runs in the launch control room.
+        standing: Confirmed
+      services:
+      - eten: SVC:CP:Control Plane:00
+        short_name: Countdown
+        description: The service that runs the countdown and its holds.
+        sources:
+        - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+          url: ''
+          source: S1
+          passage: The countdown service runs the countdown and its holds.
+          standing: Confirmed
+        assets:
+        - eten: AST:HW:Hardware:04
+          short_name: Countdown clock
+          description: The physical countdown clock on the wall of the launch control room, which is not connected to a network and gets its time by cable from clock A.
+          sources:
+          - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The countdown clock hangs on the wall of the launch control room and is not connected to a network.
+            standing: Confirmed
+          additional_parents:
+          - SVC:CP:Control Plane:01
+        - eten: AST:SW:Software:01
+          short_name: Countdown software
+          description: The software in the launch control room that holds the countdown by itself when the telemetry is stale.
+          sources:
+          - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: Above this limit, the display shows "TELEMETRY STALE", and the countdown software holds the countdown by itself.
+            standing: Confirmed
+      - eten: SVC:HY:Hybrid:00
+        short_name: Vehicle telemetry
+        description: The service that carries the data of the rocket from the radio signal to the display.
+        sources:
+        - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+          url: ''
+          source: S1
+          passage: The vehicle telemetry service carries the data of the rocket from the radio signal to the display.
+          standing: Confirmed
+        additional_parents:
+        - SEG:LI:Link:00
+        - SEG:GR:Ground:00
+        assets:
+        - eten: AST:HW:Hardware:00
+          short_name: Telemetry receiver
+          description: The physical telemetry receiver, 192.0.2.10, that receives the radio signal of the rocket and sends the data over the range network; it gets its time by cable from clock A.
+          sources:
+          - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The telemetry receiver (192.0.2.10) receives the radio signal of the rocket and sends the data over the range network to the range display server, in the packet format of IRIG 106, in UDP to port 6000.
+            standing: Confirmed
+          - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: It gives its time as an IRIG-B signal by cable to the telemetry receiver, the packet recorder and the countdown clock.
+            standing: Confirmed
+          additional_parents:
+          - SVC:CP:Control Plane:01
+        - eten: AST:SI:Signal:00
+          short_name: Telemetry radio signal
+          description: The transmitted radio signal that carries the telemetry of the rocket to the telemetry receiver.
+          sources:
+          - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The rocket sends its telemetry over a radio link to the telemetry receiver.
+            standing: Confirmed
+        - eten: AST:HY:Hybrid:00
+          short_name: Rocket THORNWICK LARK
+          description: The combined hardware, software and radio of the rocket THORNWICK LARK, which stands on the pad and sends its telemetry.
+          sources:
+          - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The rocket of this campaign is THORNWICK LARK.
+            standing: Confirmed
+          - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The rocket sends its telemetry over a radio link to the telemetry receiver.
+            standing: Confirmed
+    - eten: SEG:GR:Ground:00
+      short_name: Range
+      description: The enclave of services and assets on land that follows the rocket and protects the public.
+      sources:
+      - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+        url: ''
+        source: S1
+        passage: The range is the part of the site that follows the rocket and protects the public.
+        standing: Confirmed
+      services:
+      - eten: SVC:CP:Control Plane:01
+        short_name: Range timing
+        description: The service that gives the time to the equipment of the range.
+        sources:
+        - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+          url: ''
+          source: S1
+          passage: The range timing service gives the time to the equipment of the range.
+          standing: Confirmed
+        additional_parents:
+        - SEG:LI:Link:01
+        assets:
+        - eten: AST:HW:Hardware:02
+          short_name: Time server
+          description: The physical time server, 192.0.2.5 on the range network and 198.51.100.5 on the maintenance network, with its own GPS receiver, called clock B.
+          sources:
+          - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The time server (192.0.2.5) gives the time to the range display server.
+            standing: Confirmed
+          - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The time server has a second GPS receiver with its own antenna, called clock B.
+            standing: Confirmed
+          additional_parents:
+          - SVC:CP:Control Plane:03
+        - eten: AST:HW:Hardware:06
+          short_name: GPS clock A
+          description: The physical GPS clock A with its own antenna, which gives its time by cable to the telemetry receiver, the packet recorder and the countdown clock.
+          sources:
+          - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: GPS clock A has its own antenna.
+            standing: Confirmed
+        - eten: AST:DA:Data:00
+          short_name: Time source setting
+          description: The stored setting of the time server that has the value GPS, or the value manual with an offset in seconds.
+          sources:
+          - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The time source setting on this page has the value GPS or the value manual with an offset in seconds.
+            standing: Confirmed
+        - eten: AST:DA:Data:02
+          short_name: Record of the time messages
+          description: The stored log that Zeek writes on the packet recorder, one record for each NTP message, with the two addresses, the mode, the stratum, the reference ID and the transmit time.
+          sources:
+          - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The program Zeek on the packet recorder writes one record for each NTP message, with the time, the two addresses, the mode, the stratum, the reference ID and the transmit time.
+            standing: Confirmed
+        - eten: AST:DA:Data:04
+          short_name: Time server change record
+          description: The stored record of each change of a setting of the time server, with the time, the account, the old value and the new value.
+          sources:
+          - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The time server writes a record of each change of a setting, with the time, the account, the old value and the new value.
+            standing: Confirmed
+          additional_parents:
+          - SVC:CP:Control Plane:03
+        - eten: AST:DA:Data:05
+          short_name: Protected copy of the settings
+          description: The stored copy of the settings of the time server that Design and Engineering keeps protected.
+          sources:
+          - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: Design and Engineering designs the range network and keeps a protected copy of the settings of the time server.
+            standing: Confirmed
+        - eten: AST:SI:Signal:01
+          short_name: GPS signals
+          description: The transmitted GPS signals in L-band that arrive at the antennas of clock A and clock B.
+          sources:
+          - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The GPS signals arrive at the antennas of clock A and clock B in L-band.
+            standing: Confirmed
+        - eten: AST:SI:Signal:02
+          short_name: IRIG-B time signal
+          description: The transmitted time signal IRIG-B by cable from clock A to the telemetry receiver, the packet recorder and the countdown clock.
+          sources:
+          - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: It gives its time as an IRIG-B signal by cable to the telemetry receiver, the packet recorder and the countdown clock.
+            standing: Confirmed
+      - eten: SVC:CP:Control Plane:02
+        short_name: Range safety monitoring
+        description: The service that shows the state of the rocket to the range safety officer.
+        sources:
+        - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+          url: ''
+          source: S1
+          passage: The range safety monitoring service shows the state of the rocket to the range safety officer.
+          standing: Confirmed
+        assets:
+        - eten: AST:HW:Hardware:01
+          short_name: Range display server
+          description: The physical range display server, 192.0.2.20, that runs the telemetry display software and asks the time server for the time.
+          sources:
+          - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The range display server (192.0.2.20) runs the telemetry display software for the range safety officer.
+            standing: Confirmed
+          - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The range display server has no cable from clock A.
+            standing: Confirmed
+          additional_parents:
+          - SVC:HY:Hybrid:00
+          - SVC:CP:Control Plane:01
+        - eten: AST:HW:Hardware:03
+          short_name: Packet recorder
+          description: The physical packet recorder, 192.0.2.30, that records the traffic of the range network and gets its time by cable from clock A.
+          sources:
+          - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The packet recorder (192.0.2.30) is on the same network and records its traffic.
+            standing: Confirmed
+          additional_parents:
+          - SVC:CP:Control Plane:01
+        - eten: AST:SW:Software:00
+          short_name: Telemetry display software
+          description: The software on the range display server that calculates the age of the telemetry once each second and shows TELEMETRY STALE above 1.00 second.
+          sources:
+          - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: Once each second, the telemetry display software subtracts the time in the newest time packet from the time of the range display server.
+            standing: Confirmed
+          - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The limit is 1.00 second.
+            standing: Confirmed
+          additional_parents:
+          - SVC:HY:Hybrid:00
+    - eten: SEG:LI:Link:00
+      short_name: Radio link of the rocket
+      description: The enclave of the signal path that carries the telemetry of the rocket to the telemetry receiver.
+      sources:
+      - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+        url: ''
+        source: S1
+        passage: The rocket sends its telemetry over a radio link to the telemetry receiver.
+        standing: Confirmed
+    - eten: SEG:LI:Link:01
+      short_name: GPS signal path
+      description: The enclave of the signal path from the GPS satellites to the antennas of clock A and clock B, in L-band.
+      sources:
+      - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+        url: ''
+        source: S1
+        passage: The GPS signals arrive at the antennas of clock A and clock B in L-band.
+        standing: Confirmed
+      additional_parents:
+      - PCE:OR:Orbital:00
+    - eten: SEG:LI:Link:02
+      short_name: Remote maintenance connection
+      description: The enclave of the connection from the office of the maintenance company over the internet to the remote maintenance gateway.
+      sources:
+      - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+        url: ''
+        source: S1
+        passage: The remote maintenance connection goes from the office of Pellworth Timing Service over the internet to the remote maintenance gateway (198.51.100.60 on the maintenance network).
+        standing: Confirmed
+      additional_parents:
+      - PCE:TE:Terrestrial:01
+      services:
+      - eten: SVC:CP:Control Plane:03
+        short_name: Remote maintenance
+        description: The service that lets the maintenance company work on the equipment from a distance.
+        sources:
+        - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+          url: ''
+          source: S1
+          passage: The remote maintenance service lets the maintenance company work on the equipment from a distance.
+          standing: Confirmed
+        additional_parents:
+        - SEG:GR:Ground:00
+        assets:
+        - eten: AST:HW:Hardware:05
+          short_name: Maintenance gateway
+          description: The physical remote maintenance gateway, 198.51.100.60 on the maintenance network, through which the maintenance company reaches the equipment.
+          sources:
+          - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The remote maintenance connection goes from the office of Pellworth Timing Service over the internet to the remote maintenance gateway (198.51.100.60 on the maintenance network).
+            standing: Confirmed
+        - eten: AST:DA:Data:01
+          short_name: Maintenance account maint2
+          description: The stored account maint2 of the maintenance company, with a user name and a password, for the web page of the time server.
+          sources:
+          - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: A login with a user name and a password can change the setting.
+            standing: Confirmed
+          - title: 'S2: Thornwick Launch, incident report of 2026-12-28. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S2
+            passage: The adversary had a valid password of the account maint2.
+            standing: Confirmed
+        - eten: AST:DA:Data:03
+          short_name: Gateway session record
+          description: The stored record of each session on the remote maintenance gateway, with the start, the end, the account and the source address.
+          sources:
+          - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S1
+            passage: The remote maintenance gateway writes a record of each session, with the start, the end, the account and the source address.
+            standing: Confirmed
+  - eten: PCE:TE:Terrestrial:01
+    short_name: Maintenance company site
+    description: The land zone in Portugal, at latitude 39.6 and longitude -8.4, with the office from which Pellworth Timing Service, hypothetical, maintains the time equipment; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: The company Pellworth Timing Service, hypothetical, maintains the time equipment from its office on land in Portugal, at latitude 39.6 and longitude -8.4.
+      standing: Confirmed
+  - eten: PCE:OR:Orbital:00
+    short_name: Medium Earth orbit
+    description: The orbital zone in medium Earth orbit where the GPS satellites are, whose signals the launch site uses; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: The GPS satellites are in medium Earth orbit.
+      standing: Confirmed
+    segments:
+    - eten: SEG:SP:Space:00
+      short_name: GPS satellites
+      description: The enclave in orbit that sends the GPS signals; the company does not operate it.
+      sources:
+      - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+        url: ''
+        source: S1
+        passage: Thornwick Launch does not operate the GPS satellites. It uses their signals.
+        standing: Confirmed
+  analytics:
+  - eten: AN:THR:Threat:00
+    short_name: False change of the time source
+    description: |-
+      An unknown adversary used the maintenance gateway and a real account, maint2, and set the time server from GPS to manual, 2.5 seconds ahead. The clock of the range display server later took this time, good telemetry looked too old, and the countdown held by itself.
+
+      Actor: Unknown adversary. The identity, the purpose and the class are not known.
+
+      Capability: A valid password of the account maint2, a session on the remote maintenance gateway from the internet address 203.0.113.145, and a change on the web page of the time server. It is not known how the adversary got the password.
+
+      Lowest layer that the source resolves: S2 names the thing that was changed, the time source setting, with its old value and its new value. It is a data asset, below the time server. The countdown is where the effect was seen, and the display only used the time that it got.
+
+      Confidence: High for the event and the target, because the recording of the maintenance network and the change record of the time server show the same change. No confidence is given for the identity or the purpose of the adversary, because they are not known.
+
+      Excluded: A fault of the radio link. Gate: It is not adversary activity, and the receiver recorded a strong signal and no lost frame.
+
+      Excluded: A slow or damaged range network. Gate: It is not adversary activity. No message of the receiver is missing, and no time packet was late.
+
+      Excluded: A slow range display server. Gate: It is not adversary activity. The processor load was at most 12 percent, and the receive queue was empty.
+
+      Excluded: GPS jamming, false GPS signals or a broken antenna. Gate: The time server stopped using GPS because of the command, and its receiver stayed locked.
+
+      Excluded: An error of clock A. Gate: The countdown clock gets its time from clock A, and it was correct for the full morning.
+
+      Excluded: A leap second. Gate: None was announced, and the change was 2.5 seconds.
+
+      Excluded: A mistake of a colleague. Gate: The address does not belong to the maintenance company, the owner of the account was in the launch control room with no session open, all three people who can use the gateway were asked, and no work order existed.
+
+      Other threat, not in this chain: Use of the account maint2 by somebody who is not its owner, on AST:DA:Data:01. It needs its own ordinal.
+
+      Coverage: SEG:GR:Ground:00: covered; SEG:LI:Link:01: covered; SEG:LA:Launch:00: thin, the effect was the hold of the countdown, and no source states a threat against an element there; SEG:LI:Link:00: thin, the radio link was examined and excluded; SEG:LI:Link:02: thin, the connection was the way in; the threat is directed against the setting; SEG:SP:Space:00: thin, the company does not operate the GPS satellites, and no source states a threat against them
+
+      Standing in the sources: Confirmed
+
+      Source: S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.; S2: Thornwick Launch, incident report of 2026-12-28. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.
+    sources:
+    - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: The time source setting on this page has the value GPS or the value manual with an offset in seconds.
+      standing: Confirmed
+    - title: 'S2: Thornwick Launch, incident report of 2026-12-28. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The account maint2 changed the time source setting from GPS, offset 0.000 seconds, to manual, offset plus 2.500 seconds.
+      standing: Confirmed
+    - title: 'S2: Thornwick Launch, incident report of 2026-12-28. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: Good telemetry then looked too old, and the countdown held by itself.
+      standing: Confirmed
+    - title: 'S2: Thornwick Launch, incident report of 2026-12-28. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The identity and the purpose are not known.
+      standing: Confirmed
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:ATT:Attack Path:00
+    short_name: Gateway to display clock
+    description: |-
+      Entry: the adversary opens a session on the maintenance gateway with the account maint2, at 09:40:50. Pivot: from the gateway, the adversary changes the time source setting from GPS to manual, plus 2.5 seconds, at 09:41:20. Objective: the range display server takes the false time, at 09:56:33, and one second later the countdown holds by itself. The third waypoint is where the route lands. The adversary does not touch the display server, but must make it take the false time, and the next question of the display carries that time.
+
+      Confidence: High, because the incident report states each step of the path with its time.
+
+      Waypoints: AST:HW:Hardware:05, then AST:DA:Data:00, then AST:HW:Hardware:01
+
+      Observable:
+      AST:HW:Hardware:05: A session must open here. It comes from an address that does not belong to the maintenance company, on a day when all changes are frozen.
+      AST:DA:Data:00: The value must change, from GPS to manual with an offset. After that, each answer of the time server has the reference ID LOCL.
+      AST:HW:Hardware:01: The display must take the false time. Its next question carries a time that is 2.5 seconds ahead of the recorder.
+
+      Records and signals:
+      RDS:00 | Gateway session record with start, end, account and source address | element: AST:HW:Hardware:05 | unassessed | owner: Security Operations
+      RDS:01 | Change record of the time server with account, old value and new value | element: AST:DA:Data:00 | unassessed | owner: Design and Engineering
+      RDS:02 | Record of the time messages (Zeek ntp.log) | element: AST:HW:Hardware:01 | unassessed | owner: Security Operations
+      RSS: empty list
+
+      Standing in the sources: Confirmed
+
+      Source: S2: Thornwick Launch, incident report of 2026-12-28. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.
+    sources:
+    - title: 'S2: Thornwick Launch, incident report of 2026-12-28. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The account maint2 changed the time source setting from GPS, offset 0.000 seconds, to manual, offset plus 2.500 seconds.
+      standing: Confirmed
+    - title: 'S2: Thornwick Launch, incident report of 2026-12-28. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The clock of the range display server moved 2.5 seconds ahead.
+      standing: Confirmed
+    - title: 'S2: Thornwick Launch, incident report of 2026-12-28. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The remote maintenance gateway opened a session for the account maint2 from the internet address 203.0.113.145.
+      standing: Confirmed
+      about: AST:HW:Hardware:05
+    - title: 'S2: Thornwick Launch, incident report of 2026-12-28. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: All changes were frozen for launch day, and no work order existed.
+      standing: Confirmed
+      about: AST:HW:Hardware:05
+    - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: When the value is manual, the time server uses its own internal clock with the offset, and each NTP answer has the reference ID LOCL.
+      standing: Confirmed
+      about: AST:DA:Data:00
+    - title: 'S2: Thornwick Launch, incident report of 2026-12-28. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The account maint2 changed the time source setting from GPS, offset 0.000 seconds, to manual, offset plus 2.500 seconds.
+      standing: Confirmed
+      about: AST:DA:Data:00
+    - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: It asks the time server for the time over the network with NTP, one question every 64 seconds, and it shows its own time in each question.
+      standing: Confirmed
+      about: AST:HW:Hardware:01
+    - title: 'S2: Thornwick Launch, incident report of 2026-12-28. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The clock of the range display server moved 2.5 seconds ahead.
+      standing: Confirmed
+      about: AST:HW:Hardware:01
+    - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: The remote maintenance gateway writes a record of each session, with the start, the end, the account and the source address.
+      standing: Confirmed
+      about: AST:HW:Hardware:05
+    - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: Security Operations owns the records of Zeek and of the gateway.
+      standing: Confirmed
+      about: AST:HW:Hardware:05
+    - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: The time server writes a record of each change of a setting, with the time, the account, the old value and the new value.
+      standing: Confirmed
+      about: AST:DA:Data:00
+    - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: Design and Engineering owns the record of the time server.
+      standing: Confirmed
+      about: AST:DA:Data:00
+    - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: The program Zeek on the packet recorder writes one record for each NTP message, with the time, the two addresses, the mode, the stratum, the reference ID and the transmit time.
+      standing: Confirmed
+      about: AST:HW:Hardware:01
+    - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: Security Operations owns the records of Zeek and of the gateway.
+      standing: Confirmed
+      about: AST:HW:Hardware:01
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:DET:Detection Signature:00
+    short_name: Time server left GPS
+    description: |-
+      Gives an alert for every answer from the time server whose reference ID is not GPS. The rule covers AN:THR:Threat:00 and AN:ATT:Attack Path:00. In the incident, the first answer of that kind came at 09:41:37, almost fifteen minutes before the countdown held at 09:56:34. The rule is a proposal and not operational.
+
+      Details: Known benign causes: an engineer services the antenna, the time server loses GPS by itself, or a planned change with a work order. The index name and the field names are proposals: check the mapping on the real log before use. Zeek writes GPS with an empty byte at the end, so the query compares the beginning of the text. Known limits: This time server names its real source. If an adversary moves the time and leaves the reference ID GPS in place, the rule stays silent. Second check for that case, not in this rule: compare the time server with clock A, and give an alert when they differ. The rule does not see who made the change, and it does not see a time server with a different address. It is silent when the log is not written. State of the source 'Record of the time messages (Zeek ntp.log)' in Function 03: unassessed. Owner: Security Operations. Tested on synthetic logs in Elasticsearch 9.5.9: 5 result(s) on 5 log rows that must give an alert, none on 5 normal log rows. No real log was used.
+
+      Standing in the sources: Confirmed
+
+      Source: S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.; S2: Thornwick Launch, incident report of 2026-12-28. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.
+    sources:
+    - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: When the value is manual, the time server uses its own internal clock with the offset, and each NTP answer has the reference ID LOCL.
+      standing: Confirmed
+    - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: The program Zeek on the packet recorder writes one record for each NTP message, with the time, the two addresses, the mode, the stratum, the reference ID and the transmit time.
+      standing: Confirmed
+    - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: The launch team holds the countdown.
+      standing: Confirmed
+    - title: 'S2: Thornwick Launch, incident report of 2026-12-28. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The account maint2 changed the time source setting from GPS, offset 0.000 seconds, to manual, offset plus 2.500 seconds.
+      standing: Confirmed
+    - title: 'S2: Thornwick Launch, incident report of 2026-12-28. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: An alarm that reads only the reference ID does not see a wrong time that still has the reference ID GPS.
+      standing: Confirmed
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TDM
+    source: synthetic
+    rule:
+      name: Time server left GPS
+      format: RootA with Elastic ES|QL
+      severity: high
+      text: |
+        name: Time server left GPS
+        details: 'Known benign causes: an engineer services the antenna, the time server loses GPS by itself, or a planned change with a work order. The index name and the field names are proposals: check the mapping on the real log before use. Zeek writes GPS with an empty byte at the end, so the query compares the beginning of the text. Known limits: This time server names its real source. If an adversary moves the time and leaves the reference ID GPS in place, the rule stays silent. Second check for that case, not in this rule: compare the time server with clock A, and give an alert when they differ. The rule does not see who made the change, and it does not see a time server with a different address. It is silent when the log is not written. State of the source ''Record of the time messages (Zeek ntp.log)'' in Function 03: unassessed. Owner: Security Operations. Tested on synthetic logs in Elasticsearch 9.5.9: 5 result(s) on 5 log rows that must give an alert, none on 5 normal log rows. No real log was used.'
+        author: Proposed, not reviewed
+        severity: high
+        type: alert
+        class: behavioral
+        date: '2026-12-31'
+        detection:
+          language: elastic-esql-query
+          body: FROM thornwick-zeek-ntp | WHERE destination.ip == "192.0.2.5" AND zeek.ntp.mode == 4 AND (zeek.ntp.ref_id IS NULL OR NOT STARTS_WITH(zeek.ntp.ref_id, "GPS")) | KEEP @timestamp, source.ip, destination.ip, zeek.ntp.mode, zeek.ntp.stratum, zeek.ntp.ref_id, zeek.ntp.xmt_time
+        logsource:
+          product: Zeek on the packet recorder
+          service: ntp.log
+          audit:
+            source: Record of the time messages (Zeek ntp.log)
+        references:
+        - AN:THR:Threat:00
+        - AN:ATT:Attack Path:00
+        - 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+        - 'S2: Thornwick Launch, incident report of 2026-12-28. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+        tags: meteorstorm
+        version: '1.0'
+        meteorstorm:
+          pce: PCE:TE:Terrestrial:00
+          seg: SEG:GR:Ground:00
+          svc: SVC:CP:Control Plane:01
+          ast: AST:DA:Data:00
+          playbook: PB-00
+          an:
+            eten: AN:DET:Detection Signature:00
+            tdm: AST:DA:Data:00
+      test:
+        good: true
+        text: 'Tested on synthetic logs in Elasticsearch 9.5.9: 5 result(s) on 5 log rows that must give an alert, none on 5 normal log rows. No real log was used.'
+        synthetic: true
+        fields:
+        - name: '@timestamp'
+          type: date
+        - name: source.ip
+          type: ip
+        - name: destination.ip
+          type: ip
+        - name: zeek.ntp.mode
+          type: long
+        - name: zeek.ntp.stratum
+          type: long
+        - name: zeek.ntp.ref_id
+          type: keyword
+        - name: zeek.ntp.xmt_time
+          type: date
+        alert:
+        - row: '{"@timestamp": "2026-12-28T09:41:37.000Z", "source.ip": "192.0.2.20", "destination.ip": "192.0.2.5", "zeek.ntp.mode": 4, "zeek.ntp.stratum": 1, "zeek.ntp.ref_id": "LOCL", "zeek.ntp.xmt_time": "2026-12-28T09:41:39.500Z"}'
+          count: 3
+          step_seconds: 64
+        - row: '{"@timestamp": "2026-12-27T10:00:00Z", "source.ip": "192.0.2.20", "destination.ip": "192.0.2.5", "zeek.ntp.mode": 4, "zeek.ntp.stratum": 1, "zeek.ntp.ref_id": null, "zeek.ntp.xmt_time": "2026-12-27T10:00:00Z"}'
+          count: 1
+          step_seconds: 0
+        - row: '{"@timestamp": "2026-12-27T10:01:04Z", "source.ip": "192.0.2.20", "destination.ip": "192.0.2.5", "zeek.ntp.mode": 4, "zeek.ntp.stratum": 2, "zeek.ntp.ref_id": "192.0.2.6", "zeek.ntp.xmt_time": "2026-12-27T10:01:04Z"}'
+          count: 1
+          step_seconds: 0
+        normal:
+        - row: '{"@timestamp": "2026-12-28T09:39:29Z", "source.ip": "192.0.2.20", "destination.ip": "192.0.2.5", "zeek.ntp.mode": 4, "zeek.ntp.stratum": 1, "zeek.ntp.ref_id": "GPS\\x00", "zeek.ntp.xmt_time": "2026-12-28T09:39:29Z"}'
+          count: 2
+          step_seconds: 64
+        - row: '{"@timestamp": "2026-12-28T09:41:37Z", "source.ip": "192.0.2.20", "destination.ip": "192.0.2.5", "zeek.ntp.mode": 3, "zeek.ntp.stratum": 2, "zeek.ntp.ref_id": "192.0.2.5", "zeek.ntp.xmt_time": "2026-12-28T09:41:37Z"}'
+          count: 1
+          step_seconds: 0
+        - row: '{"@timestamp": "2026-12-27T10:00:00Z", "source.ip": "192.0.2.20", "destination.ip": "192.0.2.5", "zeek.ntp.mode": 4, "zeek.ntp.stratum": 1, "zeek.ntp.ref_id": "GPS", "zeek.ntp.xmt_time": "2026-12-27T10:00:00Z"}'
+          count: 1
+          step_seconds: 0
+        - row: '{"@timestamp": "2026-12-27T10:02:00Z", "source.ip": "192.0.2.20", "destination.ip": "192.0.2.99", "zeek.ntp.mode": 4, "zeek.ntp.stratum": 1, "zeek.ntp.ref_id": "LOCL", "zeek.ntp.xmt_time": "2026-12-27T10:02:00Z"}'
+          count: 1
+          step_seconds: 0
+    playbook:
+      name: Time server left GPS
+      steps: |-
+        ACT:00. assess, Security Operations: Compare the time server with the countdown clock on the wall of the launch control room. Use the time server and not the display, because for fifteen minutes the display still looks correct.
+        ACT:01. assess, Security Operations: Read the time source setting and the change record of the time server: which account changed it, when, and is there a work order?
+        ACT:02. assess, Satellite Operations: Compare the clock of the range display server with the countdown clock: has it moved, or does it still have the correct time?
+        ACT:03. contain, Satellite Operations: Hold the countdown. The launch team does this.
+        ACT:04. contain, Security Operations: Close the session on the maintenance gateway and disconnect the gateway.
+        ACT:05. contain, Security Operations: Block the account that made the change.
+        ACT:06. contain, Security Operations: If the clock of the display has not moved, copy the change record and set the source back to GPS now. There are only a few minutes. The clock of the display then does not move.
+        ACT:07. contain, Satellite Operations: If the clock of the display has moved, nobody changes it before Security Operations has copied the records.
+        ACT:08. recover, Security Operations: Copy the log of the time server, the session record of the gateway and the record of the time messages, because they are evidence.
+        ACT:09. recover, Security Operations: If the source is not on GPS yet, set it back to GPS now, compare the setting with the protected copy, and wait for an answer that says GPS.
+        ACT:10. recover, Satellite Operations: After Security Operations agrees, restart the time program of the range display server. Without the restart, the display can wait another fifteen minutes. It is not available for two minutes.
+        ACT:11. recover, Satellite Operations: Compare the display with the countdown clock again. The range safety officer decides when the display can be trusted.
+        ACT:12. report, Security Operations: Security Operations starts the clock when the company becomes aware of a significant incident: an early warning within 24 hours, an incident notification within 72 hours and a final report within one month. The Mission Lead approves each text before it is sent.
+      owner: Mission Lead
+      text: |
+        playbook: PB-00
+        name: Time server left GPS
+        covers: AN:DET:Detection Signature:00
+        tdm: AST:DA:Data:00
+        trigger: 'AN:DET:Detection Signature:00 on AST:DA:Data:00. It fires for each answer of the time server with a reference ID that is not GPS. Confidence: medium. One answer without GPS can be a service of the antenna. High confidence needs the comparison with the countdown clock, and that takes time. The first actions change nothing on the rocket.'
+        roles:
+          accountable: Mission Lead
+          cyber: Security Operations
+          space: Satellite Operations
+        actions:
+        - id: ACT:00
+          stage: assess
+          domain: cyber
+          action: Compare the time server with the countdown clock on the wall of the launch control room. Use the time server and not the display, because for fifteen minutes the display still looks correct.
+          element: AST:HW:Hardware:02
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:01
+          stage: assess
+          domain: cyber
+          action: 'Read the time source setting and the change record of the time server: which account changed it, when, and is there a work order?'
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:02
+          stage: assess
+          domain: space
+          action: 'Compare the clock of the range display server with the countdown clock: has it moved, or does it still have the correct time?'
+          element: AST:HW:Hardware:01
+          why: 'Space: it checks if a display of the mission can be trusted. The launch team has the role Satellite Operations (S1).'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:03
+          stage: contain
+          domain: space
+          action: Hold the countdown. The launch team does this.
+          element: SVC:CP:Control Plane:00
+          why: 'Space: it changes the state of the mission. The launch team has the role Satellite Operations (S1).'
+          reversibility: disruptive
+          level: collaborative
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c:
+            - Security Operations
+            i: []
+        - id: ACT:04
+          stage: contain
+          domain: cyber
+          action: Close the session on the maintenance gateway and disconnect the gateway.
+          element: AST:HW:Hardware:05
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:05
+          stage: contain
+          domain: cyber
+          action: Block the account that made the change.
+          element: AST:DA:Data:01
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:06
+          stage: contain
+          domain: cyber
+          action: If the clock of the display has not moved, copy the change record and set the source back to GPS now. There are only a few minutes. The clock of the display then does not move.
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:07
+          stage: contain
+          domain: space
+          action: If the clock of the display has moved, nobody changes it before Security Operations has copied the records.
+          element: AST:HW:Hardware:01
+          why: 'Space: it changes the state of the mission. The launch team has the role Satellite Operations (S1).'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:08
+          stage: recover
+          domain: cyber
+          action: Copy the log of the time server, the session record of the gateway and the record of the time messages, because they are evidence.
+          element: AST:DA:Data:04
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:09
+          stage: recover
+          domain: cyber
+          action: If the source is not on GPS yet, set it back to GPS now, compare the setting with the protected copy, and wait for an answer that says GPS.
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:10
+          stage: recover
+          domain: space
+          action: After Security Operations agrees, restart the time program of the range display server. Without the restart, the display can wait another fifteen minutes. It is not available for two minutes.
+          element: AST:HW:Hardware:01
+          why: 'Space: it changes the state of the mission. The launch team has the role Satellite Operations (S1).'
+          reversibility: disruptive
+          level: collaborative
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c:
+            - Security Operations
+            i: []
+        - id: ACT:11
+          stage: recover
+          domain: space
+          action: Compare the display with the countdown clock again. The range safety officer decides when the display can be trusted.
+          element: AST:HW:Hardware:01
+          why: 'Space: it changes the state of the mission. The launch team has the role Satellite Operations (S1).'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:12
+          stage: report
+          domain: cyber
+          action: 'Security Operations starts the clock when the company becomes aware of a significant incident: an early warning within 24 hours, an incident notification within 72 hours and a final report within one month. The Mission Lead approves each text before it is sent.'
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+  - eten: AN:RES:Resilience Measure:00
+    short_name: Setting only at the time server
+    description: |-
+      In the next build, nobody can change the time source setting from the network. A change needs a person at the time server and a second person who agrees. The range display server also gets the time of clock A by cable, so a false setting no longer moves its clock. An alarm shows a difference between clock A and clock B.
+
+      Counters: AN:THR:Threat:00, AN:ATT:Attack Path:00
+
+      Recurrence: AST:DA:Data:00 5, AST:HW:Hardware:01 2, AST:HW:Hardware:05 2. Counted in this chain only: the targets of the threat, the path and the detection, the waypoints, and the elements of the RDS and RSS.
+
+      Goal: Adapt. The measure changes the platform so that the same path does not work twice. Anticipate is rejected as the goal, because the gateway that is switched off removes the opportunity only during a countdown. Withstand is rejected, because the countdown held. Recover is rejected, because it acts only afterwards.
+
+      Lifecycle: reachable
+
+      Cadence: phased
+
+      Satellite Operations: The launch team switches the maintenance gateway off before each countdown and checks this on the checklist, and compares the time server with the countdown clock before each countdown.
+
+      Satellite Design and Engineering: Design and Engineering builds the change at the time server with two persons, the cable of clock A to the range display server and the alarm for a difference between the two clocks.
+
+      Compensating control: on AST:HW:Hardware:05: the maintenance gateway is switched off before a countdown starts and stays off until it ends, since 2026-12-29.
+
+      Compensating control: on AST:HW:Hardware:02: the launch team compares the time server with the countdown clock before each countdown, since 2026-12-29.
+
+      Residual risk: Until the next build, somebody with a password can still change the setting before a countdown starts, or from inside the site. Owner: Mission Lead (proposed). Closed when: the next build of the range is in operation.
+
+      Residual risk: Later, the receiver, the recorder and the display all depend on clock A. Owner: Design and Engineering (proposed). Closed when: the alarm for a difference between clock A and clock B is in operation.
+
+      Residual risk: Nobody knows how the adversary got the account of the maintenance company. Owner: Security Operations (proposed). Closed when: the way is found, or the account is replaced by one with a second factor.
+
+      Standing in the sources: Confirmed
+
+      Source: S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.; S2: Thornwick Launch, incident report of 2026-12-28. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.
+    sources:
+    - title: 'S1: Thornwick Launch, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S1
+      passage: Design and Engineering designs the range network and keeps a protected copy of the settings of the time server.
+      standing: Confirmed
+    - title: 'S2: Thornwick Launch, incident report of 2026-12-28. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The time source setting can then be changed only at the time server itself and with a second person.
+      standing: Confirmed
+    - title: 'S2: Thornwick Launch, incident report of 2026-12-28. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The range display server gets the time of clock A by cable, so the time server alone cannot move its clock.
+      standing: Confirmed
+    - title: 'S2: Thornwick Launch, incident report of 2026-12-28. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: Since 2026-12-29 the remote maintenance gateway is switched off before each countdown starts and stays off until it ends, and the launch team checks this on the checklist.
+      standing: Confirmed
+    - title: 'S2: Thornwick Launch, incident report of 2026-12-28. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: It is not known how the adversary got it.
+      standing: Confirmed
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TRE
+    source: synthetic

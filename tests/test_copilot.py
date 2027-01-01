@@ -26,7 +26,7 @@ def fake(monkeypatch):
     SERVER.script = None
     SERVER.show = {"capabilities": ["completion", "tools"], "model_info": {"x.context_length": 32768}}
     monkeypatch.setattr(keystore, "get", lambda n: "" if n == "model-compatible" else pytest.fail(f"the key {n} was read"))
-    settings.write("model", provider="", tokens=100000)
+    settings.write("model", provider="", tokens=100000, roles={})
     for p in proposals.waiting():
         proposals.close(p["id"], [])
     live.GRAPHS.clear()
