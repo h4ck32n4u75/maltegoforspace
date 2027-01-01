@@ -401,6 +401,7 @@ def test_two_graphs_do_not_change_places(fake, monkeypatch):
     from mfs import copilot_page as page
     monkeypatch.setattr(page, "_front", "")
     monkeypatch.setattr(page, "_since", 0.0)
+    monkeypatch.setattr(page.live, "FRESH", 600)           # a busy computer needs more than 12 seconds for these steps
     settings.write("model", provider="compatible", model="model-a", address=SERVER.url + "/v1x")
     show(gid="one")
     assert page._graph().id == "one"

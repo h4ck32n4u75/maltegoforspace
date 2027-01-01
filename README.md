@@ -235,6 +235,9 @@ and statements, one shared note, four graphs, and three packet captures. Each co
 The folder `scenarios/veskerfell/` has a hypothetical deep space mission. The probe deletes a picture, because a false confirmation says
 that the picture arrived. It has two simulated reports, three graphs, two packet captures, and a reader for Wireshark.
 
+The folder `scenarios/hexwarrin/` has a hypothetical satellite operator. Its satellite moves out of the way of an object, and the supplier
+says that it sent no warning. It has two simulated reports, three graphs, and two packet captures.
+
 To make a chain of your own, copy the folder `aa22-076-satcom`, edit `scenarios.yaml`, and run:
 
 ```bash

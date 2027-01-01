@@ -1,0 +1,512 @@
+# Hexwarrin Imaging false collision warning (training). SYNTHETIC: a hypothetical company for training. No fact here is real.
+# An example for training.
+# One root is one chain.
+# Why these types (taxonomy, version 3):
+# - SVC:CP:Control Plane:00: "Services for managing and orchestrating platform control functions." Reason: it "moves a satellite when necessary", so it controls the platform and does not deliver the product.
+# - AST:DA:Data:00: "Information generated, processed, or consumed by the platform." Reason: the messages are information that the platform consumes. The program that checks them has an element of its own.
+# - AST:SW:Software:00: "Applications and logic executing operational tasks." Reason: the report describes what the intake checks and writes, and no hardware for it.
+# - AST:HW:Hardware:00: "Physical components supporting platform operations." Reason: the report calls it a server with an inner side; it names no program on it.
+# - AST:SI:Signal:01: "Communication channels and transmission frequencies." Reason: the time of the first signal is measured on the radio signal, and not in the data that it carries.
+# Left out, with the reason:
+# - the storm: weather has no actor and is not a zone. It gets no element.
+# - OBJECT 90012: Hexwarrin does not operate it. It gets no element.
+# - the computers of the supplier: the report describes only its messages.
+# - the antenna of the station: report 1 does not name one.
+
+scenarios:
+- name: Hexwarrin Imaging false collision warning (training)
+  tlp: tlp:clear
+  pces:
+  - eten: PCE:OR:Orbital:00
+    short_name: Orbit at 620 kilometers
+    description: The orbital zone around the Earth at a height of about 620 kilometers, where the three satellites operate; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Hexwarrin Imaging, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was in the night of 2026-12-28.'
+      url: ''
+      source: S1
+      passage: The satellites are in orbit around the Earth, at a height of about 620 kilometers.
+      standing: Confirmed
+    segments:
+    - eten: SEG:SP:Space:00
+      short_name: Satellite enclave
+      description: The enclave of services and assets of the three Earth observation satellites in orbit.
+      sources:
+      - title: 'S1: Hexwarrin Imaging, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was in the night of 2026-12-28.'
+        url: ''
+        source: S1
+        passage: Hexwarrin Imaging operates three Earth observation satellites, HEXWARRIN-1, HEXWARRIN-2 and HEXWARRIN-3.
+        standing: Confirmed
+      services:
+      - eten: SVC:DP:Data Plane:00
+        short_name: Pictures
+        description: The service that delivers the pictures to customers.
+        sources:
+        - title: 'S1: Hexwarrin Imaging, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was in the night of 2026-12-28.'
+          url: ''
+          source: S1
+          passage: The picture service delivers the pictures.
+          standing: Confirmed
+        additional_parents:
+        - SEG:LI:Link:00
+        - SEG:GR:Ground:01
+        - SEG:GR:Ground:00
+        assets:
+        - eten: AST:HW:Hardware:02
+          short_name: Satellites
+          description: The physical satellites HEXWARRIN-1, HEXWARRIN-2 and HEXWARRIN-3, which take pictures for customers.
+          sources:
+          - title: 'S1: Hexwarrin Imaging, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was in the night of 2026-12-28.'
+            url: ''
+            source: S1
+            passage: They take pictures for customers.
+            standing: Confirmed
+          additional_parents:
+          - SVC:CP:Control Plane:01
+    - eten: SEG:LI:Link:00
+      short_name: Radio link
+      description: The enclave of the radio path between the ground station and the satellites.
+      sources:
+      - title: 'S1: Hexwarrin Imaging, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was in the night of 2026-12-28.'
+        url: ''
+        source: S1
+        passage: The radio link connects the ground station and the satellites.
+        standing: Confirmed
+      additional_parents:
+      - PCE:TE:Terrestrial:01
+  - eten: PCE:TE:Terrestrial:00
+    short_name: Land of mission control
+    description: The land zone with the building of Hexwarrin; the place is invented and is not given, and the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Hexwarrin Imaging, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was in the night of 2026-12-28.'
+      url: ''
+      source: S1
+      passage: Mission control is on land, in a building of Hexwarrin.
+      standing: Confirmed
+    segments:
+    - eten: SEG:GR:Ground:00
+      short_name: Mission control enclave
+      description: The enclave of services and assets on land that receives the warnings and plans the burns.
+      sources:
+      - title: 'S1: Hexwarrin Imaging, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was in the night of 2026-12-28.'
+        url: ''
+        source: S1
+        passage: Mission control is on land, in a building of Hexwarrin.
+        standing: Confirmed
+      services:
+      - eten: SVC:CP:Control Plane:00
+        short_name: Collision avoidance
+        description: The service that receives collision warnings and moves a satellite when necessary.
+        sources:
+        - title: 'S1: Hexwarrin Imaging, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was in the night of 2026-12-28.'
+          url: ''
+          source: S1
+          passage: The collision avoidance service receives warnings and moves a satellite when necessary.
+          standing: Confirmed
+        - title: 'S1: Hexwarrin Imaging, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was in the night of 2026-12-28.'
+          url: ''
+          source: S1
+          passage: It uses the intake, the planning software, the command link and the thruster.
+          standing: Confirmed
+        additional_parents:
+        - SEG:LI:Link:01
+        - SEG:GR:Ground:01
+        - SEG:LI:Link:00
+        - SEG:SP:Space:00
+        assets:
+        - eten: AST:DA:Data:00
+          short_name: Collision warnings
+          description: The transmitted Conjunction Data Messages of the supplier, which the warning intake checks and passes on.
+          sources:
+          - title: 'S1: Hexwarrin Imaging, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was in the night of 2026-12-28.'
+            url: ''
+            source: S1
+            passage: When two objects come too close, it sends a warning, the Conjunction Data Message.
+            standing: Confirmed
+          - title: 'S2: Hexwarrin Imaging, incident report of 2026-12-29. SYNTHETIC: a hypothetical incident for training. No fact here is real, and the storm in this report is invented too. All times are UTC.'
+            url: ''
+            source: S2
+            passage: The adversary put a false message among the collision warnings, and nothing else was touched.
+            standing: Confirmed
+        - eten: AST:SW:Software:00
+          short_name: Warning intake
+          description: The intake program, address 192.0.2.40, that checks one thing, the secret key of the supplier, and writes the intake log.
+          sources:
+          - title: 'S1: Hexwarrin Imaging, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was in the night of 2026-12-28.'
+            url: ''
+            source: S1
+            passage: 'The warning intake checks one thing: the secret key of the supplier.'
+            standing: Confirmed
+          - title: 'S1: Hexwarrin Imaging, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was in the night of 2026-12-28.'
+            url: ''
+            source: S1
+            passage: 'Warning intake: 192.0.2.40.'
+            standing: Confirmed
+        - eten: AST:SW:Software:01
+          short_name: Planning software
+          description: The planning software, address 192.0.2.30, that decides if a satellite must move, plans a burn above a probability of 1 in 10,000, and sends the command.
+          sources:
+          - title: 'S1: Hexwarrin Imaging, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was in the night of 2026-12-28.'
+            url: ''
+            source: S1
+            passage: The planning software decides if a satellite must move.
+            standing: Confirmed
+          - title: 'S1: Hexwarrin Imaging, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was in the night of 2026-12-28.'
+            url: ''
+            source: S1
+            passage: Its limit is a probability of collision of 1 in 10,000.
+            standing: Confirmed
+        - eten: AST:HW:Hardware:00
+          short_name: Web server
+          description: The physical web server, inner address 192.0.2.41, that receives the warning from the internet, writes the address of the sender into it and passes it to the intake.
+          sources:
+          - title: 'S1: Hexwarrin Imaging, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was in the night of 2026-12-28.'
+            url: ''
+            source: S1
+            passage: The web server of Hexwarrin receives the warning from the internet, ends the encryption and passes the message to the warning intake.
+            standing: Confirmed
+        - eten: AST:HW:Hardware:01
+          short_name: Thruster
+          description: The physical thruster of each satellite, which counts its starts and seconds.
+          sources:
+          - title: 'S1: Hexwarrin Imaging, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was in the night of 2026-12-28.'
+            url: ''
+            source: S1
+            passage: Each satellite has a thruster and counts its starts and seconds.
+            standing: Confirmed
+        - eten: AST:SI:Signal:00
+          short_name: Command signal
+          description: The transmitted radio signal with the commands from the ground station to a satellite.
+          sources:
+          - title: 'S1: Hexwarrin Imaging, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was in the night of 2026-12-28.'
+            url: ''
+            source: S1
+            passage: It sends commands and receives data.
+            standing: Confirmed
+          additional_parents:
+          - SVC:CP:Control Plane:01
+      - eten: SVC:CP:Control Plane:01
+        short_name: Satellite control
+        description: The service that sends commands and receives the state of the satellites.
+        sources:
+        - title: 'S1: Hexwarrin Imaging, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was in the night of 2026-12-28.'
+          url: ''
+          source: S1
+          passage: The satellite control service sends commands and receives the state of the satellites.
+          standing: Confirmed
+        additional_parents:
+        - SEG:GR:Ground:01
+        - SEG:LI:Link:00
+        - SEG:SP:Space:00
+        assets:
+        - eten: AST:HW:Hardware:03
+          short_name: Position receiver
+          description: The physical receiver on board that measures the position of the satellite.
+          sources:
+          - title: 'S1: Hexwarrin Imaging, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was in the night of 2026-12-28.'
+            url: ''
+            source: S1
+            passage: A receiver on board measures the position.
+            standing: Confirmed
+        - eten: AST:SI:Signal:01
+          short_name: Telemetry signal
+          description: The transmitted radio signal of a satellite, whose first moment the ground station measures in each pass.
+          sources:
+          - title: 'S1: Hexwarrin Imaging, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was in the night of 2026-12-28.'
+            url: ''
+            source: S1
+            passage: It measures the time of the first signal of the satellite in each pass and compares it with the predicted time.
+            standing: Confirmed
+          additional_parents:
+          - SVC:DP:Data Plane:00
+    - eten: SEG:LI:Link:01
+      short_name: Connection to the supplier
+      description: The enclave of the internet connection over which the collision warnings of the supplier arrive.
+      sources:
+      - title: 'S1: Hexwarrin Imaging, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was in the night of 2026-12-28.'
+        url: ''
+        source: S1
+        passage: The connection to the supplier goes over the internet.
+        standing: Confirmed
+  - eten: PCE:TE:Terrestrial:01
+    short_name: Land of the ground station
+    description: The land zone in a different place, with the ground station; the place is invented and is not given, and the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Hexwarrin Imaging, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was in the night of 2026-12-28.'
+      url: ''
+      source: S1
+      passage: The ground station is on land in a different place.
+      standing: Confirmed
+    segments:
+    - eten: SEG:GR:Ground:01
+      short_name: Ground station enclave
+      description: The enclave of services and assets of the ground station, which sees a satellite for some minutes in each pass.
+      sources:
+      - title: 'S1: Hexwarrin Imaging, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was in the night of 2026-12-28.'
+        url: ''
+        source: S1
+        passage: The station sees a satellite for some minutes in each pass.
+        standing: Confirmed
+  analytics:
+  - eten: AN:THR:Threat:00
+    short_name: False collision warning
+    description: 'An unknown adversary sends a false collision warning with the key of the supplier, and the company believes it. Target: AST:DA:Data:00 Collision warnings, because the adversary put a false message among the collision warnings, and nothing else was touched. Assessed capability: possession of the secret key of the supplier, and knowledge of the form of a Conjunction Data Message. Effect: HEXWARRIN-2 fired its thruster for 10 seconds on 2026-12-28 at 23:50:00 and moved without a true reason. Confidence: High for the event and for the target, because the capture of the intake shows the message and the supplier, a different company, confirms that it did not send it. No confidence is given for the identity or the purpose of the adversary: they are not known. Excluded: the geomagnetic storm. Gate: it has no actor; it is context. Excluded: OBJECT 90012. Gate: its owner did nothing, and it was about 4,980 kilometers away. Excluded: a person at mission control. Gate: no stranger
+      was logged in, and the station sent no other command. Excluded: a fault of the planning software. Gate: it is not adversary activity, and the software followed its rule. Excluded: a mistake or a test. Gate: the number of the message is not in the list of the supplier, and nobody had a test. Coverage: Connection to the supplier, Mission control enclave, Satellite enclave; thin for Radio link and Ground station enclave, because these reports do not speak about an attack there. This does not mean that they are safe. Source: S2, incident report of 2026-12-29, and S1, platform description. Both are synthetic.'
+    sources:
+    - title: 'S2: Hexwarrin Imaging, incident report of 2026-12-29. SYNTHETIC: a hypothetical incident for training. No fact here is real, and the storm in this report is invented too. All times are UTC.'
+      url: ''
+      source: S2
+      passage: An unknown adversary sent a false collision warning to the warning intake, with the correct key of the supplier.
+      standing: Confirmed
+    - title: 'S2: Hexwarrin Imaging, incident report of 2026-12-29. SYNTHETIC: a hypothetical incident for training. No fact here is real, and the storm in this report is invented too. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The adversary put a false message among the collision warnings, and nothing else was touched.
+      standing: Confirmed
+    - title: 'S2: Hexwarrin Imaging, incident report of 2026-12-29. SYNTHETIC: a hypothetical incident for training. No fact here is real, and the storm in this report is invented too. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The supplier answered that it had sent no warning for HEXWARRIN-2.
+      standing: Confirmed
+    - title: 'S1: Hexwarrin Imaging, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was in the night of 2026-12-28.'
+      url: ''
+      source: S1
+      passage: A message with a correct key goes to the planning software.
+      standing: Confirmed
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:ATT:Attack Path:00
+    short_name: Warning to thruster path
+    description: |-
+      Waypoints: AST:SW:Software:00 Warning intake, then AST:SW:Software:01 Planning software, then AST:HW:Hardware:01 Thruster. Entry: at the warning intake, the adversary must send a message with the key, and it arrives from an address that is not the address of the supplier. RDS:00 observes it. Next: at the planning software, the adversary must make it plan a burn from a single warning. RDS:01 observes it. Objective: at the thruster, the adversary must make it start, and its counter goes up. RSS:00 observes the result. The path begins in the Terrestrial Environment and ends in the Orbital Environment. RDS:00 | Intake log, with time, address of the sender, result of the key check and number | observed on Warning intake | Available: Security Operations has it.
+      RDS:01 | Planning log with each decision | observed on Planning software | Partial: it does not say that no person was asked.
+      RDS:02 | List of the messages that the supplier sent | observed on Collision warnings | unassessed. Owner: the supplier. Next step: ask.
+      RSS:00 | Time of the first signal in each pass | observed on Telemetry signal | Available: the station measures it, so it does not depend on what the satellite says about itself. Confidence: High for each waypoint, because the capture of the intake shows the first two and the packets of the satellite show the thruster. Source: S2, incident report of 2026-12-29, and S1, platform description. Both are synthetic.
+    sources:
+    - title: 'S2: Hexwarrin Imaging, incident report of 2026-12-29. SYNTHETIC: a hypothetical incident for training. No fact here is real, and the storm in this report is invented too. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The address of the sender was 198.51.100.140.
+      standing: Confirmed
+    - title: 'S2: Hexwarrin Imaging, incident report of 2026-12-29. SYNTHETIC: a hypothetical incident for training. No fact here is real, and the storm in this report is invented too. All times are UTC.'
+      url: ''
+      source: S2
+      passage: No person was asked, because it was outside of office hours.
+      standing: Confirmed
+    - title: 'S1: Hexwarrin Imaging, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was in the night of 2026-12-28.'
+      url: ''
+      source: S1
+      passage: The planning log has each decision, but it does not say that no person was asked.
+      standing: Confirmed
+    - title: 'S1: Hexwarrin Imaging, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was in the night of 2026-12-28.'
+      url: ''
+      source: S1
+      passage: For the list of the supplier, no state was given.
+      standing: Confirmed
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:DET:Detection Signature:00
+    short_name: Correct key, wrong address
+    description: 'The rule reads the log of the intake. It finds every warning with a correct key that does not come from an address of the supplier. Not operational: a proposal. It covers AN:THR:Threat:00 False collision warning and AN:ATT:Attack Path:00 Warning to thruster path. Source: S2, incident report of 2026-12-29, and S1, platform description. Both are synthetic.'
+    sources:
+    - title: 'S1: Hexwarrin Imaging, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was in the night of 2026-12-28.'
+      url: ''
+      source: S1
+      passage: The intake log has the time, the address of the sender, the result of the key check and the number of each warning.
+      standing: Confirmed
+    - title: 'S1: Hexwarrin Imaging, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was in the night of 2026-12-28.'
+      url: ''
+      source: S1
+      passage: The supplier has no other address.
+      standing: Confirmed
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TDM
+    source: synthetic
+    rule:
+      name: Correct key, wrong address
+      format: RootA with Elastic ES|QL
+      severity: high
+      text: |
+        name: Correct key, wrong address
+        details: 'Possible benign causes: a supplier that moves. If the supplier gets a new address and nobody updates the list, the rule raises an alert for each true warning, so the list needs an owner. Known limits: 1. A false warning that comes from the network of the supplier itself: this rule does not see it. Only the supplier can find that, or a second source with different data. 2. Time: there were 51 minutes between the warning and the command. This alert must wake somebody up, and it must arrive before the next pass of the satellite. The field client.ip must hold the address of the sender from the intake log. The source address of the packet is always the own web server, 192.0.2.41, and would raise an alert for each true warning. Required source: RDS:00, Available. Index and field names are proposals. The query ran in a test Elasticsearch 9.5.9 on test records, and the rule was not made in Elastic.'
+        author: Proposed, not reviewed
+        severity: high
+        type: alert
+        class: behavioral
+        date: '2026-12-30'
+        detection:
+          language: elastic-esql-query
+          body: |-
+            FROM logs-intake.warnings-*
+            | WHERE warning.key_check == "correct" AND (client.ip != "203.0.113.25" OR client.ip IS NULL)
+        logsource:
+          product: elastic
+          service: warning-intake
+        references:
+        - AN:THR:Threat:00
+        - AN:ATT:Attack Path:00
+        - 'S2: Hexwarrin Imaging, incident report of 2026-12-29. SYNTHETIC: a hypothetical incident for training. No fact here is real, and the storm in this report is invented too. All times are UTC.'
+        - 'S1: Hexwarrin Imaging, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. All times are UTC. This text describes the platform as it was in the night of 2026-12-28.'
+        tags: meteorstorm
+        version: '1.0'
+        meteorstorm:
+          pce: PCE:TE:Terrestrial:00
+          seg: SEG:GR:Ground:00
+          svc: SVC:CP:Control Plane:00
+          ast: AST:DA:Data:00
+          playbook: PB-00
+          an:
+            eten: AN:DET:Detection Signature:00
+            tdm: AST:DA:Data:00
+    playbook:
+      name: Correct key, wrong address
+      owner: Security Operations
+      steps:
+      - 'Call the supplier, with a number that the company already has, and never with a number from the message: did you send this one?'
+      - While you wait, the flight team compares the two orbits.
+      - Stop the automatic burn, but not the warnings. If you switch off the intake, you do not see the next true warning.
+      - A person reads each warning, until the key is changed.
+      - Change the key together with the supplier.
+      - The flight team calculates the orbit again, and tells the others in this orbit that the satellite has moved.
+      - Security Operations writes down the warning, the log line, the answer of the supplier and what is not known, and starts the 24-hour clock when the company becomes aware.
+      text: |
+        playbook: PB-00
+        name: Correct key, wrong address
+        covers: AN:DET:Detection Signature:00
+        tdm: AST:DA:Data:00
+        trigger: 'AN:DET:Detection Signature:00 on AST:DA:Data:00. Confidence: medium. One warning is enough, because the supplier has no other address. It is not high, because a supplier that moves looks the same. High confidence needs the answer of the supplier.'
+        roles:
+          accountable: Mission Lead
+          cyber: Security Operations
+          space: Satellite Operations
+        actions:
+        - id: ACT:00
+          stage: assess
+          domain: cyber
+          action: 'Call the supplier, with a number that the company already has, and never with a number from the message: did you send this one?'
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:01
+          stage: assess
+          domain: space
+          action: While you wait, the flight team compares the two orbits.
+          element: AST:HW:Hardware:02
+          why: 'Space: it checks where the satellites are, which is mission operational state.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:02
+          stage: contain
+          domain: space
+          action: Stop the automatic burn, but not the warnings. If you switch off the intake, you do not see the next true warning.
+          element: AST:SW:Software:01
+          why: 'Space: it changes how a satellite is moved.'
+          reversibility: disruptive
+          level: collaborative
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c:
+            - Security Operations
+            i:
+            - Mission Lead
+        - id: ACT:03
+          stage: contain
+          domain: space
+          action: A person reads each warning, until the key is changed.
+          element: AST:DA:Data:00
+          why: 'Space: the flight team decides if a satellite must move.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:04
+          stage: contain
+          domain: cyber
+          action: Change the key together with the supplier.
+          element: AST:SW:Software:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:05
+          stage: recover
+          domain: space
+          action: The flight team calculates the orbit again, and tells the others in this orbit that the satellite has moved.
+          element: AST:HW:Hardware:02
+          why: 'Space: it is the orbit of the satellite.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:06
+          stage: report
+          domain: cyber
+          action: Security Operations writes down the warning, the log line, the answer of the supplier and what is not known, and starts the 24-hour clock when the company becomes aware.
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+  - eten: AN:RES:Resilience Measure:00
+    short_name: No burn on one message
+    description: 'Goal: Withstand, because the mission continues while the attack is under way: a false warning may still arrive, but it cannot move the satellite any more. No warning can start a burn alone. The intake asks the supplier for the same warning a second time, on a connection that the company opens itself, and the planning software compares the warning with the orbit data that the company already has. Anticipate is rejected: a new key can be lost in the same unknown way. Recover is rejected: the fuel of a false burn does not come back. Adapt is rejected: the way in stays, and only the decision after it changes. Recurrence, counted in threat, path and signature as target, as waypoint and as place of observation: Collision warnings 4, Warning intake 2, Planning software 2, Thruster 1, Telemetry signal 1. Lifecycle: reachable. The intake and the planning software are on the ground. Cadence: phased. Now: the key is new, the intake accepts it only from the address of the supplier,
+      and a person must approve each burn, also at night. Next version of the planning software: the second question and the comparison. Compensating control: the new key and the list of addresses, applied to Warning intake, and the approval by a person, applied to Planning software. Residual risk: if the supplier itself is attacked, both messages can be false. Owner: the flight team. Closed when a second source of warnings is there at all hours. Residual risk: nobody knows how the old key was lost, so nobody knows if the new one is safe. Owner: Security Operations. Closed when this question has an answer. Satellite Operations: the flight team approves each burn. Satellite Design and Engineering: the next version of the planning software. It counters AN:THR:Threat:00 False collision warning and AN:ATT:Attack Path:00 Warning to thruster path. Source: S2, incident report of 2026-12-29, and S1, platform description. Both are synthetic.'
+    sources:
+    - title: 'S2: Hexwarrin Imaging, incident report of 2026-12-29. SYNTHETIC: a hypothetical incident for training. No fact here is real, and the storm in this report is invented too. All times are UTC.'
+      url: ''
+      source: S2
+      passage: no warning can start a burn alone
+      standing: Confirmed
+    - title: 'S2: Hexwarrin Imaging, incident report of 2026-12-29. SYNTHETIC: a hypothetical incident for training. No fact here is real, and the storm in this report is invented too. All times are UTC.'
+      url: ''
+      source: S2
+      passage: Since 2026-12-29 the key is new, the intake accepts it only from the address of the supplier, and a person must approve each burn, also at night.
+      standing: Confirmed
+    - title: 'S2: Hexwarrin Imaging, incident report of 2026-12-29. SYNTHETIC: a hypothetical incident for training. No fact here is real, and the storm in this report is invented too. All times are UTC.'
+      url: ''
+      source: S2
+      passage: If the supplier itself is attacked, both messages can be false.
+      standing: Confirmed
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TRE
+    source: synthetic
