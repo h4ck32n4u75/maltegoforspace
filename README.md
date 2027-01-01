@@ -232,6 +232,9 @@ The folder `scenarios/quendale-blackmere-corvantis/` has three incidents in one 
 the Wi-Fi of a ground station, and a satellite refuses a command. The three companies are hypothetical. It has seven simulated reports
 and statements, one shared note, four graphs, and three packet captures. Each company has its own chain.
 
+The folder `scenarios/veskerfell/` has a hypothetical deep space mission. The probe deletes a picture, because a false confirmation says
+that the picture arrived. It has two simulated reports, three graphs, two packet captures, and a reader for Wireshark.
+
 To make a chain of your own, copy the folder `aa22-076-satcom`, edit `scenarios.yaml`, and run:
 
 ```bash

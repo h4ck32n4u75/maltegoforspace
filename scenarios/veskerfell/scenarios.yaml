@@ -1,0 +1,482 @@
+# Veskerfell Deep Space lost asteroid picture (training). SYNTHETIC: a hypothetical company for training. No fact here is real.
+# An example for training.
+# One root is one chain.
+# Why these types (taxonomy, version 3):
+# - PCE:DS:Deep Space:00: "Operational zones beyond Earth-Moon space, outside any planet or moon orbit." Reason: the probe is "in no orbit around a planet or a moon", and 868 million kilometers from the Earth.
+# - SEG:LI:Link:01: "Services and assets enabling platform communications across signal paths." Reason: the network connects, and the two ends have Ground segments of their own.
+# - SVC:CP:Control Plane:00: "Services for managing and orchestrating platform control functions." Reason: it "sends commands to the probe and receives its health data", which is control and not the product of the mission.
+# - AST:DA:Data:00: "Information generated, processed, or consumed by the platform." Reason: the file is stored information. The recorder that holds it has an element of its own.
+# - AST:HW:Hardware:03: "Physical components supporting platform operations." Reason: "The station node is a computer in the ground station." The report does not describe its software as a thing of its own, so it gets no Software Asset.
+# Left out, with the reason:
+# - the unknown computer: it belongs to the adversary.
+# - the inside of the test network: "The inside of this test network is not described here."
+# - the software of the station node: see the reason for AST:HW:Hardware:03.
+# - a chain for the second threat, the false name at the station node: Function 03 is not complete for it. One root is one chain.
+
+scenarios:
+- name: Veskerfell Deep Space lost asteroid picture (training)
+  tlp: tlp:clear
+  pces:
+  - eten: PCE:DS:Deep Space:00
+    short_name: Path near the asteroid
+    description: The zone around the own path of the probe around the Sun, near a Trojan asteroid, 868 million kilometers from the Earth and in no orbit around a planet or a moon; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Veskerfell Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The story takes place in the year 2036. All times are UTC. This text describes the platform as it was on 2036-05-17 at 08:05.'
+      url: ''
+      source: S1
+      passage: The probe is on its own path around the Sun, near an asteroid.
+      standing: Confirmed
+    - title: 'S1: Veskerfell Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The story takes place in the year 2036. All times are UTC. This text describes the platform as it was on 2036-05-17 at 08:05.'
+      url: ''
+      source: S1
+      passage: It is in no orbit around a planet or a moon.
+      standing: Confirmed
+    segments:
+    - eten: SEG:DE:Deep Space:00
+      short_name: Probe enclave
+      description: The enclave of services and assets of the one probe, a spacecraft without people.
+      sources:
+      - title: 'S1: Veskerfell Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The story takes place in the year 2036. All times are UTC. This text describes the platform as it was on 2036-05-17 at 08:05.'
+        url: ''
+        source: S1
+        passage: Veskerfell Deep Space operates one probe, a spacecraft without people.
+        standing: Confirmed
+      services:
+      - eten: SVC:DP:Data Plane:00
+        short_name: Return of the pictures
+        description: The service that returns the pictures of the probe to mission control.
+        sources:
+        - title: 'S1: Veskerfell Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The story takes place in the year 2036. All times are UTC. This text describes the platform as it was on 2036-05-17 at 08:05.'
+          url: ''
+          source: S1
+          passage: The picture service returns the pictures of the probe to mission control.
+          standing: Confirmed
+        additional_parents:
+        - SEG:LI:Link:00
+        - SEG:LI:Link:01
+        - SEG:GR:Ground:00
+        - SEG:GR:Ground:01
+        assets:
+        - eten: AST:DA:Data:00
+          short_name: File 4417, held on the probe
+          description: The stored picture file with the number 4417 in the recorder of the probe, the best picture of the flyby; it stays on board until mission control has it complete.
+          sources:
+          - title: 'S1: Veskerfell Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The story takes place in the year 2036. All times are UTC. This text describes the platform as it was on 2036-05-17 at 08:05.'
+            url: ''
+            source: S1
+            passage: Every file that the probe makes stays on board until mission control has it complete.
+            standing: Confirmed
+          - title: 'S2: Veskerfell Deep Space, incident report of 2036-05-17. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+            url: ''
+            source: S2
+            passage: The probe closed and deleted file 4417, the best picture of the flyby, before the file was complete on the Earth.
+            standing: Confirmed
+        - eten: AST:HW:Hardware:00
+          short_name: Recorder
+          description: The physical recorder of the probe that stores the files; its memory is small.
+          sources:
+          - title: 'S1: Veskerfell Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The story takes place in the year 2036. All times are UTC. This text describes the platform as it was on 2036-05-17 at 08:05.'
+            url: ''
+            source: S1
+            passage: The memory of the recorder is small.
+            standing: Confirmed
+        - eten: AST:HW:Hardware:01
+          short_name: Camera
+          description: The physical camera of the probe that makes the pictures.
+          sources:
+          - title: 'S1: Veskerfell Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The story takes place in the year 2036. All times are UTC. This text describes the platform as it was on 2036-05-17 at 08:05.'
+            url: ''
+            source: S1
+            passage: The probe has a camera, a recorder that stores the files, an antenna, and software for the file transfer.
+            standing: Confirmed
+        - eten: AST:HW:Hardware:02
+          short_name: Antenna of the probe
+          description: The physical antenna on the probe.
+          sources:
+          - title: 'S1: Veskerfell Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The story takes place in the year 2036. All times are UTC. This text describes the platform as it was on 2036-05-17 at 08:05.'
+            url: ''
+            source: S1
+            passage: The probe has a camera, a recorder that stores the files, an antenna, and software for the file transfer.
+            standing: Confirmed
+          additional_parents:
+          - SVC:CP:Control Plane:00
+        - eten: AST:HW:Hardware:03
+          short_name: Station node
+          description: The physical computer in the ground station, node 20, address 192.0.2.20, that takes bundles, keeps them until the antenna sees the probe, and sends them; it does the same in the other direction.
+          sources:
+          - title: 'S1: Veskerfell Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The story takes place in the year 2036. All times are UTC. This text describes the platform as it was on 2036-05-17 at 08:05.'
+            url: ''
+            source: S1
+            passage: The station node is a computer in the ground station.
+            standing: Confirmed
+          - title: 'S1: Veskerfell Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The story takes place in the year 2036. All times are UTC. This text describes the platform as it was on 2036-05-17 at 08:05.'
+            url: ''
+            source: S1
+            passage: 'Station node, node 20: 192.0.2.20.'
+            standing: Confirmed
+          additional_parents:
+          - SVC:CP:Control Plane:00
+        - eten: AST:HW:Hardware:04
+          short_name: Large antenna of the station
+          description: The physical large antenna of the ground station, which sends and receives.
+          sources:
+          - title: 'S1: Veskerfell Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The story takes place in the year 2036. All times are UTC. This text describes the platform as it was on 2036-05-17 at 08:05.'
+            url: ''
+            source: S1
+            passage: The large antenna of the station sends and receives.
+            standing: Confirmed
+          additional_parents:
+          - SVC:CP:Control Plane:00
+        - eten: AST:SW:Software:00
+          short_name: File transfer software
+          description: The software on the probe that sends a file in pieces of 1,000 bytes, and closes and deletes the file after the message Finished.
+          sources:
+          - title: 'S1: Veskerfell Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The story takes place in the year 2036. All times are UTC. This text describes the platform as it was on 2036-05-17 at 08:05.'
+            url: ''
+            source: S1
+            passage: The probe confirms this message in less than one second, closes the file and deletes it from the recorder.
+            standing: Confirmed
+        - eten: AST:SI:Signal:00
+          short_name: X-band signal
+          description: The transmitted X-band radio signal between the station and the probe.
+          sources:
+          - title: 'S1: Veskerfell Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The story takes place in the year 2036. All times are UTC. This text describes the platform as it was on 2036-05-17 at 08:05.'
+            url: ''
+            source: S1
+            passage: The link uses X-band.
+            standing: Confirmed
+          additional_parents:
+          - SVC:CP:Control Plane:00
+      - eten: SVC:CP:Control Plane:00
+        short_name: Commands and health data
+        description: The service that sends commands to the probe and receives its health data.
+        sources:
+        - title: 'S1: Veskerfell Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The story takes place in the year 2036. All times are UTC. This text describes the platform as it was on 2036-05-17 at 08:05.'
+          url: ''
+          source: S1
+          passage: The command and health service sends commands to the probe and receives its health data.
+          standing: Confirmed
+        additional_parents:
+        - SEG:LI:Link:00
+        - SEG:LI:Link:01
+        - SEG:GR:Ground:00
+        - SEG:GR:Ground:01
+    - eten: SEG:LI:Link:00
+      short_name: Radio link
+      description: The enclave of the radio path between the probe and the ground station; one way needs 48 minutes and 14 seconds.
+      sources:
+      - title: 'S1: Veskerfell Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The story takes place in the year 2036. All times are UTC. This text describes the platform as it was on 2036-05-17 at 08:05.'
+        url: ''
+        source: S1
+        passage: A radio signal needs 48 minutes and 14 seconds for one way, and 96 minutes and 28 seconds there and back.
+        standing: Confirmed
+      additional_parents:
+      - PCE:TE:Terrestrial:01
+  - eten: PCE:TE:Terrestrial:00
+    short_name: Land of mission control
+    description: The land zone with the building of Veskerfell; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Veskerfell Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The story takes place in the year 2036. All times are UTC. This text describes the platform as it was on 2036-05-17 at 08:05.'
+      url: ''
+      source: S1
+      passage: Mission control is on land, in a building of Veskerfell.
+      standing: Confirmed
+    segments:
+    - eten: SEG:GR:Ground:00
+      short_name: Mission control enclave
+      description: The enclave of services and assets on land that operates the probe.
+      sources:
+      - title: 'S1: Veskerfell Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The story takes place in the year 2036. All times are UTC. This text describes the platform as it was on 2036-05-17 at 08:05.'
+        url: ''
+        source: S1
+        passage: Mission control operates the probe
+        standing: Confirmed
+    - eten: SEG:LI:Link:01
+      short_name: Bundle network on the ground
+      description: The enclave of the network on the ground that connects mission control and the test network of the partner with the station node.
+      sources:
+      - title: 'S1: Veskerfell Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The story takes place in the year 2036. All times are UTC. This text describes the platform as it was on 2036-05-17 at 08:05.'
+        url: ''
+        source: S1
+        passage: Mission control and the station node are connected over a network on the ground.
+        standing: Confirmed
+      - title: 'S1: Veskerfell Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The story takes place in the year 2036. All times are UTC. This text describes the platform as it was on 2036-05-17 at 08:05.'
+        url: ''
+        source: S1
+        passage: The test network of a partner is connected to the same station node, to test new software.
+        standing: Confirmed
+      additional_parents:
+      - PCE:TE:Terrestrial:01
+  - eten: PCE:TE:Terrestrial:01
+    short_name: Land of the ground station
+    description: The land zone in a different place, where the service provider operates the ground station; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Veskerfell Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The story takes place in the year 2036. All times are UTC. This text describes the platform as it was on 2036-05-17 at 08:05.'
+      url: ''
+      source: S1
+      passage: The ground station is on land in a different place.
+      standing: Confirmed
+    segments:
+    - eten: SEG:GR:Ground:01
+      short_name: Ground station enclave
+      description: The enclave of the ground station, which belongs to a service provider and not to Veskerfell.
+      sources:
+      - title: 'S1: Veskerfell Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The story takes place in the year 2036. All times are UTC. This text describes the platform as it was on 2036-05-17 at 08:05.'
+        url: ''
+        source: S1
+        passage: It belongs to a service provider.
+        standing: Confirmed
+  analytics:
+  - eten: AN:THR:Threat:00
+    short_name: False Finished message
+    description: 'An unknown adversary, on the test network of a partner, tells the probe in the name of mission control that a file is complete. Target: AST:DA:Data:00 File 4417, held on the probe, because the false message names this file by its number and the probe deletes it. Assessed capability: a computer with the address 198.51.100.77 in the test network, use of the name of node 10, and one bundle with a correct Finished message. Effect: the best picture has a hole of 40,000 bytes that nobody can fill. Confidence: High for the event and for the target, because three records from three places agree: the capture of mission control, the capture of the station, which belongs to another company, and the confirmation of the probe. No confidence is given for the identity or the purpose of the adversary: they are not known. Excluded: the rain. Gate: it has no actor; it made the first hole, and the file transfer repairs such a hole. Excluded: radiation on the probe. Gate: it has no actor,
+      and the false message is in the capture of the station. Excluded: a fault in the software of the probe or of mission control, or a mistake. Gate: it is not adversary activity; the probe followed its rules, and the command log has no Finished for this file. Excluded: a test of the partner. Gate: there was no test, and the address belongs to none of its computers. Note, not proved: the numbers of the files rise by one, and older bundles had passed through the test network. Another threat, not traced here: the false name at the station node, directed against AST:HW:Hardware:03 Station node. It needs a chain of its own. Function 03 is not complete for that threat, because no path was traced for it. Owner: Security Operations. Coverage: Probe enclave, Bundle network on the ground, Ground station enclave; thin for Radio link, where nothing was unusual, and Mission control enclave, whose own log shows no false message. Source: S2, incident report of 2036-05-17, and S1, platform description.
+      Both are synthetic.'
+    sources:
+    - title: 'S2: Veskerfell Deep Space, incident report of 2036-05-17. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: An unknown adversary had sent the message Finished for this file, in the name of mission control.
+      standing: Confirmed
+    - title: 'S2: Veskerfell Deep Space, incident report of 2036-05-17. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The message came from the test network of the partner through the station node.
+      standing: Confirmed
+    - title: 'S2: Veskerfell Deep Space, incident report of 2036-05-17. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The numbers rise by one, and older bundles had passed through the test network.
+      standing: Confirmed
+    - title: 'S1: Veskerfell Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The story takes place in the year 2036. All times are UTC. This text describes the platform as it was on 2036-05-17 at 08:05.'
+      url: ''
+      source: S1
+      passage: The probe does not check who made the bundle.
+      standing: Confirmed
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:ATT:Attack Path:00
+    short_name: False name to deleted file path
+    description: |-
+      Waypoints: SEG:LI:Link:01 Bundle network on the ground, then AST:HW:Hardware:03 Station node, then AST:DA:Data:00 File 4417, held on the probe. Entry: in the network between the partner and the station, the adversary must open a session from an address that is not the address of mission control. RDS:01 observes it. Next: at the station node, the adversary must use the name of mission control a second time and hand over a bundle. RDS:01 observes the session. Objective: the adversary must make the probe delete the file, while mission control still waits for a part of it. RDS:00 and RDS:02 observe it. The large antenna is not a waypoint: the message passed through it, and nothing about it was unusual. RDS:00 | File transfer log of mission control | observed on File 4417, held on the probe | Available: Security Operations receives it at once.
+      RDS:01 | Session log of the station node, with time, name of the node and address | observed on Station node | Partial: the provider holds it and sends it once a day, and this attack needed 20 seconds.
+      RDS:02 | List of the files that the probe holds | observed on Recorder | Partial: each line is at least 48 minutes old when it is read. The distance causes this, and nobody can repair it.
+      RSS: empty list. The false message went out through the correct antenna. Confidence: High for the first and the second waypoint, because the capture of the station shows them, and High for the third, because the probe confirmed the message. Source: S2, incident report of 2036-05-17, and S1, platform description. Both are synthetic.
+    sources:
+    - title: 'S2: Veskerfell Deep Space, incident report of 2036-05-17. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: A computer with the address 198.51.100.77 opened a session with the station node, also as node 10.
+      standing: Confirmed
+    - title: 'S1: Veskerfell Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The story takes place in the year 2036. All times are UTC. This text describes the platform as it was on 2036-05-17 at 08:05.'
+      url: ''
+      source: S1
+      passage: The file transfer log is Available. Security Operations receives it at once.
+      standing: Confirmed
+    - title: 'S1: Veskerfell Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The story takes place in the year 2036. All times are UTC. This text describes the platform as it was on 2036-05-17 at 08:05.'
+      url: ''
+      source: S1
+      passage: The session log is Partial. We hold it, and we send it once a day.
+      standing: Confirmed
+    - title: 'S1: Veskerfell Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The story takes place in the year 2036. All times are UTC. This text describes the platform as it was on 2036-05-17 at 08:05.'
+      url: ''
+      source: S1
+      passage: It is Partial. Each line is at least 48 minutes old when we read it.
+      standing: Confirmed
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:DET:Detection Signature:00
+    short_name: Node 10 from a wrong address
+    description: 'The rule reads the session log of the station node. It finds every session in which a computer says that it is node 10, but its address is not the address of mission control. Not operational: a proposal. Today the log comes once a day, so the alert can be a day late. It covers AN:THR:Threat:00 False Finished message and AN:ATT:Attack Path:00 False name to deleted file path. Source: S2, incident report of 2036-05-17, and S1, platform description. Both are synthetic.'
+    sources:
+    - title: 'S1: Veskerfell Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The story takes place in the year 2036. All times are UTC. This text describes the platform as it was on 2036-05-17 at 08:05.'
+      url: ''
+      source: S1
+      passage: The station node writes a session log, with the time, the name of the node and the address of each session.
+      standing: Confirmed
+    - title: 'S1: Veskerfell Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The story takes place in the year 2036. All times are UTC. This text describes the platform as it was on 2036-05-17 at 08:05.'
+      url: ''
+      source: S1
+      passage: 'Mission control, node 10: 192.0.2.10. This is its only address.'
+      standing: Confirmed
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TDM
+    source: synthetic
+    rule:
+      name: Node 10 from a wrong address
+      format: RootA with Elastic ES|QL
+      severity: high
+      text: |
+        name: Node 10 from a wrong address
+        details: 'Possible benign causes: mission control gets a second or a new address. Known limits: 1. An alert cannot stop a message that has left the antenna: a second message travels at the same speed and will never overtake it. The only place to stop it is the station node, before the bundle goes to the antenna. The station must hold the bundle until the name is checked. 2. The rule does not see an adversary who works on the true computer of mission control. For that case, another rule can help: the probe confirms a Finished that mission control did not send. That alert comes too late for the file, but it can protect the next one. Required source: RDS:01, Partial: the log comes once a day, and the first task is to get it at once. Index and field names are proposals. The query ran in a test Elasticsearch 9.5.9 on test records, and the rule was not made in Elastic.'
+        author: Proposed, not reviewed
+        severity: high
+        type: alert
+        class: behavioral
+        date: '2026-12-30'
+        detection:
+          language: elastic-esql-query
+          body: |-
+            FROM logs-station.sessions-*
+            | WHERE node.id == "ipn:10.0" AND (source.ip != "192.0.2.10" OR source.ip IS NULL)
+        logsource:
+          product: elastic
+          service: station-node
+        references:
+        - AN:THR:Threat:00
+        - AN:ATT:Attack Path:00
+        - 'S2: Veskerfell Deep Space, incident report of 2036-05-17. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+        - 'S1: Veskerfell Deep Space, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The story takes place in the year 2036. All times are UTC. This text describes the platform as it was on 2036-05-17 at 08:05.'
+        tags: meteorstorm
+        version: '1.0'
+        meteorstorm:
+          pce: PCE:DS:Deep Space:00
+          seg: SEG:DE:Deep Space:00
+          svc: SVC:DP:Data Plane:00
+          ast: AST:DA:Data:00
+          playbook: PB-00
+          an:
+            eten: AN:DET:Detection Signature:00
+            tdm: AST:DA:Data:00
+    playbook:
+      name: Node 10 from a wrong address
+      owner: Security Operations
+      steps:
+      - Compare the address of the session with the address of mission control.
+      - Ask the people on shift if they sent this message.
+      - 'Mission control calls the provider: hold every bundle that says it comes from node 10, and send nothing to the probe until it is checked. This also stops the own commands. The probe can fly for days without a command.'
+      - Ask the provider to separate the test network from the station node.
+      - As soon as the way is safe, mission control asks the probe for a list of all files that it holds, because the adversary may have finished more than one. The answer needs 96 minutes.
+      - Security Operations writes down the two captures, the confirmation of the probe and what is not known, and starts the 24-hour clock when the company becomes aware.
+      text: |
+        playbook: PB-00
+        name: Node 10 from a wrong address
+        covers: AN:DET:Detection Signature:00
+        tdm: AST:DA:Data:00
+        trigger: 'AN:DET:Detection Signature:00 on AST:DA:Data:00. Confidence: medium. One session is enough, because 192.0.2.10 is the only address of mission control. It is not high, because a new address of mission control looks the same. High confidence needs the answer of the people on shift.'
+        roles:
+          accountable: Mission Lead
+          cyber: Security Operations
+          space: Satellite Operations
+        actions:
+        - id: ACT:00
+          stage: assess
+          domain: cyber
+          action: Compare the address of the session with the address of mission control.
+          element: AST:HW:Hardware:03
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:01
+          stage: assess
+          domain: cyber
+          action: Ask the people on shift if they sent this message.
+          element: SEG:GR:Ground:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:02
+          stage: contain
+          domain: space
+          action: 'Mission control calls the provider: hold every bundle that says it comes from node 10, and send nothing to the probe until it is checked. This also stops the own commands. The probe can fly for days without a command.'
+          element: AST:HW:Hardware:03
+          why: 'Space: it stops the commanding of the probe, which is mission operational state.'
+          reversibility: disruptive
+          level: collaborative
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c:
+            - Security Operations
+            i:
+            - Mission Lead
+        - id: ACT:03
+          stage: contain
+          domain: cyber
+          action: Ask the provider to separate the test network from the station node.
+          element: SEG:LI:Link:01
+          why: 'Cyber: it changes the network access of a computer and not the radio link.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:04
+          stage: recover
+          domain: space
+          action: As soon as the way is safe, mission control asks the probe for a list of all files that it holds, because the adversary may have finished more than one. The answer needs 96 minutes.
+          element: AST:DA:Data:00
+          why: 'Space: it commands the probe and checks its state.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:05
+          stage: report
+          domain: cyber
+          action: Security Operations writes down the two captures, the confirmation of the probe and what is not known, and starts the 24-hour clock when the company becomes aware.
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+  - eten: AN:RES:Resilience Measure:00
+    short_name: Proof on each bundle
+    description: 'Goal: Adapt, because the measure changes the platform so that the same path does not work twice. The probe accepts a message about its files only if the bundle has a valid proof from mission control, an integrity block (BPSec) on each bundle, checked by the probe. The station can still carry the bundle, but its own word is not enough any more. Withstand is rejected: a deleted file does not come back while the attack is under way. Recover is rejected: nobody can fill the hole. Anticipate is rejected as the goal, because the certificate at the station removes only this one way in. Recurrence, counted in threat, path and signature as target, as waypoint and as place of observation: File 4417, held on the probe 5, Station node 2, Bundle network on the ground 1, Recorder 1. Lifecycle: through. The software of the probe can be changed by radio, slowly; its computer and its recorder cannot be changed. Cadence: phased. Now: the station node accepts the name of node 10 only with
+      a certificate, and the probe keeps each file until a separate command deletes it. The price is memory. Next version of the flight software: the integrity block. Compensating control: the certificate, applied to Station node, and the separate delete command, applied to File transfer software. Residual risk: until then, the probe trusts everything that the station sends, and it cannot check who wrote the delete command. Owner: Mission control. Closed when the next version is installed. Residual risk: nobody knows who the adversary is. Owner: Security Operations. Closed when the investigation with the partner and the provider has a result. Satellite Operations: mission control sends the delete commands. Satellite Design and Engineering: the next version of the flight software. It counters AN:THR:Threat:00 False Finished message and AN:ATT:Attack Path:00 False name to deleted file path. Source: S2, incident report of 2036-05-17, and S1, platform description. Both are synthetic.'
+    sources:
+    - title: 'S2: Veskerfell Deep Space, incident report of 2036-05-17. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: the probe then accepts a message about its files only with a valid proof of mission control
+      standing: Confirmed
+    - title: 'S2: Veskerfell Deep Space, incident report of 2036-05-17. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: Until then, the probe trusts everything that the station sends.
+      standing: Confirmed
+    - title: 'S2: Veskerfell Deep Space, incident report of 2036-05-17. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: Since 2036-05-18 the station node accepts the name of node 10 only with a certificate.
+      standing: Confirmed
+    - title: 'S2: Veskerfell Deep Space, incident report of 2036-05-17. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: 'The price is memory: the probe can hold fewer new pictures.'
+      standing: Confirmed
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TRE
+    source: synthetic
