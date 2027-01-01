@@ -1,0 +1,1117 @@
+# 3 hypothetical companies for training. SYNTHETIC: nothing here is real.
+# An example for training.
+# One root is one chain: no element names another chain.
+# Why these types, Quendale Aerial (taxonomy, version 3):
+# - AST:DA:Data:00 Flight plan: "Data Asset: Information generated, processed, or consumed by the platform." Reason: the report lists it under stored data; the autopilot reads it.
+# - AST:HY:Hybrid:00 Network inside the drone: "Hybrid Asset: Composite elements combining multiple asset types." Reason: a network is cables, devices and programs together; the report describes it as one thing.
+# - AST:HW:Hardware:02 Small computer: "Hardware Asset: Physical components supporting platform operations." Reason: the report describes the device; the foreign program on it is not named as an own element of the platform.
+# - SVC:DP:Data Plane:00 Picture service: "Data Plane: Services for managing and orchestrating mission product functions." Reason: the pictures are the product of the company.
+# - SEG:LO:Low Altitude:00 Drone enclave: "Low Altitude: Aerial services and assets in the lower atmosphere." Reason: "below 120 metres" is the lower atmosphere.
+# Why these types, Blackmere Ground Station (taxonomy, version 3):
+# - AST:DA:Data:00 Wi-Fi password: "Data Asset: Information generated, processed, or consumed by the platform." Reason: the report calls it the stored password; it runs nothing.
+# - AST:SI:Signal:00 Maintenance Wi-Fi: "Signal Asset: Communication channels and transmission frequencies." Reason: it is a transmission; the box that makes it is the Access point.
+# - AST:HW:Hardware:01 Old status computer: "Hardware Asset: Physical components supporting platform operations." Reason: the report describes a computer with two network cards; no program on it is named.
+# - SVC:DP:Data Plane:00 Transmission service: "Data Plane: Services for managing and orchestrating mission product functions." Reason: the station sells the transmission to its customers, so it is the product.
+# - SVC:CP:Control Plane:01 Maintenance service: "Control Plane: Services for managing and orchestrating platform control functions." Reason: it gives access to work on the station, and not a product.
+# Why these types, Corvantis Orbital (taxonomy, version 3):
+# - SVC:CP:Control Plane:00 Command service: "Control Plane: Services for managing and orchestrating platform control functions." Reason: it carries the commands that control the satellite.
+# - AST:HY:Hybrid:00 Command network: "Hybrid Asset: Composite elements combining multiple asset types." Reason: a network is cables, devices and programs together; the report describes it as one thing.
+# - AST:HW:Hardware:00 Station equipment: "Hardware Asset: Physical components supporting platform operations." Reason: it belongs to another company; it is in this chain because the commands of Corvantis go through it, and Corvantis gets its transmission list.
+# - SVC:CP:Control Plane:01 Telemetry service: "Control Plane: Services for managing and orchestrating platform control functions." Reason: it receives the state of the satellite, and the product has its own service.
+
+scenarios:
+- name: Quendale Aerial incident (training)
+  tlp: tlp:clear
+  pces:
+  - eten: PCE:AE:Aerial:00
+    short_name: Lower atmosphere below 120 m
+    description: The atmospheric zone below 120 metres above the ground, where the drones fly; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Quendale Aerial, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The drones fly in the lower atmosphere, below 120 metres.
+    segments:
+    - eten: SEG:LO:Low Altitude:00
+      short_name: Drone enclave
+      description: The enclave of services and assets in the lower atmosphere that inspects fences and power lines.
+      sources:
+      - title: 'S1: Quendale Aerial, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        url: ''
+        source: S1
+        passage: inspects fences and power lines with drones
+      services:
+      - eten: SVC:CP:Control Plane:00
+        short_name: Flight control service
+        description: The service that flies the drone.
+        sources:
+        - title: 'S1: Quendale Aerial, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The flight control service flies the drone.
+        assets:
+        - eten: AST:DA:Data:00
+          short_name: Flight plan
+          description: The stored flight plan along which the autopilot flies the drone. The plan of the pilot had 14 points.
+          sources:
+          - title: 'S1: Quendale Aerial, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The autopilot flies the drone along the stored flight plan.
+        - eten: AST:DA:Data:01
+          short_name: Settings of the autopilot
+          description: The stored settings of the autopilot.
+          sources:
+          - title: 'S1: Quendale Aerial, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The flight plan, the settings of the autopilot, the flight log, the pictures
+        - eten: AST:DA:Data:02
+          short_name: Flight log
+          description: The stored log that the autopilot writes in its own memory and that is read after the flight.
+          sources:
+          - title: 'S1: Quendale Aerial, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The autopilot writes a flight log in its own memory.
+        - eten: AST:HW:Hardware:00
+          short_name: Autopilot
+          description: The physical autopilot, address 192.0.2.1, which flies the drone and accepts a plan from each sender on the network inside the drone.
+          sources:
+          - title: 'S1: Quendale Aerial, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The autopilot accepts a flight plan and an order from each sender on the network inside the drone.
+          additional_parents:
+          - SVC:CP:Control Plane:01
+      - eten: SVC:CP:Control Plane:01
+        short_name: Command service
+        description: The service that brings the orders of the pilot to the drone.
+        sources:
+        - title: 'S1: Quendale Aerial, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The command service brings the orders of the pilot to the drone.
+        assets:
+        - eten: AST:HW:Hardware:01
+          short_name: Radio
+          description: The physical radio of the drone, address 192.0.2.20, which receives the messages of the pilot's ground station.
+          sources:
+          - title: 'S1: Quendale Aerial, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: A radio on the drone receives the messages of the pilot's ground station.
+        - eten: AST:HY:Hybrid:00
+          short_name: Network inside the drone
+          description: The combined hardware and software of the small network that connects the autopilot, the radio and the small computer.
+          sources:
+          - title: 'S1: Quendale Aerial, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The three devices are connected by a small network inside the drone.
+      - eten: SVC:CP:Control Plane:02
+        short_name: Software update service
+        description: The service that brings new programs to the small computer.
+        sources:
+        - title: 'S1: Quendale Aerial, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The software update service brings new programs to the small computer.
+      - eten: SVC:DP:Data Plane:00
+        short_name: Picture service
+        description: The service that stores the pictures.
+        sources:
+        - title: 'S1: Quendale Aerial, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The picture service stores the pictures.
+        assets:
+        - eten: AST:DA:Data:03
+          short_name: Pictures
+          description: The stored pictures of the fences and power lines.
+          sources:
+          - title: 'S1: Quendale Aerial, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: A small computer on the drone stores the pictures.
+        - eten: AST:DA:Data:04
+          short_name: Saved Wi-Fi networks
+          description: The stored Wi-Fi networks on the small computer, which it joins without a question.
+          sources:
+          - title: 'S1: Quendale Aerial, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: It joins each Wi-Fi network that it has saved, as a phone does.
+        - eten: AST:HW:Hardware:02
+          short_name: Small computer
+          description: The physical small computer of drone 3, address 192.0.2.50, Wi-Fi hardware address 02:5e:20:00:19:1b, which stores the pictures.
+          sources:
+          - title: 'S1: Quendale Aerial, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The small computer of drone 3 has the Wi-Fi hardware address 02:5e:20:00:19:1b.
+          additional_parents:
+          - SVC:CP:Control Plane:02
+  analytics:
+  - eten: AN:THR:Threat:00
+    short_name: Replaced flight plan
+    description: 'An unknown adversary replaced the flight plan of the drone from the small computer on board, without permission. Assessed capability: control of the small computer 192.0.2.50, and a program on it that sends MAVLink messages with the system ID of the pilot''s ground station and the component ID 191. Effect: the drone left its route on 2026-10-21 at 05:31:08 and landed on the roof of the ground station at 05:40. The small computer is part of the path, and the landing is the effect. Confidence: high for the new plan, because the recording inside the drone and the flight log show the same changes at the same times. Low for the person, the purpose and the way into the small computer: no source states them. Excluded: a disturbance of the radio link. Gate: the noise did not change and no message is missing. Excluded: the update in a hotel over a public Wi-Fi as the way in. Gate: it is possible and not a fact, and no source confirms it. Coverage: Drone enclave, the one segment
+      in scope. The shared note connects this chain with the incidents of two other companies: the hardware address 02:5e:20:00:19:1b belongs to the small computer of drone 3. Source: S1, report 1 platform, S2, report 2 incident, S3, shared note of the three companies. All are synthetic.'
+    sources:
+    - title: 'S2: Quendale Aerial, incident report of 2026-10-23. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The small computer on the drone sent a new flight plan to the autopilot without permission.
+    - title: 'S2: Quendale Aerial, incident report of 2026-10-23. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: An unknown person controlled the small computer.
+    - title: 'S2: Quendale Aerial, incident report of 2026-10-23. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The flight log of the autopilot shows the same changes at the same times.
+    - title: 'S1: Quendale Aerial, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: It checks no signature.
+    - title: 'S3: Quendale Aerial, Blackmere Ground Station, Corvantis Orbital, shared note of 2026-10-24. SYNTHETIC: hypothetical companies for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S3
+      passage: 'Quendale: it belongs to the small computer of our drone 3.'
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:ATT:Attack Path:00
+    short_name: Small computer to flight plan
+    description: |-
+      Waypoints: AST:HW:Hardware:02 Small computer, then AST:HY:Hybrid:00 Network inside the drone, then AST:DA:Data:00 Flight plan. Entry: the adversary must run a foreign program on the small computer. RDS:00 observes it, because the messages come from 192.0.2.50 and not from the radio. Next: the adversary must send a plan over the network inside the drone, 2026-10-21 at 05:31:08, and two orders at 05:32:14 and 05:33:02. RDS:01 observes it, with the component ID 191. Objective: the new plan with 3 points must replace the plan with 14 points. RDS:02 observes it. The roof is not a waypoint of this chain: it belongs to another company.
+      RDS:00 | Source address of each MAVLink message in the recording of the network inside the drone | observed on Small computer | unassessed. Owner: technical team.
+      RDS:01 | Flight plan messages with system ID, component ID and count in the same recording | observed on Network inside the drone | unassessed. Owner: technical team.
+      RDS:02 | Flight log with each change of the plan | observed on Flight plan | unassessed. Owner: technical team.
+      RSS: empty list. The path changes nothing in the physical layer: the noise of the radio stayed the same.
+      Confidence: high for the second and the third waypoint, because the recording shows them. Medium for the first, because it is not known when and how the program came. Source: S1, report 1 platform, S2, report 2 incident. All are synthetic.
+    sources:
+    - title: 'S2: Quendale Aerial, incident report of 2026-10-23. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The technical team found a program on the small computer that does not belong there.
+    - title: 'S2: Quendale Aerial, incident report of 2026-10-23. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The small computer, 192.0.2.50, sent a new flight plan with 3 points. The autopilot accepted it.
+    - title: 'S1: Quendale Aerial, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The drone saves a recording of the network inside the drone.
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:DET:Detection Signature:00
+    short_name: Flight plan from a wrong sender
+    description: 'The rule reads each new flight plan. It gives an alert when the plan comes from any sender other than the ground station of the pilot. It ran only on simulated records. Not operational: a proposal. It covers AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S1, report 1 platform, S2, report 2 incident. All are synthetic.'
+    sources:
+    - title: 'S2: Quendale Aerial, incident report of 2026-10-23. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: it gives an alert when a flight plan comes from a sender that is not the pilot's ground station. It has run only on this recording.
+    - title: 'S1: Quendale Aerial, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The pilot's ground station has the system ID 255 and the component ID 190.
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TDM
+    source: synthetic
+    rule:
+      name: Flight plan from a wrong sender
+      format: RootA with Elastic ES|QL
+      severity: high
+      text: |
+        name: Flight plan from a wrong sender
+        details: 'Possible benign causes: a test of the technical team with a second computer, or a new ground station program with another component ID. Known limits: the recording is read after the flight, so the alert comes late. The rule is silent if the adversary controls the ground station of the pilot. Required source: RDS:01, unassessed. Owner: technical team. Index and field names are proposals. The query ran in a test Elasticsearch 9.5.9 on small test records, and the rule was not made in Elastic.'
+        author: Proposed, not reviewed
+        severity: high
+        type: alert
+        class: behavioral
+        date: '2026-12-30'
+        detection:
+          language: elastic-esql-query
+          body: |-
+            FROM quendale-mavlink-*
+            | WHERE mavlink.message == "MISSION_COUNT"
+            | WHERE mavlink.system_id != 255 OR mavlink.component_id != 190 OR source.ip != "192.0.2.20" OR mavlink.component_id IS NULL OR source.ip IS NULL
+            | KEEP @timestamp, source.ip, mavlink.system_id, mavlink.component_id, mavlink.count
+        logsource:
+          product: elastic
+          service: mavlink-recording
+        references:
+        - AN:THR:Threat:00
+        - AN:ATT:Attack Path:00
+        - 'S1: Quendale Aerial, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        - 'S2: Quendale Aerial, incident report of 2026-10-23. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+        tags: meteorstorm
+        version: '1.0'
+        meteorstorm:
+          pce: PCE:AE:Aerial:00
+          seg: SEG:LO:Low Altitude:00
+          svc: SVC:CP:Control Plane:00
+          ast: AST:DA:Data:00
+          playbook: PB-00
+          an:
+            eten: AN:DET:Detection Signature:00
+            tdm: AST:DA:Data:00
+    playbook:
+      name: Flight plan from a wrong sender
+      owner: Security Operations
+      steps:
+      - 'Is the alert real, and is it aimed at us? Ask the pilot: did the new plan come from your side?'
+      - 'Only if the pilot can see the drone: change to manual flight and land it.'
+      - 'If the drone is not in sight, manual flight is not safe: keep people away from the place where the plan ends, and call its owner.'
+      - After the landing, take the cable of the small computer off, and keep its memory as evidence.
+      - Load the approved flight plan again and compare the number of its points.
+      - Security Operations tells the head of flight operations and the owner of the place, and starts the 24-hour clock when the company becomes aware.
+      text: |
+        playbook: PB-00
+        name: Flight plan from a wrong sender
+        covers: AN:DET:Detection Signature:00
+        tdm: AST:DA:Data:00
+        trigger: 'AN:DET:Detection Signature:00 on AST:DA:Data:00. Confidence: medium. One plan from another sender is enough for the question to the pilot. High confidence needs the answer of the pilot.'
+        roles:
+          accountable: Mission Lead
+          cyber: Security Operations
+          space: Satellite Operations
+        actions:
+        - id: ACT:00
+          stage: assess
+          domain: cyber
+          action: 'Is the alert real, and is it aimed at us? Ask the pilot: did the new plan come from your side?'
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:01
+          stage: contain
+          domain: space
+          action: 'Only if the pilot can see the drone: change to manual flight and land it.'
+          element: AST:HW:Hardware:00
+          why: 'Space: it changes the flight, which is mission operational state.'
+          reversibility: disruptive
+          level: collaborative
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c:
+            - Security Operations
+            i:
+            - Mission Lead
+        - id: ACT:02
+          stage: contain
+          domain: space
+          action: 'If the drone is not in sight, manual flight is not safe: keep people away from the place where the plan ends, and call its owner.'
+          element: AST:DA:Data:00
+          why: 'Space: it is a decision about the flight.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:03
+          stage: contain
+          domain: cyber
+          action: After the landing, take the cable of the small computer off, and keep its memory as evidence.
+          element: AST:HW:Hardware:02
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:04
+          stage: recover
+          domain: space
+          action: Load the approved flight plan again and compare the number of its points.
+          element: AST:DA:Data:00
+          why: 'Space: it changes the flight plan.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:05
+          stage: report
+          domain: cyber
+          action: Security Operations tells the head of flight operations and the owner of the place, and starts the 24-hour clock when the company becomes aware.
+          element: AST:DA:Data:02
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+  - eten: AN:RES:Resilience Measure:00
+    short_name: Signed flight plans
+    description: 'Goal: Adapt, because the measure changes the drone so that the same path does not work twice. 1. The small computer gets no cable to the autopilot during a flight. 2. The autopilot accepts a flight plan only with a valid MAVLink signature, a proof that the sender has the secret key. Anticipate is rejected: the way into the small computer is not known, so it cannot be removed. Withstand is rejected: the drone does not continue its mission with a false plan. Recover is rejected: the approved plan alone can be replaced again. Recurrence, counted in threat, path and signature as target, as waypoint and as place of observation: Flight plan 5, Small computer 2, Network inside the drone 2. Lifecycle: reachable. The drone is on the ground after each flight. Cadence: phased. Now: part 1. Planned: part 2, in the first quarter of 2027. Compensating control: no cable during a flight, applied to Network inside the drone. Residual risk: until the signature is installed, the autopilot
+      accepts a plan from each sender on its network. Owner: the head of flight operations. Closed when the autopilot refuses a plan without a valid signature. Satellite Operations: the pilots fly without the cable and train the change to manual flight. Satellite Design and Engineering: the technical team installs the new autopilot program and the key. The parts of the two departments are proposals. It counters AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S2, report 2 incident. All are synthetic.'
+    sources:
+    - title: 'S2: Quendale Aerial, incident report of 2026-10-23. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: the small computer gets no cable to the autopilot during a flight
+    - title: 'S2: Quendale Aerial, incident report of 2026-10-23. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: the autopilot accepts a flight plan only with a valid MAVLink signature
+    - title: 'S2: Quendale Aerial, incident report of 2026-10-23. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The head of flight operations owns the risk that remains.
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TRE
+    source: synthetic
+- name: Blackmere Ground Station incident (training)
+  tlp: tlp:clear
+  pces:
+  - eten: PCE:TE:Terrestrial:00
+    short_name: Station on land
+    description: The land zone with the antennas and the networks of the station; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Blackmere Ground Station, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: Blackmere Ground Station is a station on land with antennas for satellites.
+    segments:
+    - eten: SEG:GR:Ground:00
+      short_name: Station enclave
+      description: The enclave of services and assets on land that rents time at its antennas to satellite operators.
+      sources:
+      - title: 'S1: Blackmere Ground Station, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        url: ''
+        source: S1
+        passage: It rents time to satellite operators.
+      services:
+      - eten: SVC:CP:Control Plane:00
+        short_name: Access control service
+        description: The service that checks the password of the Wi-Fi.
+        sources:
+        - title: 'S1: Blackmere Ground Station, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The access control service checks the password of the Wi-Fi.
+        assets:
+        - eten: AST:DA:Data:00
+          short_name: Wi-Fi password
+          description: The stored shared password of the maintenance Wi-Fi, which was not changed since April 2026.
+          sources:
+          - title: 'S1: Blackmere Ground Station, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The access point stores the password and gives each device a network address.
+        - eten: AST:DA:Data:01
+          short_name: List of known devices
+          description: The stored list of the devices that may use the maintenance network.
+          sources:
+          - title: 'S1: Blackmere Ground Station, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The password of the maintenance Wi-Fi, the list of known devices, the log of the transmitter and the pass schedule.
+        - eten: AST:HW:Hardware:00
+          short_name: Access point
+          description: The physical access point of the maintenance Wi-Fi.
+          sources:
+          - title: 'S1: Blackmere Ground Station, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The access point stores the password and gives each device a network address.
+        - eten: AST:HW:Hardware:04
+          short_name: Wi-Fi sensor
+          description: The physical sensor under the roof that writes down each message of the maintenance Wi-Fi and its signal strength.
+          sources:
+          - title: 'S1: Blackmere Ground Station, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: A sensor under the roof listens to the maintenance Wi-Fi at all times.
+      - eten: SVC:CP:Control Plane:01
+        short_name: Maintenance service
+        description: The service that gives technicians and contractors access to the maintenance network.
+        sources:
+        - title: 'S1: Blackmere Ground Station, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The maintenance service gives technicians and contractors access to the maintenance network.
+        assets:
+        - eten: AST:HW:Hardware:01
+          short_name: Old status computer
+          description: The physical computer with one network card in the maintenance network, 198.51.100.20, and one in the command network, 203.0.113.20, which passes packets between the two.
+          sources:
+          - title: 'S1: Blackmere Ground Station, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: It passes packets between the two networks
+        - eten: AST:SI:Signal:00
+          short_name: Maintenance Wi-Fi
+          description: The transmitted Wi-Fi signal with the name blackmere-maintenance, protected by WPA2 with one shared password.
+          sources:
+          - title: 'S1: Blackmere Ground Station, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The technicians use the maintenance Wi-Fi with the name blackmere-maintenance.
+          additional_parents:
+          - SVC:CP:Control Plane:00
+      - eten: SVC:DP:Data Plane:00
+        short_name: Transmission service
+        description: The service that sends commands to the satellites.
+        sources:
+        - title: 'S1: Blackmere Ground Station, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The transmission service sends commands to the satellites.
+        assets:
+        - eten: AST:DA:Data:02
+          short_name: Log of the transmitter
+          description: The stored log of each time when the transmitter is switched on or off.
+          sources:
+          - title: 'S1: Blackmere Ground Station, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The station writes a log of each time when it is switched on or off.
+        - eten: AST:DA:Data:03
+          short_name: Pass schedule
+          description: The stored schedule of the passes of the satellites.
+          sources:
+          - title: 'S1: Blackmere Ground Station, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: the log of the transmitter and the pass schedule
+          additional_parents:
+          - SVC:DP:Data Plane:01
+        - eten: AST:HW:Hardware:02
+          short_name: Station equipment
+          description: The physical equipment, address 203.0.113.30, which gives each command to the transmitter and does not check the sender.
+          sources:
+          - title: 'S1: Blackmere Ground Station, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The station equipment gives each command to the transmitter and does not check the sender.
+        - eten: AST:HW:Hardware:03
+          short_name: Transmitter
+          description: The physical transmitter, which is on only for a pass of a satellite.
+          sources:
+          - title: 'S1: Blackmere Ground Station, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: It is on only for a pass of a satellite.
+      - eten: SVC:DP:Data Plane:01
+        short_name: Reception service
+        description: The service that receives telemetry.
+        sources:
+        - title: 'S1: Blackmere Ground Station, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The reception service receives telemetry.
+  analytics:
+  - eten: AN:THR:Threat:00
+    short_name: Use of the maintenance access
+    description: 'An unknown adversary used the maintenance access without permission, with the stored password of the maintenance Wi-Fi. Assessed capability: a device near the station, 02:5e:20:00:19:1b, that knows the password, searches the network and sends a packet over the old status computer into the command network. Effect: one packet from 198.51.100.83 reached the station equipment on 2026-10-21 at 05:58:10, and the equipment gave it to the transmitter. Confidence: high for the use of the password, because the log of the access point and the Wi-Fi sensor show the join. Low for the person and the purpose: no source states them, and the first join could have been automatic. Excluded: the transmitter disturbed the drone. Gate: it is not adversary activity, and the transmitter was off until 05:55:00. Excluded: a second device with a copied address. Gate: the signal and the message counter show one transmitter. Coverage: Station enclave, the one segment in scope. The shared note connects
+      this chain with the incidents of two other companies: the address 198.51.100.83 belongs to the device that joined at 05:21. Source: S1, report 1 platform, S2, report 2 incident, S3, shared note of the three companies, S4, statement of the network team. All are synthetic.'
+    sources:
+    - title: 'S2: Blackmere Ground Station, incident report of 2026-10-23. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: An unknown device used the maintenance access without permission.
+    - title: 'S2: Blackmere Ground Station, incident report of 2026-10-23. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The adversary used the stored password of the maintenance Wi-Fi, which was not changed since the visit of a contractor in April 2026.
+    - title: 'S1: Blackmere Ground Station, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The password was not changed since April 2026.
+    - title: 'S3: Quendale Aerial, Blackmere Ground Station, Corvantis Orbital, shared note of 2026-10-24. SYNTHETIC: hypothetical companies for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S3
+      passage: 'Blackmere: our access point gave it to this device at 05:21.'
+    - title: 'S4: Blackmere Ground Station, statement of the owner of the Wi-Fi sensor, 2026-10-24. SYNTHETIC: a hypothetical document for training. No fact here is real.'
+      url: ''
+      source: S4
+      passage: The log has each device that joins, and we can search it for one year.
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:ATT:Attack Path:00
+    short_name: Wi-Fi to command network
+    description: |-
+      Waypoints: SVC:CP:Control Plane:00 Access control service, then AST:HW:Hardware:01 Old status computer, then AST:HW:Hardware:02 Station equipment. Entry: the adversary must join with the password, 2026-10-21 at 05:21:33. RDS:00 observes it. Next: the packet must go over the old status computer, which passes it on, 05:58:10. RDS:01 observes it. Objective: the station equipment must receive the packet and give it to the transmitter. RDS:02 observes it, because the source address is not in the command network. The search from 05:41 to 05:56 leaves records in the same Wi-Fi sensor and is not a waypoint of its own.
+      RDS:00 | Log of the access point with each device that joins | observed on Access control service | Available: it can be searched for one year.
+      RDS:01 | Record of the Wi-Fi sensor with the packet to the command network | observed on Old status computer | unassessed. Owner: network team.
+      RDS:02 | Recording of the command network with the source address | observed on Station equipment | unassessed. Owner: network team.
+      RSS:00 | Signal strength of each device at the sensor | observed on Maintenance Wi-Fi | Partial: the sensor keeps the record for one hour only, and it stands at one place. Owner: network team.
+      Confidence: high for the three waypoints, because the log and the recordings show the same address. Source: S1, report 1 platform, S2, report 2 incident, S4, statement of the network team. All are synthetic.
+    sources:
+    - title: 'S2: Blackmere Ground Station, incident report of 2026-10-23. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The device 02:5e:20:00:19:1b joined the maintenance Wi-Fi with the correct password.
+    - title: 'S2: Blackmere Ground Station, incident report of 2026-10-23. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The old status computer passed it on.
+    - title: 'S4: Blackmere Ground Station, statement of the owner of the Wi-Fi sensor, 2026-10-24. SYNTHETIC: a hypothetical document for training. No fact here is real.'
+      url: ''
+      source: S4
+      passage: 'State of the source: Partial.'
+    - title: 'S4: Blackmere Ground Station, statement of the owner of the Wi-Fi sensor, 2026-10-24. SYNTHETIC: a hypothetical document for training. No fact here is real.'
+      url: ''
+      source: S4
+      passage: 'State of the source: Available.'
+    - title: 'S1: Blackmere Ground Station, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: changes neither the addresses nor the identification of a packet
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:DET:Detection Signature:00
+    short_name: Correct password, unknown device
+    description: 'The rule reads each join to the maintenance Wi-Fi. It gives an alert when a device has the correct password and is not in the list of known devices. Not operational: a proposal. It covers AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S2, report 2 incident, S4, statement of the network team. All are synthetic.'
+    sources:
+    - title: 'S2: Blackmere Ground Station, incident report of 2026-10-23. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The access point gives an alert when a device with the correct password is not in the list of known devices. The rule was tested with this record.
+    - title: 'S4: Blackmere Ground Station, statement of the owner of the Wi-Fi sensor, 2026-10-24. SYNTHETIC: a hypothetical document for training. No fact here is real.'
+      url: ''
+      source: S4
+      passage: The log has each device that joins, and we can search it for one year.
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TDM
+    source: synthetic
+    rule:
+      name: Correct password, unknown device
+      format: RootA with Elastic ES|QL
+      severity: high
+      text: |
+        name: Correct password, unknown device
+        details: 'Possible benign causes: a new device of a technician that nobody wrote into the list, or a phone that changes its hardware address. Known limits: a hardware address can be copied. The rule is silent if the adversary uses the address of a known device. Required source: RDS:00, Available: the log of the access point. Index and field names are proposals. The query ran in a test Elasticsearch 9.5.9 on small test records, and the rule was not made in Elastic.'
+        author: Proposed, not reviewed
+        severity: high
+        type: alert
+        class: behavioral
+        date: '2026-12-30'
+        detection:
+          language: elastic-esql-query
+          body: |-
+            FROM blackmere-access-point-*
+            | WHERE event.action == "wifi-join" AND event.outcome == "success"
+            | WHERE NOT source.mac IN ("02:5e:20:00:00:20", "02:5e:20:00:00:31", "02:5e:20:00:00:32") OR source.mac IS NULL
+            | KEEP @timestamp, source.mac, source.ip
+        logsource:
+          product: elastic
+          service: access-point
+        references:
+        - AN:THR:Threat:00
+        - AN:ATT:Attack Path:00
+        - 'S2: Blackmere Ground Station, incident report of 2026-10-23. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+        - 'S4: Blackmere Ground Station, statement of the owner of the Wi-Fi sensor, 2026-10-24. SYNTHETIC: a hypothetical document for training. No fact here is real.'
+        tags: meteorstorm
+        version: '1.0'
+        meteorstorm:
+          pce: PCE:TE:Terrestrial:00
+          seg: SEG:GR:Ground:00
+          svc: SVC:CP:Control Plane:00
+          ast: AST:DA:Data:00
+          playbook: PB-00
+          an:
+            eten: AN:DET:Detection Signature:00
+            tdm: AST:DA:Data:00
+    playbook:
+      name: Correct password, unknown device
+      owner: Security Operations
+      steps:
+      - Compare the hardware address with the list of known devices and with the plan of the visits. Is this alert real, and is it aimed at us?
+      - Save the record of the Wi-Fi sensor now, because it is kept for one hour only.
+      - Change the password of the maintenance Wi-Fi.
+      - Take the old status computer off both networks.
+      - Give the new password only to the known devices.
+      - Security Operations calls the satellite operator that has the pass, tells the station manager, and starts the 24-hour clock when the station becomes aware.
+      text: |
+        playbook: PB-00
+        name: Correct password, unknown device
+        covers: AN:DET:Detection Signature:00
+        tdm: AST:DA:Data:00
+        trigger: 'AN:DET:Detection Signature:00 on AST:DA:Data:00. Confidence: medium. One unknown device can be a new device of a technician. High confidence needs the answer of the station team. The first actions close only the maintenance Wi-Fi.'
+        roles:
+          accountable: Mission Lead
+          cyber: Security Operations
+          space: Satellite Operations
+        actions:
+        - id: ACT:00
+          stage: assess
+          domain: cyber
+          action: Compare the hardware address with the list of known devices and with the plan of the visits. Is this alert real, and is it aimed at us?
+          element: AST:DA:Data:01
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:01
+          stage: assess
+          domain: cyber
+          action: Save the record of the Wi-Fi sensor now, because it is kept for one hour only.
+          element: AST:HW:Hardware:04
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:02
+          stage: contain
+          domain: cyber
+          action: Change the password of the maintenance Wi-Fi.
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:03
+          stage: contain
+          domain: cyber
+          action: Take the old status computer off both networks.
+          element: AST:HW:Hardware:01
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:04
+          stage: recover
+          domain: cyber
+          action: Give the new password only to the known devices.
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:05
+          stage: report
+          domain: cyber
+          action: Security Operations calls the satellite operator that has the pass, tells the station manager, and starts the 24-hour clock when the station becomes aware.
+          element: AST:HW:Hardware:02
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+  - eten: AN:RES:Resilience Measure:00
+    short_name: New password after each visit
+    description: 'Goal: Adapt, because the measure changes the station so that the same path does not work twice. 1. The password of the maintenance Wi-Fi changes after each visit of a contractor. 2. The old status computer is removed, so there is no bridge between the two networks. Anticipate is rejected: a new password can also be saved on a device of a contractor, so the opportunity is smaller and not gone. Withstand is rejected: the measure does not act while the adversary is in the network. Recover is rejected: one new password alone would be old again after the next visit. Recurrence, counted in threat, path and signature as target, as waypoint and as place of observation: Wi-Fi password 3, Access control service 2, Old status computer 2, Station equipment 2, Maintenance Wi-Fi 1. Lifecycle: reachable. The password and the computer are in the station. Cadence: in-force. Both parts are in operation since 2026-10-22. Limit of the measure: a new password can also be saved on a device of
+      a contractor, and the station manager knows it. Satellite Operations: the station team tells the network team about each visit. Satellite Design and Engineering: the network team changes the password and keeps the two networks separate. The parts of the two departments are proposals. It counters AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S2, report 2 incident. All are synthetic.'
+    sources:
+    - title: 'S2: Blackmere Ground Station, incident report of 2026-10-23. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: the password of the maintenance Wi-Fi changes after each visit of a contractor. The old status computer is removed.
+    - title: 'S2: Blackmere Ground Station, incident report of 2026-10-23. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: a new password can also be saved on a device of a contractor
+    target_refs:
+    - AST:DA:Data:00
+    target_type: TRE
+    source: synthetic
+- name: Corvantis Orbital incident (training)
+  tlp: tlp:clear
+  pces:
+  - eten: PCE:OR:Orbital:00
+    short_name: Low Earth orbit
+    description: The low Earth orbit zone where the satellite operates; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Corvantis Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: operates one satellite in a low Earth orbit
+    segments:
+    - eten: SEG:SP:Space:00
+      short_name: Satellite enclave
+      description: The enclave of services and assets in orbit that operates the satellite.
+      sources:
+      - title: 'S1: Corvantis Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        url: ''
+        source: S1
+        passage: operates one satellite in a low Earth orbit
+      services:
+      - eten: SVC:CP:Control Plane:00
+        short_name: Command service
+        description: The service that sends commands to the satellite and checks them on board.
+        sources:
+        - title: 'S1: Corvantis Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The command service sends commands to the satellite and checks them on board.
+        additional_parents:
+        - SEG:GR:Ground:00
+        assets:
+        - eten: AST:HY:Hybrid:00
+          short_name: Command network
+          description: The combined hardware and software of the network over which mission control sends each command to the equipment of the station.
+          sources:
+          - title: 'S1: Corvantis Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: sends each command over the command network to the equipment of the station, 203.0.113.30, UDP port 10025
+        - eten: AST:HW:Hardware:00
+          short_name: Station equipment
+          description: The physical equipment of the rented station, address 203.0.113.30, which sends the commands to the transmitter.
+          sources:
+          - title: 'S1: Corvantis Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The transmission list of the station equipment, which Corvantis receives after each pass
+        - eten: AST:HW:Hardware:01
+          short_name: Mission control computer
+          description: The physical computer of mission control, address 203.0.113.10.
+          sources:
+          - title: 'S1: Corvantis Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The mission control computer, 203.0.113.10
+        - eten: AST:DA:Data:00
+          short_name: List of sent commands
+          description: The stored list of the commands that mission control sent.
+          sources:
+          - title: 'S1: Corvantis Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The list of the commands that mission control sent
+        - eten: AST:DA:Data:01
+          short_name: Secret key
+          description: The stored secret key that only mission control and the satellite have.
+          sources:
+          - title: 'S1: Corvantis Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: It is calculated with a secret key that only mission control and the satellite have.
+        - eten: AST:DA:Data:03
+          short_name: Pass schedule
+          description: The stored schedule of the passes.
+          sources:
+          - title: 'S1: Corvantis Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: the telemetry archive and the pass schedule
+          additional_parents:
+          - SVC:CP:Control Plane:01
+      - eten: SVC:DP:Data Plane:00
+        short_name: Payload service
+        description: The service that delivers the data of the satellite to the customers.
+        sources:
+        - title: 'S1: Corvantis Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The payload service delivers the data of the satellite to the customers.
+  - eten: PCE:TE:Terrestrial:00
+    short_name: Mission control on land
+    description: The land zone with mission control and the rented ground station; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Corvantis Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: Its mission control is on land.
+    segments:
+    - eten: SEG:GR:Ground:00
+      short_name: Commanding enclave
+      description: The enclave of services and assets on land that sends the commands through the rented station.
+      sources:
+      - title: 'S1: Corvantis Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        url: ''
+        source: S1
+        passage: It rents time at Blackmere Ground Station.
+      services:
+      - eten: SVC:CP:Control Plane:01
+        short_name: Telemetry service
+        description: The service that receives the state of the satellite.
+        sources:
+        - title: 'S1: Corvantis Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+          url: ''
+          source: S1
+          passage: The telemetry service receives the state of the satellite.
+        additional_parents:
+        - SEG:SP:Space:00
+        assets:
+        - eten: AST:DA:Data:02
+          short_name: Telemetry archive
+          description: The stored telemetry, with the counter of accepted commands and the counter of rejected commands.
+          sources:
+          - title: 'S1: Corvantis Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+            url: ''
+            source: S1
+            passage: The second data byte is the counter of rejected commands.
+  analytics:
+  - eten: AN:THR:Threat:00
+    short_name: False command to the satellite
+    description: 'An unknown adversary sent one false command that was directed at the command service of the satellite. Assessed capability: reach the station equipment from the address 198.51.100.83 and build a complete command packet. The adversary did not have the secret key. Effect: none on the satellite. The satellite refused the command on 2026-10-21 at 05:58, because its proof was wrong. That the attempt failed is a good result, and the threat is still a threat. Confidence: high for the false command, because the recording, the transmission list and the counter of rejected commands agree. Low for the person and the purpose: no source states who sent it and what it was for. Excluded: a radio error. Gate: it is not adversary activity, and the recording shows a complete command from a foreign address. Excluded: a mistake of mission control. Gate: the list of sent commands has three commands in this pass. Coverage: Satellite enclave and Commanding enclave, because the command service
+      is in both. The shared note connects this chain with the incidents of two other companies: the refused command came from 198.51.100.83. Source: S1, report 1 platform, S2, report 2 incident, S3, shared note of the three companies. All are synthetic.'
+    sources:
+    - title: 'S2: Corvantis Orbital, incident report of 2026-10-23. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: One false command was directed at the command service of the satellite.
+    - title: 'S2: Corvantis Orbital, incident report of 2026-10-23. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The satellite refused it, because its proof was wrong.
+    - title: 'S1: Corvantis Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The satellite refuses a command with a wrong proof.
+    - title: 'S3: Quendale Aerial, Blackmere Ground Station, Corvantis Orbital, shared note of 2026-10-24. SYNTHETIC: hypothetical companies for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S3
+      passage: 'Corvantis: the refused command of 05:58:10 came from this address.'
+    target_refs:
+    - SVC:CP:Control Plane:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:ATT:Attack Path:00
+    short_name: Foreign address to command
+    description: |-
+      Waypoints: AST:HY:Hybrid:00 Command network, then AST:HW:Hardware:00 Station equipment, then SVC:CP:Control Plane:00 Command service. Entry: the adversary must send a packet into the command network, 2026-10-21 at 05:58:10. RDS:00 observes it, because the address 198.51.100.83 is foreign there. Next: the station equipment must send the false command to the satellite. RDS:01 observes it. Objective: the command service on board must accept the command. It did not. RDS:02 observes the attempt, because the counter of rejected commands goes from 0 to 1.
+      RDS:00 | Recording of the command network with the source address of each command | observed on Command network | unassessed. Owner: security team.
+      RDS:01 | Transmission list of the station equipment, with the time of each command | observed on Station equipment | unassessed. Owner: security team.
+      RDS:02 | Telemetry with the counters of accepted and rejected commands | observed on Command service | unassessed. Owner: satellite operations.
+      RSS: empty list. No source measured the radio signal.
+      Confidence: high for the three waypoints, because each one left a record. Source: S1, report 1 platform, S2, report 2 incident. All are synthetic.
+    sources:
+    - title: 'S2: Corvantis Orbital, incident report of 2026-10-23. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: It came from the address 198.51.100.83.
+    - title: 'S2: Corvantis Orbital, incident report of 2026-10-23. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The transmission list of the station equipment says that this command went to the transmitter in the same second.
+    - title: 'S2: Corvantis Orbital, incident report of 2026-10-23. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: 'The telemetry said: accepted 42, rejected 1.'
+    - title: 'S1: Corvantis Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: the time of each command that went to the transmitter
+    target_refs:
+    - SVC:CP:Control Plane:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:DET:Detection Signature:00
+    short_name: Rejected command not in the list
+    description: 'The rule compares the counter of rejected commands with the list of the commands that mission control sent. It gives an alert when the counter goes up and the list does not explain it. Not operational: a proposal. It covers AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S1, report 1 platform, S2, report 2 incident. All are synthetic.'
+    sources:
+    - title: 'S2: Corvantis Orbital, incident report of 2026-10-23. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: mission control gets an alert when the satellite counts a rejected command that is not in the list of sent commands
+    - title: 'S1: Corvantis Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+      url: ''
+      source: S1
+      passage: The second data byte is the counter of rejected commands.
+    target_refs:
+    - SVC:CP:Control Plane:00
+    target_type: TDM
+    source: synthetic
+    rule:
+      name: Rejected command not in the list
+      format: RootA with Elastic ES|QL
+      severity: high
+      text: |
+        name: Rejected command not in the list
+        details: 'Possible benign causes: a command that mission control sent by hand and did not write into the list, or a restart of the counters on board. Known limits: the rule counts for one pass. A command that arrives before the first telemetry of the pass is not counted. The rule does not say who sent the command. Required source: RDS:02, unassessed. Owner: satellite operations. Index and field names are proposals. The query ran in a test Elasticsearch 9.5.9 on small test records, and the rule was not made in Elastic.'
+        author: Proposed, not reviewed
+        severity: high
+        type: alert
+        class: behavioral
+        date: '2026-12-30'
+        detection:
+          language: elastic-esql-query
+          body: |-
+            FROM corvantis-commanding-*
+            | STATS arrived = MAX(telemetry.accepted) - MIN(telemetry.accepted) + MAX(telemetry.rejected) - MIN(telemetry.rejected), rejected = MAX(telemetry.rejected) - MIN(telemetry.rejected), sent = COUNT(CASE(event.dataset == "sent-list", 1, null)) BY pass.id
+            | WHERE rejected > 0 AND arrived > sent
+        logsource:
+          product: elastic
+          service: telemetry
+        references:
+        - AN:THR:Threat:00
+        - AN:ATT:Attack Path:00
+        - 'S1: Corvantis Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.'
+        - 'S2: Corvantis Orbital, incident report of 2026-10-23. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+        tags: meteorstorm
+        version: '1.0'
+        meteorstorm:
+          pce: PCE:OR:Orbital:00
+          seg: SEG:SP:Space:00
+          svc: SVC:CP:Control Plane:00
+          playbook: PB-00
+          an:
+            eten: AN:DET:Detection Signature:00
+            tdm: SVC:CP:Control Plane:00
+    playbook:
+      name: Rejected command not in the list
+      owner: Security Operations
+      steps:
+      - Compare the counters of this pass with the list of sent commands. Is this alert real, and is it aimed at us?
+      - Stop commanding through this station.
+      - Call the ground station, give it the time of the command, and ask for the source address. Do not call only the satellite engineer.
+      - Send commands through this station again only when the reason is known.
+      - Security Operations writes down the packet, the counters and what is not known, tells the mission manager, and starts the 24-hour clock when the company becomes aware.
+      text: |
+        playbook: PB-00
+        name: Rejected command not in the list
+        covers: AN:DET:Detection Signature:00
+        tdm: SVC:CP:Control Plane:00
+        trigger: 'AN:DET:Detection Signature:00 on SVC:CP:Control Plane:00. Confidence: medium. One rejected command can be a radio error. High confidence needs the source address from the station. The first actions change nothing on board.'
+        roles:
+          accountable: Mission Lead
+          cyber: Security Operations
+          space: Satellite Operations
+        actions:
+        - id: ACT:00
+          stage: assess
+          domain: space
+          action: Compare the counters of this pass with the list of sent commands. Is this alert real, and is it aimed at us?
+          element: SVC:CP:Control Plane:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:01
+          stage: contain
+          domain: space
+          action: Stop commanding through this station.
+          element: SVC:CP:Control Plane:00
+          reversibility: disruptive
+          level: collaborative
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c:
+            - Security Operations
+            i:
+            - Mission Lead
+        - id: ACT:02
+          stage: contain
+          domain: cyber
+          action: Call the ground station, give it the time of the command, and ask for the source address. Do not call only the satellite engineer.
+          element: AST:HW:Hardware:00
+          why: 'Cyber: it is a question about the network of the station.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:03
+          stage: recover
+          domain: space
+          action: Send commands through this station again only when the reason is known.
+          element: SVC:CP:Control Plane:00
+          reversibility: disruptive
+          level: collaborative
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c:
+            - Security Operations
+            i:
+            - Mission Lead
+        - id: ACT:04
+          stage: report
+          domain: cyber
+          action: Security Operations writes down the packet, the counters and what is not known, tells the mission manager, and starts the 24-hour clock when the company becomes aware.
+          element: AST:DA:Data:02
+          why: 'Cyber: it is a report and changes no state of the satellite.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+  - eten: AN:RES:Resilience Measure:00
+    short_name: Alert and stop at this station
+    description: 'Goal: Adapt, because the measure changes the work of mission control, so that a second attempt through the same station is seen in the same pass. Mission control gets an alert when the satellite counts a rejected command that is not in its own list. Then it stops commanding through this station until the reason is known. The authentication on board stays as it is. Anticipate is rejected: Corvantis cannot close the network of the station; the check of the sender there is a request to the station and not in this chain. Withstand is rejected: the authentication on board does it already, and it stays as it is. Recover is rejected: nothing on board was changed, so nothing must be restored. Recurrence, counted in threat, path and signature as target, as waypoint and as place of observation: Command service 5, Command network 2, Station equipment 2. Lifecycle: reachable. The alert and the procedure are on land. Cadence: in-force. In operation since 2026-10-23. Limit of the measure:
+      it brings a call to the station and does not stop the next packet, and the mission manager knows it. Satellite Operations: satellite operations stops commanding and calls the station. Satellite Design and Engineering: no change: the authentication on board stays as it is. The parts of the two departments are proposals. It counters AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S2, report 2 incident. All are synthetic.'
+    sources:
+    - title: 'S2: Corvantis Orbital, incident report of 2026-10-23. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: Satellite operations then stops commanding through this station and calls the station.
+    - title: 'S2: Corvantis Orbital, incident report of 2026-10-23. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S2
+      passage: The authentication on board stays as it is. Corvantis asked Blackmere to check the sender of each command at the station.
+    target_refs:
+    - SVC:CP:Control Plane:00
+    target_type: TRE
+    source: synthetic

@@ -1,0 +1,22 @@
+TLP:CLEAR
+Blackmere Ground Station, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.
+
+Blackmere Ground Station is a station on land with antennas for satellites. It rents time to satellite operators. Corvantis Orbital is one of its customers.
+
+Maintenance network, 198.51.100.0/24. The technicians use the maintenance Wi-Fi with the name blackmere-maintenance. It is protected by WPA2 with one shared password. The access point stores the password and gives each device a network address. The password was not changed since April 2026.
+
+Command network, 203.0.113.0/24. The mission control of a customer sends its commands to the station equipment, 203.0.113.30, UDP port 10025. The station equipment gives each command to the transmitter and does not check the sender.
+
+Old status computer. It has two network cards, 198.51.100.20 in the maintenance network and 203.0.113.20 in the command network. It was installed eight years ago to show the state of the transmitter on the maintenance side. It passes packets between the two networks and changes neither the addresses nor the identification of a packet.
+
+Transmitter. It is on only for a pass of a satellite. The station writes a log of each time when it is switched on or off.
+
+Wi-Fi sensor. A sensor under the roof listens to the maintenance Wi-Fi at all times. It writes down each message and its signal strength. It keeps the record for one hour.
+
+Stored data. The password of the maintenance Wi-Fi, the list of known devices, the log of the transmitter and the pass schedule.
+
+Services. The transmission service sends commands to the satellites. The reception service receives telemetry. The maintenance service gives technicians and contractors access to the maintenance network. The access control service checks the password of the Wi-Fi.
+
+Records. The log of the access point, the record of the Wi-Fi sensor, the log of the transmitter and a recording of the command network.
+
+Teams. The station team operates the antennas and the transmitter. The network team operates the Wi-Fi, the networks and the sensor. The station manager decides.

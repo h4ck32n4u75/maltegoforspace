@@ -228,6 +228,10 @@ that puts the sent file together.
 The folder `scenarios/corrieshaw/` has a hypothetical company with a balloon in near space that carries a phone network. The phones lose
 their connection every ten minutes. It has two simulated reports, three graphs, and three packet captures.
 
+The folder `scenarios/quendale-blackmere-corvantis/` has three incidents in one hour: a drone lands on a roof, an unknown device joins
+the Wi-Fi of a ground station, and a satellite refuses a command. The three companies are hypothetical. It has seven simulated reports
+and statements, one shared note, four graphs, and three packet captures. Each company has its own chain.
+
 To make a chain of your own, copy the folder `aa22-076-satcom`, edit `scenarios.yaml`, and run:
 
 ```bash

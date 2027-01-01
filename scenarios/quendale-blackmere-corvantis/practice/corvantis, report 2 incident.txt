@@ -1,0 +1,22 @@
+TLP:CLEAR
+Corvantis Orbital, incident report of 2026-10-23. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.
+
+First sentence of satellite operations, written at 06:15. The counter of rejected commands went from 0 to 1 at 05:58, and nobody sent a command that was refused. Probably it was a radio error.
+
+Summary after the examination. One false command was directed at the command service of the satellite. It did not come from mission control. The satellite refused it, because its proof was wrong. The satellite operates normally.
+
+Timeline of 2026-10-21.
+05:56. The pass over Blackmere Ground Station began.
+05:57:40 and 05:57:55. Mission control sent the commands with the counts 41 and 42. The satellite accepted both.
+05:58:10. A command with the count 0 arrived at the station equipment. It came from the address 198.51.100.83. Mission control did not send it. The transmission list of the station equipment says that this command went to the transmitter in the same second.
+05:58:12. The telemetry said: accepted 42, rejected 1.
+05:58:20. Mission control sent the command with the count 43. The satellite accepted it.
+06:06. The pass ended.
+
+What is known about the adversary. The identity and the purpose are not known. The adversary could reach the station equipment and did not have the key. It is not known what the command was for.
+
+Other explanations that were examined.
+A radio error. The recording on the ground shows a complete command from a foreign address. The three commands of mission control were accepted. The report excludes a radio error.
+A mistake of mission control. The list of sent commands has three commands in this pass. The report excludes this cause.
+
+Lessons and decisions of the company. Since 2026-10-23, mission control gets an alert when the satellite counts a rejected command that is not in the list of sent commands. Satellite operations then stops commanding through this station and calls the station. The rule was tested with this recording. The authentication on board stays as it is. Corvantis asked Blackmere to check the sender of each command at the station. The mission manager owns the risk that remains.

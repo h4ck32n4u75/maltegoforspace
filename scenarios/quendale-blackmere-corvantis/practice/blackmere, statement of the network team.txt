@@ -1,0 +1,13 @@
+TLP:CLEAR
+Blackmere Ground Station, statement of the owner of the Wi-Fi sensor, 2026-10-24. SYNTHETIC: a hypothetical document for training. No fact here is real.
+
+From: network team, owner of the Wi-Fi sensor and of the access point.
+To: station manager.
+
+Question 1: do we have the signal strength of each device in the maintenance Wi-Fi?
+
+Answer: we assessed this source on 2026-10-24. The sensor measures it, but it keeps the record for one hour only, and it stands at one place. We cannot see the past, and we cannot calculate a position. State of the source: Partial.
+
+Question 2: do we have the log of the access point?
+
+Answer: we assessed this source on 2026-10-24. The log has each device that joins, and we can search it for one year. State of the source: Available.

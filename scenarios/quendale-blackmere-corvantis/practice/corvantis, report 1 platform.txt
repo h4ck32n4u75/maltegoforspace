@@ -1,0 +1,18 @@
+TLP:CLEAR
+Corvantis Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.
+
+Corvantis Orbital operates one satellite in a low Earth orbit. It rents time at Blackmere Ground Station. Its mission control is on land.
+
+Commands. The mission control computer, 203.0.113.10, sends each command over the command network to the equipment of the station, 203.0.113.30, UDP port 10025. The commands are space packets of the CCSDS standard with the application process identifier (APID) 100. The sequence count goes up by one with each command.
+
+Authentication. The last 8 bytes of each command are an authentication code, a proof that the sender has the key. It is calculated with a secret key that only mission control and the satellite have. The satellite refuses a command with a wrong proof. The commands are not encrypted. The form of this proof is invented for this exercise and belongs to no standard.
+
+Telemetry. The satellite sends its state every 2 seconds during a pass, as space packets with APID 101. The first data byte is the counter of accepted commands. The second data byte is the counter of rejected commands. After them come two temperatures and the seconds since the last start.
+
+Stored data. The list of the commands that mission control sent, the secret key, the telemetry archive and the pass schedule.
+
+Services. The command service sends commands to the satellite and checks them on board. The telemetry service receives the state of the satellite. The payload service delivers the data of the satellite to the customers.
+
+Records. The transmission list of the station equipment, which Corvantis receives after each pass: the time of each command that went to the transmitter. The list of sent commands, the telemetry archive, and a recording of the command network at the place where the station receives the commands for this satellite.
+
+Teams. Satellite operations operates the satellite and the commands. The security team operates the key, the accounts and the records. The mission manager decides.

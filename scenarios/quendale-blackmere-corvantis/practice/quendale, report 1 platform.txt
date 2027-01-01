@@ -1,0 +1,23 @@
+TLP:CLEAR
+Quendale Aerial, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real.
+
+Quendale Aerial inspects fences and power lines with drones. The drones fly in the lower atmosphere, below 120 metres. The company and its pilots are on land.
+
+Drone. The autopilot flies the drone along the stored flight plan. A radio on the drone receives the messages of the pilot's ground station. A small computer on the drone stores the pictures. The three devices are connected by a small network inside the drone.
+
+Network inside the drone
+192.0.2.1, autopilot
+192.0.2.20, radio
+192.0.2.50, small computer
+
+Messages. The messages have the format MAVLink. The pilot's ground station has the system ID 255 and the component ID 190. The autopilot accepts a flight plan and an order from each sender on the network inside the drone. It checks no signature. The last order is the valid one.
+
+Stored data. The flight plan, the settings of the autopilot, the flight log, the pictures, and on the small computer the saved Wi-Fi networks.
+
+Equipment list. The small computer of drone 3 has the Wi-Fi hardware address 02:5e:20:00:19:1b. It joins each Wi-Fi network that it has saved, as a phone does.
+
+Services. The flight control service flies the drone. The command service brings the orders of the pilot to the drone. The picture service stores the pictures. The software update service brings new programs to the small computer.
+
+Records. The autopilot writes a flight log in its own memory. The drone saves a recording of the network inside the drone. Both are read after the flight.
+
+Teams. The pilots operate the drones. The technical team operates the devices and the programs. The head of flight operations decides.

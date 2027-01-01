@@ -1,0 +1,26 @@
+TLP:CLEAR
+Blackmere Ground Station, incident report of 2026-10-23. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.
+
+First sentences of the station team, written at 06:30. A drone of a contractor is on our roof. It probably crashed. The Wi-Fi sensor has a line about an unknown device. Nobody had read it.
+
+Summary after the examination. An unknown device used the maintenance access without permission. It joined the maintenance Wi-Fi with the correct password. The adversary used the stored password of the maintenance Wi-Fi, which was not changed since the visit of a contractor in April 2026. Over the old status computer, the device sent one packet into the command network.
+
+Timeline of 2026-10-21.
+05:21:33. The device 02:5e:20:00:19:1b joined the maintenance Wi-Fi with the correct password. The signal at the sensor was weak, -74 dBm. The device got the address 198.51.100.83. It is not in the list of known devices.
+05:40. A drone landed on the roof. At 05:40:30 the signal of the device was very strong, -46 dBm.
+05:41 to 05:56. The device asked for one computer after the other in the maintenance network.
+05:55:00. The transmitter was switched on for a pass of the satellite of Corvantis Orbital.
+05:56. The device found the old status computer, 198.51.100.20. The pass began.
+05:58:10. The device sent one packet to the station equipment, 203.0.113.30. The old status computer passed it on.
+06:06. The pass ended, and the transmitter was switched off.
+06:10. The network team saved the record of the Wi-Fi sensor, because of the drone on the roof.
+
+Position of the landing. The station checked the last point of the second flight plan. It is the middle of the flat roof.
+
+What is known about the adversary. The identity and the purpose are not known. The first join could have been automatic, because the device knew the password. The search in the network was not automatic.
+
+Other explanations that were examined.
+The transmitter disturbed the drone. The transmitter was off until 05:55:00. The drone left its route at 05:31. The report excludes this cause.
+A second device with a copied address. The signal and the message counter of the device show one transmitter. The report found no sign of a second device.
+
+Lessons and decisions of the company. Since 2026-10-22, the password of the maintenance Wi-Fi changes after each visit of a contractor. The old status computer is removed. The access point gives an alert when a device with the correct password is not in the list of known devices. The rule was tested with this record. The station manager owns the risk that remains: a new password can also be saved on a device of a contractor.

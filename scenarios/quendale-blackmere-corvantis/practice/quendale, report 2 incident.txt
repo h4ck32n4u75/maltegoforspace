@@ -1,0 +1,24 @@
+TLP:CLEAR
+Quendale Aerial, incident report of 2026-10-23. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC.
+
+First sentences of the pilot, written at 06:20. The drone left its route at 05:31, flew to the station and landed on the roof at 05:40. I ordered it to come back, two times, and it did not. Probably the strong transmitter of the station disturbed it.
+
+Summary after the examination. The small computer on the drone sent a new flight plan to the autopilot without permission. The new plan replaced the plan of the pilot. The old plan had 14 points along the fence of the station. The new plan had 3 points and ended with a landing on the roof of the station. An unknown person controlled the small computer.
+
+Timeline of 2026-10-21.
+05:05:20. The pilot loaded the flight plan with 14 points.
+05:06. The drone started.
+05:31:08. The small computer, 192.0.2.50, sent a new flight plan with 3 points. The autopilot accepted it. The drone left its route.
+05:32:14. The pilot ordered the drone to return home. 0.7 seconds later, the small computer ordered it to follow the plan.
+05:33:02. The same happened a second time. The pilot did not change to manual flight, because the drone was behind the building and not in sight.
+05:40. The drone landed on the roof of the station. It has no damage.
+
+Radio link. The noise did not change during the flight, and no message is missing. The report excludes a disturbance of the radio link.
+
+Independent witness. The flight log of the autopilot shows the same changes at the same times.
+
+What is known about the adversary. The identity and the purpose are not known. The technical team found a program on the small computer that does not belong there. It is not known when and how it came. The last update of the small computer was made in a hotel, over a public Wi-Fi. This is a possible way, and not a fact.
+
+Earlier work at the station. In April 2026, a technician of Quendale repaired a camera at the gate of Blackmere Ground Station. The technician got the password of the maintenance Wi-Fi and used the small computer of drone 3 to test the camera. The small computer saved the password.
+
+Lessons and decisions of the company. Until a new autopilot program is installed, the small computer gets no cable to the autopilot during a flight. In the first quarter of 2027, the autopilot accepts a flight plan only with a valid MAVLink signature. A rule for the recording is written: it gives an alert when a flight plan comes from a sender that is not the pilot's ground station. It has run only on this recording. The pilots train the change to manual flight, and only with the drone in sight. If the drone is not in sight, the pilot keeps people away from the end of the flight plan and calls the owner of the place. The head of flight operations owns the risk that remains.

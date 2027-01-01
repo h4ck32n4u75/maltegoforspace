@@ -1,0 +1,15 @@
+TLP:CLEAR
+Quendale Aerial, Blackmere Ground Station, Corvantis Orbital, shared note of 2026-10-24. SYNTHETIC: hypothetical companies for training. No fact here is real. All times are UTC.
+
+This note has only the facts that connect the three incidents of 2026-10-21. Beside each fact is the company that confirmed it.
+
+1. The hardware address 02:5e:20:00:19:1b. Quendale: it belongs to the small computer of our drone 3. Blackmere: this device joined our maintenance Wi-Fi at 05:21:33.
+2. The network address 198.51.100.83. Blackmere: our access point gave it to this device at 05:21. Corvantis: the refused command of 05:58:10 came from this address.
+3. The packet of 05:58:10. Blackmere: it is in the record of our Wi-Fi sensor, sent by 02:5e:20:00:19:1b. Corvantis: the same packet, with the same identification, is in the recording of the command network.
+4. The times. 05:31:08, new flight plan (Quendale). 05:40, landing on the roof (Quendale, Blackmere). 05:58:12, rejected command (Corvantis).
+
+Clocks. The three companies compared their clocks with the same time server. The largest difference was under one second.
+
+Not known: who did it, how the small computer was taken over, and what the command was for.
+
+Each company adds a copy of this note to its own reports.
