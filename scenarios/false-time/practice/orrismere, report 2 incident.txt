@@ -1,0 +1,23 @@
+TLP:CLEAR
+Orrismere Air Survey, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.
+
+First sentence of the data team. The pictures of our camera have a time that does not fit the flight. Probably the camera is broken.
+
+Summary after the examination. The navigation signal that the aircraft receives was replaced by a false signal at the master clock. The time of the master clock was then 47 seconds ahead, and the position was false. The flight was safe, because the crew flew by sight.
+
+Timeline of 2026-12-09.
+11:10:09, true. The last correct time message of the master clock.
+11:10:10, true. The master clock lost the signal and stopped its messages.
+11:20:05, true. The master clock had a signal again and sent time messages again. The time was 47 seconds ahead. The position record says 48 degrees 8.0000 minutes north, 29 degrees 40.0000 minutes west, for the rest of the flight. The crew saw the town below the window.
+
+Signal record of the receiver. Before 11:10, the carrier-to-noise density was between 38 and 46 dB-Hz, different for each satellite. From 11:10:10 to 11:20:05 there was no signal, and the noise was high. After that, all satellites had the same value, 49 dB-Hz.
+
+Independent witness. The quartz clock of the recorder. Between the last correct message and the first false message, the recorder counted 596 seconds and the master clock counted 643 seconds.
+
+What is known about the adversary. The identity, the place of the transmitter and the purpose are not known. It is not known which receiver was meant, or if one was meant. The letter of the radio regulator of 2026-12-14 says: no test was registered in this region. The signal came from one direction on the ground. For ten minutes it was only noise, and then it imitated the satellites with a fixed place and a time 47 seconds ahead. The regulator concludes that it was sent on purpose, and gives its reasons.
+
+Other explanations that were examined.
+A broken camera. The camera used the time of the master clock correctly. The report excludes this cause.
+The difference between TAI and UTC. It is always 37 seconds and does not change during a flight. The report excludes this cause.
+
+Lessons and decisions of the company. The pictures after 11:20:05 are marked, and the company does not use them for maps. Since 2026-12-14, a rule compares the PTP time with the clock of the recorder and gives an alert when the difference changes by more than one second. It was tested on simulated logs only. In the second quarter of 2027, the master clock gets a better quartz clock, which keeps the time for one hour alone and refuses a jump. The head of survey owns the risk that remains.

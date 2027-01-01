@@ -1,0 +1,18 @@
+TLP:CLEAR
+Fallowbeck Lines, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.
+
+Fallowbeck Lines operates one cargo ship. On 2026-12-09 it was at anchor on the water near a small town. The shipping company has its office on land.
+
+Navigation. The satellite navigation receiver on the bridge receives the navigation signal of satellites in orbit. It is a Tarvane NR-4, program version 3.2. It sends the time and the position each second to the bridge network, as sentences of NMEA 0183: ZDA for the time, and GGA for the position. When it has no signal, it sends empty sentences and gives an alarm. The radar shows the coast and does not use the receiver.
+
+Bridge network. The receiver (192.0.2.10) sends to the chart display (192.0.2.20).
+
+Recorder. The voyage recorder listens to the bridge network. It has its own quartz clock. A person sets this clock one time in a month. The receiver does not set it.
+
+Signal record. The receiver measures the strength of each satellite, the noise and the lock status. It keeps these values for one day in its own memory. Then it writes over them. Nobody receives them.
+
+Services. The navigation service gives the position to the bridge. The time service gives the time to the devices of the ship. The anchor watch service gives an alarm when the position changes.
+
+Stored data. The recording of the bridge network, the charts and the signal record of the receiver.
+
+Teams. The bridge team operates the ship. The technical office on land operates the devices and the records. The master of the ship decides.

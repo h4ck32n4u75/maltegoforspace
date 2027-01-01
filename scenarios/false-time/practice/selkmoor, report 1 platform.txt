@@ -1,0 +1,22 @@
+TLP:CLEAR
+Selkmoor Ground Services, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.
+
+Selkmoor Ground Services operates two ground stations on land for satellites. The first station is near the town. The second station is 900 kilometres away.
+
+Time of the first station. The time server (192.0.2.5) receives the navigation signal of satellites in orbit with a receiver on the roof. It is a Kelmere GT-2, program version 5.1. The computers of the station ask this server for the time with NTP, the Network Time Protocol. They ask only this one server. If the receiver has no signal, the time server continues with its own clock.
+
+NTP on the computers. A computer does not accept a time at once if the difference is more than 0.125 seconds. It waits until 900 seconds have passed since its last accepted answer. If the difference is still there, it changes its clock in one step. If the difference is more than 1000 seconds, the program stops.
+
+Second station. Its time server (198.51.100.5) uses the same receiver with the same program version.
+
+Monitoring computer. The computer 192.0.2.40 asks both time servers and writes down the difference. It does not change its own clock with these answers.
+
+Recorder. The recorder of the network (192.0.2.50) is also an NTP client of 192.0.2.5.
+
+Signal record. The receiver on the roof writes down the strength of each satellite and the noise.
+
+Services. The time service gives the time to the computers. The reception service receives the data of the satellites. The monitoring service compares the two time servers.
+
+Stored data. The logs of the computers, the recording of the network, the signal record and the pass schedule.
+
+Teams. The station team operates the antennas. The network team operates the time servers, the computers and the logs. The station manager decides.

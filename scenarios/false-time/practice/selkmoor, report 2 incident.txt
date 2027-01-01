@@ -1,0 +1,26 @@
+TLP:CLEAR
+Selkmoor Ground Services, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.
+
+First sentence of the station team. After 11:35, our computers changed their time by 47 seconds, one after the other. Probably an update was wrong.
+
+Summary after the examination. The navigation signal that the station receives was replaced by a false signal at the receiver on the roof. The time server followed it and was 47 seconds ahead. The computers waited for about 15 minutes, as NTP orders, and then followed the time server.
+
+Timeline of 2026-12-09.
+11:10:10, true. The receiver on the roof lost the signal. The time server continued with its own clock, and its answers stayed correct.
+11:20:05, true. The receiver had a signal again. The answers of the time server were 47 seconds ahead from this moment on. The receiver reported the position 48 degrees 8.0000 minutes north, 29 degrees 40.0000 minutes west.
+About 11:35 to 11:37, true. The computers of the station changed their clocks by 47 seconds, one after the other.
+11:36:21, true. The clock of the recorder went from 11:36:21 to 11:37:08.
+14:10, true. The network team set all clocks back. The time from 14:10:00 to 14:10:47 is in the logs two times.
+
+Signal record of the receiver. Before 11:10, the carrier-to-noise density was between 38 and 46 dB-Hz, different for each satellite. From 11:10:10 to 11:20:05 there was no signal, and the noise was high. After that, all satellites had the same value, 50 dB-Hz.
+
+Independent witness. The time server of the second station, 900 kilometres away, uses the same satellites, the same receiver and the same program version. Its time did not change.
+
+What is known about the adversary. The identity, the place of the transmitter and the purpose are not known. It is not known which receiver was meant, or if one was meant. The letter of the radio regulator of 2026-12-14 says: no test was registered in this region. The signal came from one direction on the ground. For ten minutes it was only noise, and then it imitated the satellites with a fixed place and a time 47 seconds ahead. The regulator concludes that it was sent on purpose, and gives its reasons.
+
+Other explanations that were examined.
+A wrong update. No update was installed on this day. The report excludes this cause.
+A fault in the receiver. The same product in the second station had the correct time. The report excludes this cause.
+Deleted lines in the logs. Each log has a hole of 47 seconds, because the clock jumped. Nobody deleted lines.
+
+Lessons and decisions of the company. Since 2026-12-14, an alert comes when the two time servers differ by more than one second. The rule was tested on simulated logs only. In the first quarter of 2027, each computer asks at least four time servers in different places and believes the majority. The company keeps the original logs and writes the corrected time in a new column. The station manager owns the risk that remains.

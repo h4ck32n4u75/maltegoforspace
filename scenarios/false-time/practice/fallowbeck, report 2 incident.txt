@@ -1,0 +1,24 @@
+TLP:CLEAR
+Fallowbeck Lines, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.
+
+First sentence of the bridge team. At 11:20 our position jumped by 29 kilometres, although we are at anchor. Probably the receiver is broken.
+
+Summary after the examination. The navigation signal that the ship receives was replaced by a false signal at the receiver of the ship. The false signal gave a wrong position and a time that was 47 seconds ahead.
+
+Timeline of 2026-12-09.
+11:10:09, true. The last correct sentence of the receiver.
+11:10:10, true. The receiver lost the signal and sent empty sentences. An alarm rang. The officer on watch confirmed it, because this alarm comes in every harbor with high cranes.
+11:20:05, true. The receiver had a signal again. The alarm went away by itself. The receiver said 11:20:52. The position changed from 48 degrees 6.4120 minutes north, 30 degrees 3.1180 minutes west, to 48 degrees 8.0000 minutes north, 29 degrees 40.0000 minutes west. The radar showed the same coast as before.
+11:20:05 to the end of the recording, true. The receiver sent the false time and the false position each second, without a hole. So the false signal was on all the time.
+
+Signal record of the receiver. Before 11:10, the carrier-to-noise density was between 38 and 46 dB-Hz, different for each satellite. From 11:10:10 to 11:20:05 there was no signal, and the noise was high. After that, all satellites had the same value, 51 dB-Hz.
+
+Independent witness. The quartz clock of the voyage recorder did not jump. The radar shows that the ship did not move.
+
+What is known about the adversary. The identity, the place of the transmitter and the purpose are not known. It is not known which receiver was meant, or if one was meant. The letter of the radio regulator of 2026-12-14 says: no test was registered in this region. The signal came from one direction on the ground. For ten minutes it was only noise, and then it imitated the satellites with a fixed place and a time 47 seconds ahead. The regulator concludes that it was sent on purpose, and gives its reasons.
+
+Other explanations that were examined.
+A broken receiver. Three other receivers of other makers near the town showed the same position in the same minute. The report excludes this cause.
+A fault of the navigation satellites. A ground station 900 kilometres away had the correct time from the same satellites. The report excludes this cause.
+
+Lessons and decisions of the company. Since 2026-12-14, the crew compares the position with the radar in every watch. A rule compares the time of the receiver with the clock of the recorder and gives an alert when the difference changes by more than one second. It was tested on simulated logs only. In the second quarter of 2027, the ship gets a receiver that reports impossible and equal signals. The master of the ship owns the risk that remains.

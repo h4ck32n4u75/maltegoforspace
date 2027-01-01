@@ -1,0 +1,20 @@
+TLP:CLEAR
+Orrismere Air Survey, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.
+
+Orrismere Air Survey operates one survey aircraft with a crew. It flies at a height of 1500 metres and makes pictures of the ground. The company has its office on land.
+
+Time on board. The master clock receives the navigation signal of satellites in orbit. It is an Ostrel T-100, program version 2.7. It sends the time to the camera, the laser and the navigation computer with PTP, the Precision Time Protocol. The timestamps of PTP count in atomic time (TAI), which is 37 seconds ahead of UTC. When the master clock has no signal, it stops its messages. This is a setting of the maker.
+
+Network on board. The master clock (192.0.2.10) sends PTP messages to all devices, and the position to the navigation computer (192.0.2.30).
+
+Recorder. The recorder of the network has its own quartz clock. A person sets it one time in a month. The master clock does not set it.
+
+Pictures. The camera writes a time into each picture. Later, a program uses this time to find the position in the record of the navigation computer.
+
+Signal record. The master clock writes down the strength of each satellite and the noise.
+
+Services. The time service gives the time to the devices. The navigation service writes the position record. The picture service makes and stores the pictures.
+
+Stored data. The pictures, the position record, the signal record and the recording of the network.
+
+Teams. The crew operates the aircraft. The data team operates the pictures and the records. The head of survey decides.

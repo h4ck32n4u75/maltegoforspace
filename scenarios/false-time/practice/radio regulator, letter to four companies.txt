@@ -1,0 +1,14 @@
+TLP:CLEAR
+Radio regulator of the country, letter of 2026-12-14. SYNTHETIC: a hypothetical document for training. No fact here is real. All times are UTC.
+
+To: Fallowbeck Lines, Orrismere Air Survey, Selkmoor Ground Services, Penhallam Orbital.
+
+No test of a navigation signal was registered in this region for 2026-12-09.
+Our measuring station recorded a signal on the frequency of satellite navigation from 11:10 on, from one direction on the ground.
+From 11:10 to 11:20 it was only noise, strong enough to cover the real satellites in the whole town and on the water in front of it.
+From 11:20 on, without a pause and from the same direction, it imitated the real satellites, with a fixed place and a time 47 seconds ahead.
+
+We examined if this was an accident. A test device can also send a fixed place and a wrong time, and it can leak. But a device that leaks reaches a room or a building, and this signal reached receivers up to 15 kilometres from each other. A device that leaks does not first cover the real satellites for ten minutes. We asked the owners of such test devices in the region. None was switched on at this time.
+We conclude that the signal was sent on purpose.
+
+We do not know who sent the signal, why, and which receiver was meant. We search for the transmitter. Please send us your records.

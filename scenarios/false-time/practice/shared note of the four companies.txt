@@ -1,0 +1,12 @@
+TLP:CLEAR
+Fallowbeck Lines, Orrismere Air Survey, Selkmoor Ground Services, Penhallam Orbital, shared note of 2026-12-15. SYNTHETIC: hypothetical companies for training. No fact here is real. All times are UTC and true.
+
+This note has only the facts that the four companies have in common.
+
+1. At 11:10:10, the four receivers lost the navigation signal, within two seconds.
+2. At 11:20:05, the four receivers had a signal again. The time was 47 seconds ahead in all four.
+3. From 11:20:05 on, the four receivers reported the same position: 48 degrees 8.0000 minutes north, 29 degrees 40.0000 minutes west. The true places are within 15 kilometres of each other, and none of them is this one.
+4. Inside each receiver, all satellites had the same strength after 11:20:05: ship 51, aircraft 49, station 50, mission control 52 dB-Hz.
+5. The clocks that did not change: the recorder of the ship, the recorder of the aircraft, the second station of Selkmoor, and the clock on board the satellite.
+
+Not known: who sent the signal, from where, why, and who was meant.

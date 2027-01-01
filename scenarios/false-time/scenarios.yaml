@@ -1,0 +1,1499 @@
+# 4 hypothetical companies for training. SYNTHETIC: nothing here is real.
+# An example for training.
+# One root is one chain: no element names another chain.
+# Why these types, Fallowbeck Lines (taxonomy, version 3):
+# - AST:SI:Signal:00 Received navigation signal: "Signal Asset: Communication channels and transmission frequencies." Reason: it is a transmission that arrives at the antenna, and not stored information.
+# - SVC:DP:Data Plane:00 Navigation service: "Data Plane: Services for managing and orchestrating mission product functions." Reason: it gives the bridge the position, which the bridge uses for the voyage.
+# - SVC:CP:Control Plane:00 Time service: "Control Plane: Services for managing and orchestrating platform control functions." Reason: the devices need the time to work together; it is not the product of the mission.
+# - AST:HW:Hardware:00 Navigation receiver: "Hardware Asset: Physical components supporting platform operations." Reason: the report describes the device and its program version together, but as one device; the program is not described as an own thing.
+# Why these types, Orrismere Air Survey (taxonomy, version 3):
+# - AST:SI:Signal:00 Received navigation signal: "Signal Asset: Communication channels and transmission frequencies." Reason: it is a transmission that arrives at the antenna, and not stored information.
+# - SVC:CP:Control Plane:00 Time service: "Control Plane: Services for managing and orchestrating platform control functions." Reason: the devices need the time to work together; it is not the product of the mission.
+# - SVC:DP:Data Plane:00 Navigation service: "Data Plane: Services for managing and orchestrating mission product functions." Reason: the position record is part of the product, because a program uses it for each picture.
+# - SEG:LO:Low Altitude:00 Survey aircraft enclave: "Low Altitude: Aerial services and assets in the lower atmosphere." Reason: a height of 1500 metres is in the lower atmosphere.
+# Why these types, Selkmoor Ground Services (taxonomy, version 3):
+# - AST:SI:Signal:00 Received navigation signal: "Signal Asset: Communication channels and transmission frequencies." Reason: it is a transmission that arrives at the antenna, and not stored information.
+# - SVC:CP:Control Plane:00 Time service: "Control Plane: Services for managing and orchestrating platform control functions." Reason: the devices need the time to work together; it is not the product of the mission.
+# - SVC:CP:Control Plane:01 Monitoring service: "Control Plane: Services for managing and orchestrating platform control functions." Reason: it watches the time servers, for the operation.
+# - AST:HW:Hardware:00 Time server: "Hardware Asset: Physical components supporting platform operations." Reason: the report speaks of the server with its receiver as one product, a Kelmere GT-2.
+# Why these types, Penhallam Orbital (taxonomy, version 3):
+# - AST:SI:Signal:00 Received navigation signal: "Signal Asset: Communication channels and transmission frequencies." Reason: it is a transmission that arrives at the antenna, and not stored information.
+# - SVC:CP:Control Plane:00 Time service: "Control Plane: Services for managing and orchestrating platform control functions." Reason: the devices need the time to work together; it is not the product of the mission.
+# - SVC:CP:Control Plane:02 Telemetry service: "Control Plane: Services for managing and orchestrating platform control functions." Reason: it receives the state of the satellite and not the product of the mission; the report names no product.
+# - AST:HW:Hardware:02 Clock on board: "Hardware Asset: Physical components supporting platform operations." Reason: the report describes a quartz clock and names no program for it.
+
+scenarios:
+- name: Fallowbeck Lines incident (training)
+  tlp: tlp:clear
+  pces:
+  - eten: PCE:AQ:Aquatic:00
+    short_name: Anchorage near the town
+    description: The water zone near a small town, where the ship was at anchor; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Fallowbeck Lines, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+      url: ''
+      source: S1
+      passage: it was at anchor on the water near a small town
+    segments:
+    - eten: SEG:AQ:Aquatic:00
+      short_name: Ship enclave
+      description: The enclave of services and assets on the water, the one cargo ship.
+      sources:
+      - title: 'S1: Fallowbeck Lines, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+        url: ''
+        source: S1
+        passage: operates one cargo ship
+      services:
+      - eten: SVC:DP:Data Plane:00
+        short_name: Navigation service
+        description: The service that gives the position to the bridge.
+        sources:
+        - title: 'S1: Fallowbeck Lines, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+          url: ''
+          source: S1
+          passage: The navigation service gives the position to the bridge.
+        additional_parents:
+        - SEG:LI:Link:00
+        assets:
+        - eten: AST:SI:Signal:00
+          short_name: Received navigation signal
+          description: The transmitted navigation signal of satellites in orbit, as it arrives at the receiver of the ship.
+          sources:
+          - title: 'S1: Fallowbeck Lines, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: receives the navigation signal of satellites in orbit
+          additional_parents:
+          - SVC:CP:Control Plane:00
+        - eten: AST:HW:Hardware:00
+          short_name: Navigation receiver
+          description: The physical satellite navigation receiver on the bridge, address 192.0.2.10, which sends the time and the position each second.
+          sources:
+          - title: 'S1: Fallowbeck Lines, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: It sends the time and the position each second to the bridge network
+          additional_parents:
+          - SVC:CP:Control Plane:00
+        - eten: AST:HW:Hardware:01
+          short_name: Chart display
+          description: The physical chart display, address 192.0.2.20.
+          sources:
+          - title: 'S1: Fallowbeck Lines, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: The receiver (192.0.2.10) sends to the chart display (192.0.2.20).
+        - eten: AST:HW:Hardware:03
+          short_name: Radar
+          description: The physical radar, which shows the coast and does not use the receiver.
+          sources:
+          - title: 'S1: Fallowbeck Lines, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: The radar shows the coast and does not use the receiver.
+          additional_parents:
+          - SVC:DP:Data Plane:01
+        - eten: AST:DA:Data:01
+          short_name: Signal record of the receiver
+          description: The stored strength of each satellite, noise and lock status, which the receiver keeps for one day.
+          sources:
+          - title: 'S1: Fallowbeck Lines, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: The receiver measures the strength of each satellite, the noise and the lock status.
+        - eten: AST:DA:Data:02
+          short_name: Charts
+          description: The stored charts.
+          sources:
+          - title: 'S1: Fallowbeck Lines, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: The recording of the bridge network, the charts and the signal record of the receiver.
+      - eten: SVC:CP:Control Plane:00
+        short_name: Time service
+        description: The service that gives the time to the devices of the ship.
+        sources:
+        - title: 'S1: Fallowbeck Lines, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+          url: ''
+          source: S1
+          passage: The time service gives the time to the devices of the ship.
+        additional_parents:
+        - SEG:LI:Link:00
+        assets:
+        - eten: AST:HW:Hardware:02
+          short_name: Voyage recorder
+          description: The physical recorder of the bridge network, with its own quartz clock that the receiver does not set.
+          sources:
+          - title: 'S1: Fallowbeck Lines, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: The voyage recorder listens to the bridge network. It has its own quartz clock.
+        - eten: AST:DA:Data:00
+          short_name: Recording of the bridge network
+          description: The stored recording of each message on the bridge network.
+          sources:
+          - title: 'S1: Fallowbeck Lines, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: The recording of the bridge network, the charts and the signal record of the receiver.
+      - eten: SVC:DP:Data Plane:01
+        short_name: Anchor watch service
+        description: The service that gives an alarm when the position changes.
+        sources:
+        - title: 'S1: Fallowbeck Lines, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+          url: ''
+          source: S1
+          passage: The anchor watch service gives an alarm when the position changes.
+  - eten: PCE:OR:Orbital:00
+    short_name: Orbit of navigation satellites
+    description: The zone in orbit around the Earth from which the navigation signal comes; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Fallowbeck Lines, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+      url: ''
+      source: S1
+      passage: receives the navigation signal of satellites in orbit
+    segments:
+    - eten: SEG:LI:Link:00
+      short_name: Navigation signal enclave
+      description: The enclave of services and assets between the satellites in orbit and the receiver of the ship.
+      sources:
+      - title: 'S1: Fallowbeck Lines, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+        url: ''
+        source: S1
+        passage: receives the navigation signal of satellites in orbit
+      additional_parents:
+      - PCE:AQ:Aquatic:00
+  analytics:
+  - eten: AN:THR:Threat:00
+    short_name: False navigation signal
+    description: 'An unknown adversary replaced the navigation signal that the ship receives by a false signal, at the receiver of the ship. Assessed capability: a transmitter on the ground, in one direction, that first covers the real satellites with noise for ten minutes and then imitates them with a fixed place and a time 47 seconds ahead. Effect: a wrong position on the bridge, 29 kilometres away, and a time that is 47 seconds ahead. The position on the bridge is the effect and not the target. Confidence: high for the false signal, because the recording of the bridge network and the radar do not agree, and the radio regulator concludes from its own recording that the signal was sent on purpose. Low for the person, the place and the purpose: no source states who was meant, or if anybody was meant. Excluded: a broken receiver. Gate: three other receivers of other makers showed the same position in the same minute. Excluded: a fault of the navigation satellites. Gate: a ground station 900
+      kilometres away had the correct time from the same satellites. Excluded: an accident with a test device. Gate: the regulator gives its reasons against it, and no test was registered. Coverage: Ship enclave and Navigation signal enclave. Source: S1, report 1 platform, S2, report 2 incident, S3, letter to four companies, S4, shared note of the four companies. All are synthetic.'
+    sources:
+    - title: 'S2: Fallowbeck Lines, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+      url: ''
+      source: S2
+      passage: The navigation signal that the ship receives was replaced by a false signal at the receiver of the ship.
+    - title: 'S2: Fallowbeck Lines, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+      url: ''
+      source: S2
+      passage: It is not known which receiver was meant, or if one was meant.
+    - title: 'S3: Radio regulator of the country, letter of 2026-12-14. SYNTHETIC: a hypothetical document for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S3
+      passage: We conclude that the signal was sent on purpose.
+    - title: 'S3: Radio regulator of the country, letter of 2026-12-14. SYNTHETIC: a hypothetical document for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S3
+      passage: No test of a navigation signal was registered in this region for 2026-12-09.
+    - title: 'S4: Fallowbeck Lines, Orrismere Air Survey, Selkmoor Ground Services, Penhallam Orbital, shared note of 2026-12-15. SYNTHETIC: hypothetical companies for training. No fact here is real. All times are UTC and true.'
+      url: ''
+      source: S4
+      passage: At 11:20:05, the four receivers had a signal again. The time was 47 seconds ahead in all four.
+    - title: 'S1: Fallowbeck Lines, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+      url: ''
+      source: S1
+      passage: The radar shows the coast and does not use the receiver.
+    target_refs:
+    - AST:SI:Signal:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:ATT:Attack Path:00
+    short_name: Signal to bridge
+    description: |-
+      Waypoints: AST:SI:Signal:00 Received navigation signal, then AST:HW:Hardware:00 Navigation receiver, then SVC:DP:Data Plane:00 Navigation service. Entry: the adversary must cover the real satellites with noise, 2026-12-09 at 11:10:10, and then send the false signal from 11:20:05 on, without a hole. RSS:00 observes it, because all satellites have the same strength. Next: the receiver must accept the false signal, 11:20:05. RSS:00 observes it, with the lock status. Objective: the false position must arrive on the bridge every second. If the false signal stops, the receiver sends empty sentences and gives an alarm. RDS:00 observes each second.
+      RDS:00 | Time and position messages of the receiver in the recording of the bridge network | observed on Navigation service | Available: the recorder keeps each message, and the office receives the recording each day.
+      RSS:00 | Strength of each satellite, noise and lock status | observed on Navigation receiver | Partial: the receiver keeps the values for one day only, and nobody receives them. Owner: technical office.
+      Confidence: high for the three waypoints, because the signal record and the recording show them. Source: S1, report 1 platform, S2, report 2 incident, S5, statement of the technical office. All are synthetic.
+    sources:
+    - title: 'S2: Fallowbeck Lines, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+      url: ''
+      source: S2
+      passage: The receiver sent the false time and the false position each second, without a hole.
+    - title: 'S2: Fallowbeck Lines, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+      url: ''
+      source: S2
+      passage: all satellites had the same value, 51 dB-Hz
+    - title: 'S5: Fallowbeck Lines, statement of the owner of the records, 2026-12-15. SYNTHETIC: a hypothetical document for training. No fact here is real.'
+      url: ''
+      source: S5
+      passage: 'State of the source: Partial.'
+    - title: 'S5: Fallowbeck Lines, statement of the owner of the records, 2026-12-15. SYNTHETIC: a hypothetical document for training. No fact here is real.'
+      url: ''
+      source: S5
+      passage: 'State of the source: Available.'
+    - title: 'S1: Fallowbeck Lines, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+      url: ''
+      source: S1
+      passage: When it has no signal, it sends empty sentences and gives an alarm.
+    target_refs:
+    - AST:SI:Signal:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:DET:Detection Signature:00
+    short_name: Receiver time against own clock
+    description: 'The rule compares the time of the receiver with the clock of the recorder. It gives an alert when the difference changes by more than one second. It was tested on simulated logs only, and it still needs a test on the real log. Not operational: a proposal. It covers AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S1, report 1 platform, S2, report 2 incident. All are synthetic.'
+    sources:
+    - title: 'S2: Fallowbeck Lines, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+      url: ''
+      source: S2
+      passage: A rule compares the time of the receiver with the clock of the recorder and gives an alert when the difference changes by more than one second. It was tested on simulated logs only.
+    - title: 'S1: Fallowbeck Lines, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+      url: ''
+      source: S1
+      passage: The receiver does not set it.
+    target_refs:
+    - AST:SI:Signal:00
+    target_type: TDM
+    source: synthetic
+    rule:
+      name: Receiver time against own clock
+      format: RootA with Elastic ES|QL
+      severity: high
+      text: |
+        name: Receiver time against own clock
+        details: 'Possible benign causes: a person sets the clock of the recorder, which is done one time in a month, or a leap second. Known limits: the rule counts in blocks of one hour. A change exactly at the edge of a block is not seen, and a signal that is lost for more than one hour hides the change. It does not say why the time is wrong: for that, the signal source is needed. Required source: RDS:00, Available: the recording of the bridge network. Index and field names are proposals. The query ran in a test Elasticsearch 9.5.9 on small test records, and the rule was not made in Elastic.'
+        author: Proposed, not reviewed
+        severity: high
+        type: alert
+        class: behavioral
+        date: '2026-12-30'
+        detection:
+          language: elastic-esql-query
+          body: |-
+            FROM fallowbeck-bridge-*
+            | WHERE nmea.sentence == "ZDA" AND receiver.time IS NOT NULL
+            | EVAL difference = DATE_DIFF("milliseconds", @timestamp, receiver.time)
+            | STATS low = MIN(difference), high = MAX(difference) BY ship.name, block = DATE_TRUNC(1 hour, @timestamp)
+            | WHERE high - low > 1000
+        logsource:
+          product: elastic
+          service: bridge-recording
+        references:
+        - AN:THR:Threat:00
+        - AN:ATT:Attack Path:00
+        - 'S1: Fallowbeck Lines, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+        - 'S2: Fallowbeck Lines, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+        tags: meteorstorm
+        version: '1.0'
+        meteorstorm:
+          pce: PCE:AQ:Aquatic:00
+          seg: SEG:AQ:Aquatic:00
+          svc: SVC:DP:Data Plane:00
+          ast: AST:SI:Signal:00
+          playbook: PB-00
+          an:
+            eten: AN:DET:Detection Signature:00
+            tdm: AST:SI:Signal:00
+    playbook:
+      name: Receiver time against own clock
+      owner: Security Operations
+      steps:
+      - Compare the satellite position with the radar. Is this alert real, and is it aimed at us?
+      - Use the radar and the landmarks, and do not trust the satellite position and the satellite time.
+      - Copy the signal record out of the receiver on the same day, because the receiver writes over it after one day.
+      - Use the satellite position again only when it agrees with the radar and the time agrees with the recorder.
+      - Security Operations sends the records to the radio regulator, writes down which clock wrote each time, and starts the 24-hour clock when the company becomes aware.
+      text: |
+        playbook: PB-00
+        name: Receiver time against own clock
+        covers: AN:DET:Detection Signature:00
+        tdm: AST:SI:Signal:00
+        trigger: 'AN:DET:Detection Signature:00 on AST:SI:Signal:00. Confidence: medium. The change can come from a person who sets the clock. High confidence needs the radar.'
+        roles:
+          accountable: Mission Lead
+          cyber: Security Operations
+          space: Satellite Operations
+        actions:
+        - id: ACT:00
+          stage: assess
+          domain: space
+          action: Compare the satellite position with the radar. Is this alert real, and is it aimed at us?
+          element: AST:SI:Signal:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:01
+          stage: contain
+          domain: space
+          action: Use the radar and the landmarks, and do not trust the satellite position and the satellite time.
+          element: AST:HW:Hardware:03
+          why: 'Space: it changes how the ship is navigated, which is mission operational state.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:02
+          stage: contain
+          domain: cyber
+          action: Copy the signal record out of the receiver on the same day, because the receiver writes over it after one day.
+          element: AST:DA:Data:01
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:03
+          stage: recover
+          domain: space
+          action: Use the satellite position again only when it agrees with the radar and the time agrees with the recorder.
+          element: AST:HW:Hardware:00
+          why: 'Space: it changes how the ship is navigated.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:04
+          stage: report
+          domain: cyber
+          action: Security Operations sends the records to the radio regulator, writes down which clock wrote each time, and starts the 24-hour clock when the company becomes aware.
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+  - eten: AN:RES:Resilience Measure:00
+    short_name: Radar check and new receiver
+    description: 'Goal: Withstand, because the ship can continue while the false signal is on. 1. The crew compares the position with the radar in every watch. 2. The ship gets a receiver that reports impossible and equal signals. Anticipate is rejected: nobody can remove a foreign transmitter in advance. Recover is rejected: the correct time and position are needed while the false signal is on. Adapt is rejected: the same false signal can still arrive at the antenna. Recurrence, counted in threat, path and signature as target, as waypoint and as place of observation: Received navigation signal 4, Navigation receiver 2, Navigation service 2. Lifecycle: through. The company cannot change a signal in the air, so the measure works behind it, on the way to the bridge. Cadence: phased. Now: part 1, since 2026-12-14. Planned: part 2, in the second quarter of 2027. Compensating control: the comparison with the radar, applied to Navigation service. Residual risk: between two comparisons, the bridge
+      can use a false position. Owner: the master of the ship. Closed when the new receiver is in operation. Satellite Operations: the bridge team makes the comparison in every watch. Satellite Design and Engineering: the technical office chooses and installs the receiver. The parts of the two departments are proposals. It counters AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S2, report 2 incident. All are synthetic.'
+    sources:
+    - title: 'S2: Fallowbeck Lines, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+      url: ''
+      source: S2
+      passage: the crew compares the position with the radar in every watch
+    - title: 'S2: Fallowbeck Lines, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+      url: ''
+      source: S2
+      passage: the ship gets a receiver that reports impossible and equal signals
+    - title: 'S2: Fallowbeck Lines, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+      url: ''
+      source: S2
+      passage: The master of the ship owns the risk that remains.
+    target_refs:
+    - AST:SI:Signal:00
+    target_type: TRE
+    source: synthetic
+- name: Orrismere Air Survey incident (training)
+  tlp: tlp:clear
+  pces:
+  - eten: PCE:AE:Aerial:00
+    short_name: Atmosphere over the coast
+    description: The atmospheric zone at a height of 1500 metres, where the survey aircraft flies; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Orrismere Air Survey, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+      url: ''
+      source: S1
+      passage: It flies at a height of 1500 metres and makes pictures of the ground.
+    segments:
+    - eten: SEG:LO:Low Altitude:00
+      short_name: Survey aircraft enclave
+      description: The enclave of services and assets in the lower atmosphere, the one survey aircraft.
+      sources:
+      - title: 'S1: Orrismere Air Survey, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+        url: ''
+        source: S1
+        passage: operates one survey aircraft with a crew
+      services:
+      - eten: SVC:CP:Control Plane:00
+        short_name: Time service
+        description: The service that gives the time to the devices.
+        sources:
+        - title: 'S1: Orrismere Air Survey, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+          url: ''
+          source: S1
+          passage: The time service gives the time to the devices.
+        additional_parents:
+        - SEG:LI:Link:00
+        assets:
+        - eten: AST:SI:Signal:00
+          short_name: Received navigation signal
+          description: The transmitted navigation signal of satellites in orbit, as it arrives at the master clock of the aircraft.
+          sources:
+          - title: 'S1: Orrismere Air Survey, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: The master clock receives the navigation signal of satellites in orbit.
+          additional_parents:
+          - SVC:DP:Data Plane:00
+        - eten: AST:HW:Hardware:00
+          short_name: Master clock
+          description: The physical master clock, address 192.0.2.10, which receives the signal and sends the time with PTP.
+          sources:
+          - title: 'S1: Orrismere Air Survey, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: It sends the time to the camera, the laser and the navigation computer with PTP, the Precision Time Protocol.
+          additional_parents:
+          - SVC:DP:Data Plane:00
+        - eten: AST:HW:Hardware:04
+          short_name: Recorder of the network
+          description: The physical recorder of the network, with its own quartz clock that the master clock does not set.
+          sources:
+          - title: 'S1: Orrismere Air Survey, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: The recorder of the network has its own quartz clock.
+        - eten: AST:DA:Data:02
+          short_name: Signal record
+          description: The stored strength of each satellite and the noise.
+          sources:
+          - title: 'S1: Orrismere Air Survey, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: The master clock writes down the strength of each satellite and the noise.
+      - eten: SVC:DP:Data Plane:00
+        short_name: Navigation service
+        description: The service that writes the position record.
+        sources:
+        - title: 'S1: Orrismere Air Survey, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+          url: ''
+          source: S1
+          passage: The navigation service writes the position record.
+        additional_parents:
+        - SEG:LI:Link:00
+        assets:
+        - eten: AST:HW:Hardware:03
+          short_name: Navigation computer
+          description: The physical navigation computer, address 192.0.2.30.
+          sources:
+          - title: 'S1: Orrismere Air Survey, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: the position to the navigation computer (192.0.2.30)
+        - eten: AST:DA:Data:01
+          short_name: Position record
+          description: The stored record of the positions of the flight.
+          sources:
+          - title: 'S1: Orrismere Air Survey, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: The pictures, the position record, the signal record and the recording of the network.
+      - eten: SVC:DP:Data Plane:01
+        short_name: Picture service
+        description: The service that makes and stores the pictures.
+        sources:
+        - title: 'S1: Orrismere Air Survey, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+          url: ''
+          source: S1
+          passage: The picture service makes and stores the pictures.
+        assets:
+        - eten: AST:HW:Hardware:01
+          short_name: Camera
+          description: The physical camera, which writes a time into each picture.
+          sources:
+          - title: 'S1: Orrismere Air Survey, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: The camera writes a time into each picture.
+        - eten: AST:HW:Hardware:02
+          short_name: Laser
+          description: The physical laser, which gets the time from the master clock.
+          sources:
+          - title: 'S1: Orrismere Air Survey, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: It sends the time to the camera, the laser and the navigation computer
+        - eten: AST:DA:Data:00
+          short_name: Pictures
+          description: The stored pictures of the ground with their times.
+          sources:
+          - title: 'S1: Orrismere Air Survey, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: The pictures, the position record, the signal record and the recording of the network.
+  - eten: PCE:OR:Orbital:00
+    short_name: Orbit of navigation satellites
+    description: The zone in orbit around the Earth from which the navigation signal comes; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Orrismere Air Survey, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+      url: ''
+      source: S1
+      passage: receives the navigation signal of satellites in orbit
+    segments:
+    - eten: SEG:LI:Link:00
+      short_name: Navigation signal enclave
+      description: The enclave of services and assets between the satellites in orbit and the master clock of the aircraft.
+      sources:
+      - title: 'S1: Orrismere Air Survey, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+        url: ''
+        source: S1
+        passage: receives the navigation signal of satellites in orbit
+      additional_parents:
+      - PCE:AE:Aerial:00
+  analytics:
+  - eten: AN:THR:Threat:00
+    short_name: False navigation signal
+    description: 'An unknown adversary replaced the navigation signal that the aircraft receives by a false signal, at the master clock. Assessed capability: a transmitter on the ground, in one direction, that first covers the real satellites with noise for ten minutes and then imitates them with a fixed place and a time 47 seconds ahead. Effect: the pictures have a time that is 47 seconds ahead, and the position record is false. The flight was safe, because the crew flew by sight. Confidence: high for the false signal, because the master clock counted 643 seconds and the recorder 596, and the radio regulator concludes from its own recording that the signal was sent on purpose. Low for the person, the place and the purpose: no source states who was meant, or if anybody was meant. Excluded: a broken camera. Gate: the camera used the time of the master clock correctly. Excluded: the difference between TAI and UTC. Gate: it is always 37 seconds and does not change during a flight. Coverage:
+      Survey aircraft enclave and Navigation signal enclave. Source: S1, report 1 platform, S2, report 2 incident, S3, letter to four companies, S4, shared note of the four companies. All are synthetic.'
+    sources:
+    - title: 'S2: Orrismere Air Survey, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+      url: ''
+      source: S2
+      passage: The navigation signal that the aircraft receives was replaced by a false signal at the master clock.
+    - title: 'S2: Orrismere Air Survey, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+      url: ''
+      source: S2
+      passage: It is not known which receiver was meant, or if one was meant.
+    - title: 'S3: Radio regulator of the country, letter of 2026-12-14. SYNTHETIC: a hypothetical document for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S3
+      passage: We conclude that the signal was sent on purpose.
+    - title: 'S3: Radio regulator of the country, letter of 2026-12-14. SYNTHETIC: a hypothetical document for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S3
+      passage: No test of a navigation signal was registered in this region for 2026-12-09.
+    - title: 'S4: Fallowbeck Lines, Orrismere Air Survey, Selkmoor Ground Services, Penhallam Orbital, shared note of 2026-12-15. SYNTHETIC: hypothetical companies for training. No fact here is real. All times are UTC and true.'
+      url: ''
+      source: S4
+      passage: At 11:20:05, the four receivers had a signal again. The time was 47 seconds ahead in all four.
+    - title: 'S1: Orrismere Air Survey, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+      url: ''
+      source: S1
+      passage: The master clock does not set it.
+    target_refs:
+    - AST:SI:Signal:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:ATT:Attack Path:00
+    short_name: Signal to time on board
+    description: |-
+      Waypoints: AST:SI:Signal:00 Received navigation signal, then AST:HW:Hardware:00 Master clock, then SVC:CP:Control Plane:00 Time service. Entry: the adversary must cover the real satellites with noise, 2026-12-09 at 11:10:10, and then send the false signal from 11:20:05 on, without a hole. RSS:00 observes it, because all satellites have the same strength. Next: the master clock must accept the false signal, 11:20:05. RSS:00 observes it. Objective: the false time must arrive at the devices with each PTP message. Without a signal the master clock stops its messages, so the false signal must stay on. RDS:00 observes it.
+      RDS:00 | Recording of the PTP messages, with the quartz clock of the recorder | observed on Time service | unassessed. Owner: data team.
+      RSS:00 | Strength of each satellite and the noise | observed on Master clock | unassessed. Owner: data team.
+      Confidence: high for the three waypoints, because the signal record and the recording show them. Source: S1, report 1 platform, S2, report 2 incident. All are synthetic.
+    sources:
+    - title: 'S2: Orrismere Air Survey, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+      url: ''
+      source: S2
+      passage: The master clock had a signal again and sent time messages again. The time was 47 seconds ahead.
+    - title: 'S2: Orrismere Air Survey, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+      url: ''
+      source: S2
+      passage: all satellites had the same value, 49 dB-Hz
+    - title: 'S1: Orrismere Air Survey, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+      url: ''
+      source: S1
+      passage: When the master clock has no signal, it stops its messages.
+    target_refs:
+    - AST:SI:Signal:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:DET:Detection Signature:00
+    short_name: PTP time against own clock
+    description: 'The rule compares the PTP time with the clock of the recorder. It gives an alert when the difference changes by more than one second. It was tested on simulated logs only. Not operational: a proposal. It covers AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S1, report 1 platform, S2, report 2 incident. All are synthetic.'
+    sources:
+    - title: 'S2: Orrismere Air Survey, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+      url: ''
+      source: S2
+      passage: a rule compares the PTP time with the clock of the recorder and gives an alert when the difference changes by more than one second. It was tested on simulated logs only.
+    - title: 'S1: Orrismere Air Survey, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+      url: ''
+      source: S1
+      passage: The recorder of the network has its own quartz clock.
+    target_refs:
+    - AST:SI:Signal:00
+    target_type: TDM
+    source: synthetic
+    rule:
+      name: PTP time against own clock
+      format: RootA with Elastic ES|QL
+      severity: high
+      text: |
+        name: PTP time against own clock
+        details: 'Possible benign causes: a person sets the clock of the recorder, or a leap second. The 37 seconds between TAI and UTC are in both values and give no alert. Known limits: the rule counts in blocks of one hour. A change exactly at the edge of a block is not seen, and a signal that is lost for more than one hour hides the change. Required source: RDS:00, unassessed. Owner: data team. Index and field names are proposals. The query ran in a test Elasticsearch 9.5.9 on small test records, and the rule was not made in Elastic.'
+        author: Proposed, not reviewed
+        severity: high
+        type: alert
+        class: behavioral
+        date: '2026-12-30'
+        detection:
+          language: elastic-esql-query
+          body: |-
+            FROM orrismere-ptp-*
+            | WHERE ptp.message == "follow-up" AND ptp.time IS NOT NULL
+            | EVAL difference = DATE_DIFF("milliseconds", @timestamp, ptp.time)
+            | STATS low = MIN(difference), high = MAX(difference) BY aircraft.name, block = DATE_TRUNC(1 hour, @timestamp)
+            | WHERE high - low > 1000
+        logsource:
+          product: elastic
+          service: ptp-recording
+        references:
+        - AN:THR:Threat:00
+        - AN:ATT:Attack Path:00
+        - 'S1: Orrismere Air Survey, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+        - 'S2: Orrismere Air Survey, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+        tags: meteorstorm
+        version: '1.0'
+        meteorstorm:
+          pce: PCE:AE:Aerial:00
+          seg: SEG:LO:Low Altitude:00
+          svc: SVC:CP:Control Plane:00
+          ast: AST:SI:Signal:00
+          playbook: PB-00
+          an:
+            eten: AN:DET:Detection Signature:00
+            tdm: AST:SI:Signal:00
+    playbook:
+      name: PTP time against own clock
+      owner: Security Operations
+      steps:
+      - 'Ask the crew: does the position fit what you see below the window? Is this alert real, and is it aimed at us?'
+      - Fly by sight, and do not use the satellite position.
+      - Mark the pictures from the time of the change on, and do not use them for maps.
+      - Start the master clock again under a correct signal, and compare it with the recorder before the next flight.
+      - Security Operations sends the records to the radio regulator, tells the head of survey, and starts the 24-hour clock when the company becomes aware.
+      text: |
+        playbook: PB-00
+        name: PTP time against own clock
+        covers: AN:DET:Detection Signature:00
+        tdm: AST:SI:Signal:00
+        trigger: 'AN:DET:Detection Signature:00 on AST:SI:Signal:00. Confidence: medium. The change can come from a person who sets the clock. High confidence needs the view of the crew or the signal record.'
+        roles:
+          accountable: Mission Lead
+          cyber: Security Operations
+          space: Satellite Operations
+        actions:
+        - id: ACT:00
+          stage: assess
+          domain: space
+          action: 'Ask the crew: does the position fit what you see below the window? Is this alert real, and is it aimed at us?'
+          element: AST:SI:Signal:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:01
+          stage: contain
+          domain: space
+          action: Fly by sight, and do not use the satellite position.
+          element: AST:HW:Hardware:03
+          why: 'Space: it changes the flight, which is mission operational state.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:02
+          stage: contain
+          domain: cyber
+          action: Mark the pictures from the time of the change on, and do not use them for maps.
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:03
+          stage: recover
+          domain: space
+          action: Start the master clock again under a correct signal, and compare it with the recorder before the next flight.
+          element: AST:HW:Hardware:00
+          why: 'Space: it changes the state of the aircraft systems.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:04
+          stage: report
+          domain: cyber
+          action: Security Operations sends the records to the radio regulator, tells the head of survey, and starts the 24-hour clock when the company becomes aware.
+          element: AST:DA:Data:02
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+  - eten: AN:RES:Resilience Measure:00
+    short_name: Master clock that refuses a jump
+    description: 'Goal: Withstand, because the aircraft keeps the correct time while the signal is lost or false. The master clock gets a better quartz clock, which keeps the time for one hour alone and refuses a jump. Anticipate is rejected: nobody can remove a foreign transmitter in advance. Recover is rejected: the correct time and position are needed while the false signal is on. Adapt is rejected: the same false signal can still arrive at the antenna. Recurrence, counted in threat, path and signature as target, as waypoint and as place of observation: Received navigation signal 4, Master clock 2, Time service 2. Lifecycle: through. The company cannot change a signal in the air, so the measure works behind it, on the way to the devices. Cadence: next-build. Planned for the second quarter of 2027. Nothing of it is installed. Compensating control: the rule that compares the PTP time with the recorder, applied to Time service. Residual risk: until then, the pictures of a flight can get
+      a false time. Owner: the head of survey. Closed when the new clock is in operation. Satellite Operations: the crew flies by sight if the position does not fit. Satellite Design and Engineering: the data team chooses and tests the new clock. The parts of the two departments are proposals. It counters AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S2, report 2 incident. All are synthetic.'
+    sources:
+    - title: 'S2: Orrismere Air Survey, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+      url: ''
+      source: S2
+      passage: the master clock gets a better quartz clock, which keeps the time for one hour alone and refuses a jump
+    - title: 'S2: Orrismere Air Survey, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+      url: ''
+      source: S2
+      passage: The head of survey owns the risk that remains.
+    target_refs:
+    - AST:SI:Signal:00
+    target_type: TRE
+    source: synthetic
+- name: Selkmoor Ground Services incident (training)
+  tlp: tlp:clear
+  pces:
+  - eten: PCE:TE:Terrestrial:00
+    short_name: Stations on land
+    description: The land zone with the first station near the town and the second station 900 kilometres away; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Selkmoor Ground Services, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+      url: ''
+      source: S1
+      passage: operates two ground stations on land for satellites
+    segments:
+    - eten: SEG:GR:Ground:00
+      short_name: Ground station enclave
+      description: The enclave of services and assets on land that receives the data of satellites.
+      sources:
+      - title: 'S1: Selkmoor Ground Services, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+        url: ''
+        source: S1
+        passage: operates two ground stations on land for satellites
+      services:
+      - eten: SVC:CP:Control Plane:00
+        short_name: Time service
+        description: The service that gives the time to the computers.
+        sources:
+        - title: 'S1: Selkmoor Ground Services, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+          url: ''
+          source: S1
+          passage: The time service gives the time to the computers.
+        additional_parents:
+        - SEG:LI:Link:00
+        assets:
+        - eten: AST:SI:Signal:00
+          short_name: Received navigation signal
+          description: The transmitted navigation signal of satellites in orbit, as it arrives at the receiver on the roof of the first station.
+          sources:
+          - title: 'S1: Selkmoor Ground Services, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: receives the navigation signal of satellites in orbit with a receiver on the roof
+        - eten: AST:HW:Hardware:00
+          short_name: Time server
+          description: The physical time server of the first station, address 192.0.2.5, with the receiver on the roof.
+          sources:
+          - title: 'S1: Selkmoor Ground Services, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: The computers of the station ask this server for the time with NTP, the Network Time Protocol.
+          additional_parents:
+          - SVC:CP:Control Plane:01
+        - eten: AST:HW:Hardware:01
+          short_name: Computers of the station
+          description: The physical computers of the station, which ask only one time server.
+          sources:
+          - title: 'S1: Selkmoor Ground Services, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: They ask only this one server.
+          additional_parents:
+          - SVC:DP:Data Plane:00
+        - eten: AST:HW:Hardware:02
+          short_name: Second time server
+          description: The physical time server of the second station, address 198.51.100.5, with the same receiver.
+          sources:
+          - title: 'S1: Selkmoor Ground Services, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: Its time server (198.51.100.5) uses the same receiver with the same program version.
+          additional_parents:
+          - SVC:CP:Control Plane:01
+        - eten: AST:DA:Data:01
+          short_name: Signal record
+          description: The stored strength of each satellite and the noise.
+          sources:
+          - title: 'S1: Selkmoor Ground Services, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: The receiver on the roof writes down the strength of each satellite and the noise.
+      - eten: SVC:CP:Control Plane:01
+        short_name: Monitoring service
+        description: The service that compares the two time servers.
+        sources:
+        - title: 'S1: Selkmoor Ground Services, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+          url: ''
+          source: S1
+          passage: The monitoring service compares the two time servers.
+        assets:
+        - eten: AST:HW:Hardware:03
+          short_name: Monitoring computer
+          description: The physical computer, address 192.0.2.40, which asks both time servers and writes down the difference.
+          sources:
+          - title: 'S1: Selkmoor Ground Services, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: asks both time servers and writes down the difference
+        - eten: AST:HW:Hardware:04
+          short_name: Recorder of the network
+          description: The physical recorder of the network, address 192.0.2.50, which gets its time from the time server.
+          sources:
+          - title: 'S1: Selkmoor Ground Services, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: The recorder of the network (192.0.2.50) is also an NTP client of 192.0.2.5.
+      - eten: SVC:DP:Data Plane:00
+        short_name: Reception service
+        description: The service that receives the data of the satellites.
+        sources:
+        - title: 'S1: Selkmoor Ground Services, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+          url: ''
+          source: S1
+          passage: The reception service receives the data of the satellites.
+        assets:
+        - eten: AST:DA:Data:00
+          short_name: Logs of the computers
+          description: The stored logs of the computers with their times.
+          sources:
+          - title: 'S1: Selkmoor Ground Services, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: The logs of the computers, the recording of the network, the signal record and the pass schedule.
+        - eten: AST:DA:Data:02
+          short_name: Pass schedule
+          description: The stored schedule of the passes.
+          sources:
+          - title: 'S1: Selkmoor Ground Services, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: the signal record and the pass schedule
+  - eten: PCE:OR:Orbital:00
+    short_name: Orbit of navigation satellites
+    description: The zone in orbit around the Earth from which the navigation signal comes; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Selkmoor Ground Services, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+      url: ''
+      source: S1
+      passage: receives the navigation signal of satellites in orbit
+    segments:
+    - eten: SEG:LI:Link:00
+      short_name: Navigation signal enclave
+      description: The enclave of services and assets between the satellites in orbit and the receiver on the roof.
+      sources:
+      - title: 'S1: Selkmoor Ground Services, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+        url: ''
+        source: S1
+        passage: receives the navigation signal of satellites in orbit with a receiver on the roof
+      additional_parents:
+      - PCE:TE:Terrestrial:00
+  analytics:
+  - eten: AN:THR:Threat:00
+    short_name: False navigation signal
+    description: 'An unknown adversary replaced the navigation signal that the station receives by a false signal, at the receiver on the roof. Assessed capability: a transmitter on the ground, in one direction, that first covers the real satellites with noise for ten minutes and then imitates them with a fixed place and a time 47 seconds ahead. Effect: the time server was 47 seconds ahead, and after about 15 minutes the computers of the station followed it, one after the other. Confidence: high for the false signal, because the time server of the second station did not change, and the radio regulator concludes from its own recording that the signal was sent on purpose. Low for the person, the place and the purpose: no source states who was meant, or if anybody was meant. Excluded: a wrong update. Gate: no update was installed on this day. Excluded: a fault in the receiver. Gate: the same product in the second station had the correct time. Excluded: deleted lines in the logs. Gate: each
+      log has a hole of 47 seconds because the clock jumped, and nobody deleted lines. Coverage: Ground station enclave and Navigation signal enclave. Source: S1, report 1 platform, S2, report 2 incident, S3, letter to four companies, S4, shared note of the four companies. All are synthetic.'
+    sources:
+    - title: 'S2: Selkmoor Ground Services, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+      url: ''
+      source: S2
+      passage: The navigation signal that the station receives was replaced by a false signal at the receiver on the roof.
+    - title: 'S2: Selkmoor Ground Services, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+      url: ''
+      source: S2
+      passage: It is not known which receiver was meant, or if one was meant.
+    - title: 'S3: Radio regulator of the country, letter of 2026-12-14. SYNTHETIC: a hypothetical document for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S3
+      passage: We conclude that the signal was sent on purpose.
+    - title: 'S3: Radio regulator of the country, letter of 2026-12-14. SYNTHETIC: a hypothetical document for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S3
+      passage: No test of a navigation signal was registered in this region for 2026-12-09.
+    - title: 'S4: Fallowbeck Lines, Orrismere Air Survey, Selkmoor Ground Services, Penhallam Orbital, shared note of 2026-12-15. SYNTHETIC: hypothetical companies for training. No fact here is real. All times are UTC and true.'
+      url: ''
+      source: S4
+      passage: At 11:20:05, the four receivers had a signal again. The time was 47 seconds ahead in all four.
+    - title: 'S1: Selkmoor Ground Services, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+      url: ''
+      source: S1
+      passage: They ask only this one server.
+    target_refs:
+    - AST:SI:Signal:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:ATT:Attack Path:00
+    short_name: Signal to station time
+    description: |-
+      Waypoints: AST:SI:Signal:00 Received navigation signal, then AST:HW:Hardware:00 Time server, then SVC:CP:Control Plane:00 Time service. Entry: the adversary must cover the real satellites with noise, 2026-12-09 at 11:10:10, and then send the false signal from 11:20:05 on, without a hole. RSS:00 observes it, because all satellites have the same strength. Next: the time server must accept the false signal, 11:20:05. RDS:00 observes it, because the second time server disagrees from this moment on. Objective: the false time must stay for 900 seconds, and then the computers change their clocks, from about 11:35 to 11:37. RDS:01 observes it.
+      RDS:00 | Difference between the two time servers, written by the monitoring computer | observed on Time server | unassessed. Owner: network team.
+      RDS:01 | Logs of the computers with the step of the clock | observed on Time service | unassessed. Owner: network team.
+      RSS:00 | Strength of each satellite and the noise | observed on Time server | unassessed. Owner: network team.
+      Confidence: high for the three waypoints, because the signal record, the answers of the time server and the logs show them. Source: S1, report 1 platform, S2, report 2 incident. All are synthetic.
+    sources:
+    - title: 'S2: Selkmoor Ground Services, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+      url: ''
+      source: S2
+      passage: The answers of the time server were 47 seconds ahead from this moment on.
+    - title: 'S2: Selkmoor Ground Services, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+      url: ''
+      source: S2
+      passage: The computers of the station changed their clocks by 47 seconds, one after the other.
+    - title: 'S2: Selkmoor Ground Services, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+      url: ''
+      source: S2
+      passage: all satellites had the same value, 50 dB-Hz
+    - title: 'S1: Selkmoor Ground Services, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+      url: ''
+      source: S1
+      passage: It waits until 900 seconds have passed since its last accepted answer.
+    target_refs:
+    - AST:SI:Signal:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:DET:Detection Signature:00
+    short_name: Two time servers disagree
+    description: 'The rule compares the two time servers. It gives an alert when they differ by more than one second, or when there is no value. It was tested on simulated logs only. Not operational: a proposal. It covers AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S1, report 1 platform, S2, report 2 incident. All are synthetic.'
+    sources:
+    - title: 'S2: Selkmoor Ground Services, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+      url: ''
+      source: S2
+      passage: an alert comes when the two time servers differ by more than one second. The rule was tested on simulated logs only.
+    - title: 'S1: Selkmoor Ground Services, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+      url: ''
+      source: S1
+      passage: asks both time servers and writes down the difference
+    target_refs:
+    - AST:SI:Signal:00
+    target_type: TDM
+    source: synthetic
+    rule:
+      name: Two time servers disagree
+      format: RootA with Elastic ES|QL
+      severity: high
+      text: |
+        name: Two time servers disagree
+        details: 'Possible benign causes: a time server that restarts, or a second station that cannot be reached. Known limits: with two servers, the rule sees that they disagree and cannot say which one is right. It is silent if both get the same false signal. Required source: RDS:00, unassessed. Owner: network team. Index and field names are proposals. The query ran in a test Elasticsearch 9.5.9 on small test records, and the rule was not made in Elastic.'
+        author: Proposed, not reviewed
+        severity: high
+        type: alert
+        class: behavioral
+        date: '2026-12-30'
+        detection:
+          language: elastic-esql-query
+          body: |-
+            FROM selkmoor-time-*
+            | WHERE ABS(ntp.difference_seconds) > 1 OR ntp.difference_seconds IS NULL
+            | STATS first_seen = MIN(@timestamp), records = COUNT(*) BY observer.ip
+        logsource:
+          product: elastic
+          service: ntp-monitor
+        references:
+        - AN:THR:Threat:00
+        - AN:ATT:Attack Path:00
+        - 'S1: Selkmoor Ground Services, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+        - 'S2: Selkmoor Ground Services, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+        tags: meteorstorm
+        version: '1.0'
+        meteorstorm:
+          pce: PCE:TE:Terrestrial:00
+          seg: SEG:GR:Ground:00
+          svc: SVC:CP:Control Plane:00
+          ast: AST:SI:Signal:00
+          playbook: PB-00
+          an:
+            eten: AN:DET:Detection Signature:00
+            tdm: AST:SI:Signal:00
+    playbook:
+      name: Two time servers disagree
+      owner: Security Operations
+      steps:
+      - Compare both time servers with a third clock that does not use this signal. Is this alert real, and is it aimed at us?
+      - Tell the computers to ask the second time server, before 900 seconds have passed.
+      - Take the receiver on the roof out of the time server.
+      - Set all clocks back at one written moment, keep the original logs, and write the corrected time in a new column.
+      - Security Operations sends the records to the radio regulator, tells the station manager, and starts the 24-hour clock when the company becomes aware.
+      text: |
+        playbook: PB-00
+        name: Two time servers disagree
+        covers: AN:DET:Detection Signature:00
+        tdm: AST:SI:Signal:00
+        trigger: 'AN:DET:Detection Signature:00 on AST:SI:Signal:00. Confidence: medium. One disagreement can be a restart. High confidence needs a third clock. The alert comes about 15 minutes before the computers change their clocks.'
+        roles:
+          accountable: Mission Lead
+          cyber: Security Operations
+          space: Satellite Operations
+        actions:
+        - id: ACT:00
+          stage: assess
+          domain: cyber
+          action: Compare both time servers with a third clock that does not use this signal. Is this alert real, and is it aimed at us?
+          element: AST:HW:Hardware:03
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:01
+          stage: contain
+          domain: cyber
+          action: Tell the computers to ask the second time server, before 900 seconds have passed.
+          element: AST:HW:Hardware:01
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:02
+          stage: contain
+          domain: space
+          action: Take the receiver on the roof out of the time server.
+          element: AST:SI:Signal:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:03
+          stage: recover
+          domain: cyber
+          action: Set all clocks back at one written moment, keep the original logs, and write the corrected time in a new column.
+          element: AST:DA:Data:00
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:04
+          stage: report
+          domain: cyber
+          action: Security Operations sends the records to the radio regulator, tells the station manager, and starts the 24-hour clock when the company becomes aware.
+          element: AST:DA:Data:01
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+  - eten: AN:RES:Resilience Measure:00
+    short_name: Four time servers, majority
+    description: 'Goal: Withstand, because the station keeps the correct time while one time server is wrong. Each computer asks at least four time servers in different places and believes the majority. Anticipate is rejected: nobody can remove a foreign transmitter in advance. Recover is rejected: the correct time and position are needed while the false signal is on. Adapt is rejected: the same false signal can still arrive at the antenna. Recurrence, counted in threat, path and signature as target, as waypoint and as place of observation: Received navigation signal 4, Time server 3, Time service 2. Lifecycle: through. The company cannot change a signal in the air, so the measure works behind it, on the way to the clocks. Cadence: next-build. Planned for the first quarter of 2027. Nothing of it is installed. Compensating control: the alert when the two time servers differ, applied to Time server. Residual risk: until then, the computers follow the one time server. Owner: the station manager.
+      Closed when each computer asks four time servers. Satellite Operations: the station team tells the network team about each pass that needs the exact time. Satellite Design and Engineering: the network team chooses the places and the settings of the computers. The parts of the two departments are proposals. It counters AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S2, report 2 incident. All are synthetic.'
+    sources:
+    - title: 'S2: Selkmoor Ground Services, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+      url: ''
+      source: S2
+      passage: each computer asks at least four time servers in different places and believes the majority
+    - title: 'S2: Selkmoor Ground Services, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+      url: ''
+      source: S2
+      passage: The station manager owns the risk that remains.
+    target_refs:
+    - AST:SI:Signal:00
+    target_type: TRE
+    source: synthetic
+- name: Penhallam Orbital incident (training)
+  tlp: tlp:clear
+  pces:
+  - eten: PCE:OR:Orbital:00
+    short_name: Low Earth orbit
+    description: The low Earth orbit zone at a height of about 500 kilometres, where the satellite operates; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Penhallam Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+      url: ''
+      source: S1
+      passage: operates one satellite in a low Earth orbit at a height of about 500 kilometres
+    segments:
+    - eten: SEG:SP:Space:00
+      short_name: Satellite enclave
+      description: The enclave of services and assets in orbit, the one satellite.
+      sources:
+      - title: 'S1: Penhallam Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+        url: ''
+        source: S1
+        passage: operates one satellite in a low Earth orbit
+      services:
+      - eten: SVC:CP:Control Plane:02
+        short_name: Telemetry service
+        description: The service that receives the state of the satellite.
+        sources:
+        - title: 'S1: Penhallam Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+          url: ''
+          source: S1
+          passage: The telemetry service receives the state of the satellite.
+        additional_parents:
+        - SEG:GR:Ground:00
+        assets:
+        - eten: AST:HW:Hardware:02
+          short_name: Clock on board
+          description: The physical quartz clock of the satellite, which counts the seconds since 2020-01-01 and does not use satellite navigation.
+          sources:
+          - title: 'S1: Penhallam Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: The satellite has its own quartz clock.
+          additional_parents:
+          - SVC:CP:Control Plane:01
+        - eten: AST:DA:Data:00
+          short_name: Telemetry archive
+          description: The stored telemetry with the time on board and the time of the recorder.
+          sources:
+          - title: 'S1: Penhallam Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: The telemetry archive, the list of the clock corrections, the procedures and the signal record.
+  - eten: PCE:TE:Terrestrial:00
+    short_name: Mission control on land
+    description: The land zone near the town with mission control; the sources do not state the jurisdiction.
+    sources:
+    - title: 'S1: Penhallam Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+      url: ''
+      source: S1
+      passage: Mission control is on land, near the town.
+    segments:
+    - eten: SEG:GR:Ground:00
+      short_name: Mission control enclave
+      description: The enclave of services and assets on land that operates the satellite.
+      sources:
+      - title: 'S1: Penhallam Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+        url: ''
+        source: S1
+        passage: Satellite operations operates the satellite and mission control.
+      services:
+      - eten: SVC:CP:Control Plane:00
+        short_name: Time service
+        description: The service that gives the time to mission control.
+        sources:
+        - title: 'S1: Penhallam Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+          url: ''
+          source: S1
+          passage: The time service gives the time to mission control.
+        assets:
+        - eten: AST:SI:Signal:00
+          short_name: Received navigation signal
+          description: The transmitted navigation signal, as it arrives at the receiver on the roof of mission control.
+          sources:
+          - title: 'S1: Penhallam Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: The recorder of the telemetry has a cable directly to the navigation receiver on the roof and follows it at once.
+        - eten: AST:HW:Hardware:00
+          short_name: Receiver on the roof
+          description: The physical navigation receiver on the roof of mission control.
+          sources:
+          - title: 'S1: Penhallam Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: The receiver is a Quillon R-8, program version 1.9.
+        - eten: AST:HW:Hardware:01
+          short_name: Recorder of the telemetry
+          description: The physical recorder of the telemetry, which follows the receiver at once.
+          sources:
+          - title: 'S1: Penhallam Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: The recorder of the telemetry has a cable directly to the navigation receiver on the roof and follows it at once.
+          additional_parents:
+          - SVC:CP:Control Plane:02
+        - eten: AST:DA:Data:03
+          short_name: Signal record
+          description: The stored strength of each satellite and the noise.
+          sources:
+          - title: 'S1: Penhallam Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: The receiver on the roof writes down the strength of each satellite and the noise.
+      - eten: SVC:CP:Control Plane:01
+        short_name: Command service
+        description: The service that sends commands, also the correction of the clock.
+        sources:
+        - title: 'S1: Penhallam Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+          url: ''
+          source: S1
+          passage: The command service sends commands, also the correction of the clock.
+        additional_parents:
+        - SEG:SP:Space:00
+        assets:
+        - eten: AST:DA:Data:01
+          short_name: List of the clock corrections
+          description: The stored list of the corrections of the clock on board.
+          sources:
+          - title: 'S1: Penhallam Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: the list of the clock corrections
+        - eten: AST:DA:Data:02
+          short_name: Procedures
+          description: The stored procedures of mission control.
+          sources:
+          - title: 'S1: Penhallam Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+            url: ''
+            source: S1
+            passage: the procedures and the signal record
+  analytics:
+  - eten: AN:THR:Threat:00
+    short_name: False navigation signal
+    description: 'An unknown adversary replaced the navigation signal that mission control receives by a false signal, at the receiver on the roof. Assessed capability: a transmitter on the ground, in one direction, that first covers the real satellites with noise for ten minutes and then imitates them with a fixed place and a time 47 seconds ahead. Effect: the clock of mission control was 47 seconds ahead, and an operator prepared a correction of the clock on board that was not necessary. No correction was sent, and the satellite is healthy. Confidence: high for the false signal, because the clock on board the satellite did not jump, and the radio regulator concludes from its own recording that the signal was sent on purpose. Low for the person, the place and the purpose: no source states who was meant, or if anybody was meant. Excluded: a fault of the satellite. Gate: the telemetry has no hole, and the time on board goes on in steps of 10 seconds. Coverage: Mission control enclave. It
+      is thin for Satellite enclave: the false signal has no way to the clock on board, because the satellite does not use satellite navigation for its time. Source: S1, report 1 platform, S2, report 2 incident, S3, letter to four companies, S4, shared note of the four companies. All are synthetic.'
+    sources:
+    - title: 'S2: Penhallam Orbital, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+      url: ''
+      source: S2
+      passage: The navigation signal that mission control receives was replaced by a false signal at the receiver on the roof.
+    - title: 'S2: Penhallam Orbital, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+      url: ''
+      source: S2
+      passage: It is not known which receiver was meant, or if one was meant.
+    - title: 'S3: Radio regulator of the country, letter of 2026-12-14. SYNTHETIC: a hypothetical document for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S3
+      passage: We conclude that the signal was sent on purpose.
+    - title: 'S3: Radio regulator of the country, letter of 2026-12-14. SYNTHETIC: a hypothetical document for training. No fact here is real. All times are UTC.'
+      url: ''
+      source: S3
+      passage: No test of a navigation signal was registered in this region for 2026-12-09.
+    - title: 'S4: Fallowbeck Lines, Orrismere Air Survey, Selkmoor Ground Services, Penhallam Orbital, shared note of 2026-12-15. SYNTHETIC: hypothetical companies for training. No fact here is real. All times are UTC and true.'
+      url: ''
+      source: S4
+      passage: At 11:20:05, the four receivers had a signal again. The time was 47 seconds ahead in all four.
+    - title: 'S1: Penhallam Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+      url: ''
+      source: S1
+      passage: The satellite does not use satellite navigation for its time.
+    target_refs:
+    - AST:SI:Signal:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:ATT:Attack Path:00
+    short_name: Signal to mission control time
+    description: |-
+      Waypoints: AST:SI:Signal:00 Received navigation signal, then AST:HW:Hardware:00 Receiver on the roof, then SVC:CP:Control Plane:00 Time service. Entry: the adversary must cover the real satellites with noise, 2026-12-09 at 11:10:10, and then send the false signal from 11:20:05 on, without a hole. RSS:00 observes it, because all satellites have the same strength. Next: the receiver on the roof must accept the false signal, 11:20:05. RSS:00 observes it. Objective: the false time must arrive in mission control, where the recorder follows at once. RDS:00 observes it, because the time on board does not jump. The satellite is not a waypoint: nothing reached it.
+      RDS:00 | Telemetry with the time on board and the time of the recorder | observed on Time service | unassessed. Owner: satellite operations.
+      RSS:00 | Strength of each satellite and the noise | observed on Receiver on the roof | unassessed. Owner: security team.
+      Confidence: high for the three waypoints, because the signal record and the telemetry show them. Source: S1, report 1 platform, S2, report 2 incident. All are synthetic.
+    sources:
+    - title: 'S2: Penhallam Orbital, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+      url: ''
+      source: S2
+      passage: The receiver had a signal again. The recorder followed it at once and was 47 seconds ahead.
+    - title: 'S2: Penhallam Orbital, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+      url: ''
+      source: S2
+      passage: all satellites had the same value, 52 dB-Hz
+    - title: 'S1: Penhallam Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+      url: ''
+      source: S1
+      passage: The first four bytes of the data are the time on board.
+    target_refs:
+    - AST:SI:Signal:00
+    target_type: TOE
+    source: synthetic
+  - eten: AN:DET:Detection Signature:00
+    short_name: Time on board against recorder
+    description: 'The rule compares the time on board with the time of the recorder. It gives an alert when the difference changes by more than one second. It was tested on simulated logs only. Not operational: a proposal. It covers AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S1, report 1 platform, S2, report 2 incident. All are synthetic.'
+    sources:
+    - title: 'S2: Penhallam Orbital, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+      url: ''
+      source: S2
+      passage: A rule compares the time on board with the time of the recorder and gives an alert when the difference changes by more than one second. It was tested on simulated logs only.
+    - title: 'S1: Penhallam Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+      url: ''
+      source: S1
+      passage: Between two corrections it runs alone, with an error of less than one tenth of a second in a day.
+    target_refs:
+    - AST:SI:Signal:00
+    target_type: TDM
+    source: synthetic
+    rule:
+      name: Time on board against recorder
+      format: RootA with Elastic ES|QL
+      severity: high
+      text: |
+        name: Time on board against recorder
+        details: 'Possible benign causes: a correction of the clock on board during the pass, or a late start of the recorder. Known limits: the rule needs a pass. A change between two passes is not seen, because the rule compares only inside one pass. Required source: RDS:00, unassessed. Owner: satellite operations. Index and field names are proposals. The query ran in a test Elasticsearch 9.5.9 on small test records, and the rule was not made in Elastic.'
+        author: Proposed, not reviewed
+        severity: high
+        type: alert
+        class: behavioral
+        date: '2026-12-30'
+        detection:
+          language: elastic-esql-query
+          body: |-
+            FROM penhallam-telemetry-*
+            | WHERE onboard.time IS NOT NULL
+            | EVAL difference = DATE_DIFF("milliseconds", onboard.time, @timestamp)
+            | STATS low = MIN(difference), high = MAX(difference) BY pass.id
+            | WHERE high - low > 1000
+        logsource:
+          product: elastic
+          service: telemetry
+        references:
+        - AN:THR:Threat:00
+        - AN:ATT:Attack Path:00
+        - 'S1: Penhallam Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.'
+        - 'S2: Penhallam Orbital, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+        tags: meteorstorm
+        version: '1.0'
+        meteorstorm:
+          pce: PCE:TE:Terrestrial:00
+          seg: SEG:GR:Ground:00
+          svc: SVC:CP:Control Plane:00
+          ast: AST:SI:Signal:00
+          playbook: PB-00
+          an:
+            eten: AN:DET:Detection Signature:00
+            tdm: AST:SI:Signal:00
+    playbook:
+      name: Time on board against recorder
+      owner: Security Operations
+      steps:
+      - Compare the time of mission control with a second source that does not use this receiver. Is this alert real, and is it aimed at us?
+      - Send no correction of the clock to the satellite.
+      - Take the receiver on the roof off the recorder.
+      - Set the recorder to the second source, and mark the telemetry of the false time in the archive.
+      - Security Operations sends the records to the radio regulator, tells the mission manager, and starts the 24-hour clock when the company becomes aware.
+      text: |
+        playbook: PB-00
+        name: Time on board against recorder
+        covers: AN:DET:Detection Signature:00
+        tdm: AST:SI:Signal:00
+        trigger: 'AN:DET:Detection Signature:00 on AST:SI:Signal:00. Confidence: medium. The change can come from an ordered correction. High confidence needs a second source of time on the ground.'
+        roles:
+          accountable: Mission Lead
+          cyber: Security Operations
+          space: Satellite Operations
+        actions:
+        - id: ACT:00
+          stage: assess
+          domain: space
+          action: Compare the time of mission control with a second source that does not use this receiver. Is this alert real, and is it aimed at us?
+          element: AST:SI:Signal:00
+          why: 'Space: it checks the time that the commanding uses.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:01
+          stage: contain
+          domain: space
+          action: Send no correction of the clock to the satellite.
+          element: AST:HW:Hardware:02
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Satellite Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Security Operations
+        - id: ACT:02
+          stage: contain
+          domain: cyber
+          action: Take the receiver on the roof off the recorder.
+          element: AST:HW:Hardware:01
+          why: 'Cyber: it changes a cable in mission control and not the state of the satellite.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:03
+          stage: recover
+          domain: cyber
+          action: Set the recorder to the second source, and mark the telemetry of the false time in the archive.
+          element: AST:DA:Data:00
+          why: 'Cyber: it changes records on land.'
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+        - id: ACT:04
+          stage: report
+          domain: cyber
+          action: Security Operations sends the records to the radio regulator, tells the mission manager, and starts the 24-hour clock when the company becomes aware.
+          element: AST:DA:Data:03
+          reversibility: reversible
+          level: solo
+          raci:
+            r: Security Operations
+            a: Mission Lead
+            c: []
+            i:
+            - Mission Lead
+            - Satellite Operations
+  - eten: AN:RES:Resilience Measure:00
+    short_name: Second source before correction
+    description: 'Goal: Withstand, because the satellite keeps its correct time while the time of mission control is wrong. The procedure says: never correct the clock of the satellite from one source of time. A second source must agree first. Anticipate is rejected: nobody can remove a foreign transmitter in advance. Recover is rejected: the correct time and position are needed while the false signal is on. Adapt is rejected: the same false signal can still arrive at the antenna. Recurrence, counted in threat, path and signature as target, as waypoint and as place of observation: Received navigation signal 4, Receiver on the roof 2, Time service 2. Lifecycle: through. The company cannot change a signal in the air, so the measure works behind it, on the way to the satellite. Cadence: in-force. In operation since 2026-12-14. Limit of the measure: a person can forget the step, and the mission manager knows it. Satellite Operations: satellite operations asks the second source before each correction.
+      Satellite Design and Engineering: no change: the clock on board stays as it is. The parts of the two departments are proposals. It counters AN:THR:Threat:00 and AN:ATT:Attack Path:00. Source: S2, report 2 incident. All are synthetic.'
+    sources:
+    - title: 'S2: Penhallam Orbital, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+      url: ''
+      source: S2
+      passage: never correct the clock of the satellite from one source of time. A second source must agree first.
+    - title: 'S2: Penhallam Orbital, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.'
+      url: ''
+      source: S2
+      passage: a person can forget the step
+    target_refs:
+    - AST:SI:Signal:00
+    target_type: TRE
+    source: synthetic

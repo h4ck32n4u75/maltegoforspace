@@ -1,0 +1,13 @@
+TLP:CLEAR
+Fallowbeck Lines, statement of the owner of the records, 2026-12-15. SYNTHETIC: a hypothetical document for training. No fact here is real.
+
+From: technical office, owner of the receiver and of the recorder.
+To: master of the ship.
+
+Question 1: do we have the strength of each satellite and the lock status of the receiver?
+
+Answer: we assessed this source on 2026-12-15. The receiver measures both. It keeps them for one day only, and nobody receives them. We have the values of 2026-12-09 because a technician copied them on the same day. State of the source: Partial.
+
+Question 2: do we have the time messages of the receiver?
+
+Answer: we assessed this source on 2026-12-15. The recorder keeps each message, and the office receives the recording each day. State of the source: Available.

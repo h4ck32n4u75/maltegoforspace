@@ -238,6 +238,10 @@ that the picture arrived. It has two simulated reports, three graphs, two packet
 The folder `scenarios/hexwarrin/` has a hypothetical satellite operator. Its satellite moves out of the way of an object, and the supplier
 says that it sent no warning. It has two simulated reports, three graphs, and two packet captures.
 
+The folder `scenarios/false-time/` has four hypothetical teams, on a ship, in an aircraft, at a ground station and in a mission control,
+that lose the same clock in the same minute. It has eight simulated reports, a statement, a letter, a shared note, five graphs, and four
+packet captures. Each company has its own chain. The files contain no navigation signal.
+
 To make a chain of your own, copy the folder `aa22-076-satcom`, edit `scenarios.yaml`, and run:
 
 ```bash

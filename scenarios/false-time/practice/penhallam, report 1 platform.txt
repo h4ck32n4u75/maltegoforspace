@@ -1,0 +1,18 @@
+TLP:CLEAR
+Penhallam Orbital, platform description. SYNTHETIC: a hypothetical company for training. No fact here is real. The positions are in the open Atlantic Ocean, so that no real town is shown.
+
+Penhallam Orbital operates one satellite in a low Earth orbit at a height of about 500 kilometres. Mission control is on land, near the town.
+
+Clock on board. The satellite has its own quartz clock. It counts the seconds since 2020-01-01 00:00:00 UTC. Mission control corrects it during a pass. The last correction was on 2026-12-08. Between two corrections it runs alone, with an error of less than one tenth of a second in a day. The satellite does not use satellite navigation for its time.
+
+Telemetry. During a pass, the satellite sends one space packet of the CCSDS standard every 10 seconds. The first four bytes of the data are the time on board. The satellite writes them before it sends the packet.
+
+Mission control. The recorder of the telemetry has a cable directly to the navigation receiver on the roof and follows it at once. The receiver is a Quillon R-8, program version 1.9.
+
+Signal record. The receiver on the roof writes down the strength of each satellite and the noise.
+
+Services. The telemetry service receives the state of the satellite. The command service sends commands, also the correction of the clock. The time service gives the time to mission control.
+
+Stored data. The telemetry archive, the list of the clock corrections, the procedures and the signal record.
+
+Teams. Satellite operations operates the satellite and mission control. The security team operates the networks and the records. The mission manager decides.

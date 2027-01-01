@@ -1,0 +1,23 @@
+TLP:CLEAR
+Penhallam Orbital, incident report of 2026-12-14. SYNTHETIC: a hypothetical incident for training. No fact here is real. All times are UTC. A time with the word true was checked with an independent clock.
+
+First sentence of satellite operations. Since 11:20, the messages of our satellite arrive 47 seconds late. Probably the satellite has a problem.
+
+Summary after the examination. The navigation signal that mission control receives was replaced by a false signal at the receiver on the roof. The clock of mission control was then 47 seconds ahead. The satellite is healthy.
+
+Timeline of 2026-12-09.
+11:10:10, true. The receiver on the roof lost the signal. The recorder continued with its own clock.
+11:14, true. The pass of the satellite began.
+11:20:05, true. The receiver had a signal again. The recorder followed it at once and was 47 seconds ahead. The receiver reported the position 48 degrees 8.0000 minutes north, 29 degrees 40.0000 minutes west.
+11:26, true. The pass ended. An operator prepared a correction of the clock on board. Another operator stopped it, because the reason was not known. No correction was sent.
+
+Signal record of the receiver. Before 11:10, the carrier-to-noise density was between 38 and 46 dB-Hz, different for each satellite. From 11:10:10 to 11:20:05 there was no signal, and the noise was high. After that, all satellites had the same value, 52 dB-Hz.
+
+Independent witness. The clock on board the satellite did not jump. It sent one packet every 10 seconds during the full pass.
+
+What is known about the adversary. The identity, the place of the transmitter and the purpose are not known. It is not known which receiver was meant, or if one was meant. The letter of the radio regulator of 2026-12-14 says: no test was registered in this region. The signal came from one direction on the ground. For ten minutes it was only noise, and then it imitated the satellites with a fixed place and a time 47 seconds ahead. The regulator concludes that it was sent on purpose, and gives its reasons.
+
+Other explanations that were examined.
+A fault of the satellite. The telemetry has no hole, and the time on board goes on in steps of 10 seconds. The report excludes this cause.
+
+Lessons and decisions of the company. Since 2026-12-14, the procedure says: never correct the clock of the satellite from one source of time. A second source must agree first. A rule compares the time on board with the time of the recorder and gives an alert when the difference changes by more than one second. It was tested on simulated logs only. The mission manager owns the risk that remains: a person can forget the step.
